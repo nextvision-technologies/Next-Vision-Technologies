@@ -10,7 +10,7 @@ export const site = {
   gtmId: "GTM-PM9BTDMZ", // Google Tag Manager container (analytics and marketing tags are managed inside GTM)
   email: "nextvisiontechnologies.pvt.ltd@gmail.com", // temporary; switch to the business domain email (info@nextvision-technologies.com) once it is set up
   phones: [
-    { label: "United Kingdom", value: "+44 7448 091908", href: "https://wa.me/447448091908", whatsapp: true }, // UK number is WhatsApp only
+    { label: "United Kingdom", shortLabel: "UK", country: "GB", value: "+44 7448 091908", href: "https://wa.me/447448091908", whatsapp: true }, // UK number is WhatsApp only
   ],
   whatsapp: "447448091908", // WhatsApp number, international format, digits only
   offices: [

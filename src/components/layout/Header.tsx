@@ -25,7 +25,7 @@ function TopBar() {
             <a key={p.label} href={p.href} className="inline-flex items-center gap-2 font-medium whitespace-nowrap hover:opacity-80"
               {...(p.whatsapp ? { target: "_blank", rel: "noopener noreferrer", "aria-label": `WhatsApp ${p.value}` } : {})}>
               {p.whatsapp ? <SocialIcon name="whatsapp" className="size-3.5" /> : <Phone className="size-3.5" aria-hidden />}
-              <span className="font-bold">{p.label === "Pakistan" ? "PK" : "UK"}</span> {p.value}
+              <span className="font-bold">{p.shortLabel}</span> {p.value}
             </a>
           ))}
         </div>

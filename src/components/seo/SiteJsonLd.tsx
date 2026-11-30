@@ -42,7 +42,7 @@ export function SiteJsonLd() {
         "@type": "ContactPoint",
         telephone: p.value.replace(/\s/g, ""),
         contactType: "customer service",
-        areaServed: p.label === "Pakistan" ? "PK" : "GB",
+        areaServed: p.country,
         availableLanguage: ["English", "Urdu"],
       })),
       sameAs: [...sameAs, site.google.profileUrl],
