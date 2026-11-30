@@ -1,3 +1,5 @@
+import { SHOW_TEAM } from "./team";
+
 // Local SEO landing pages: /software-house-lahore and /web-development-company-uk.
 // Each page targets one local search phrase. Keep every claim true: only real offices, services and projects.
 
@@ -38,7 +40,9 @@ export const locations = {
         heading: "A registered company you can verify",
         paragraphs: [
           "Next Vision Technologies (Private) Limited is incorporated with the SECP and registered with the FBR. You can check both records yourself on our [company registration page](/company-registration) before you work with us.",
-          "See what we have built for hotels, clinics, couriers, retailers and other businesses in our [projects gallery](/projects), or [meet the leadership team](/team).",
+          SHOW_TEAM
+            ? "See what we have built for hotels, clinics, couriers, retailers and other businesses in our [projects gallery](/projects), or [meet the leadership team](/team)."
+            : "See what we have built for hotels, clinics, couriers, retailers and other businesses in our [projects gallery](/projects).",
         ],
       },
     ],

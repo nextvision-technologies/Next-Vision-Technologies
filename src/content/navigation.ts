@@ -1,5 +1,6 @@
 import { services } from "./services";
 import { legalPages } from "./legal";
+import { SHOW_TEAM } from "./team";
 import type { NavGroup } from "@/types/content";
 
 const featuredServices = [
@@ -35,7 +36,7 @@ export const mainNav: NavGroup[] = [
     children: [
       { label: "About Us", href: "/about", icon: "building", description: "Who we are and how we work" },
       { label: "Projects Gallery", href: "/projects", icon: "briefcase", description: "Live websites, software and AI we've delivered" },
-      { label: "Our Team", href: "/team", icon: "users", description: "The people behind your project" },
+      ...(SHOW_TEAM ? [{ label: "Our Team", href: "/team", icon: "users", description: "The people behind your project" }] : []),
       { label: "Contact Us", href: "/contact", icon: "chat", description: "Offices in Pakistan and the UK" },
     ],
     promo: { eyebrow: "Our work", title: "100+ projects delivered", text: "See the websites, stores, apps and AI tools we've built for businesses in Pakistan, the UK and beyond.", href: "/projects", art: "growth" },
@@ -70,7 +71,7 @@ export const footerNav = {
     { label: "Projects Gallery", href: "/projects" },
     { label: "Courses", href: "/courses" },
     { label: "About Us", href: "/about" },
-    { label: "Our Team", href: "/team" },
+    ...(SHOW_TEAM ? [{ label: "Our Team", href: "/team" }] : []),
     { label: "Blog", href: "/blog" },
     { label: "Careers", href: "/jobs" },
   ],

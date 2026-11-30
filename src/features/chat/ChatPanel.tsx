@@ -20,7 +20,7 @@ type LeadStep = null | "name" | "phone" | "service";
 
 const ALL_CHIPS = new Set([
   "Services", "Pricing", "Get a quote", "Book a demo", "Talk to a human", "Quote chahiye", "Demo book karein", "Insaan se baat",
-  "AI chatbot", "Website", "SEO", "Mobile app", "Website cost", "Office location", "Contact", "Our team", "Portfolio", "About",
+  "AI chatbot", "Website", "SEO", "Mobile app", "Website cost", "Office location", "Contact", "Portfolio", "About",
   "Refund policy", "Payment", "Courses", "Jobs",
 ]);
 
@@ -28,7 +28,7 @@ const leadText = {
   en: {
     name: "What's your name?",
     phone: (n: string) => `Nice to meet you, ${n}! What's your **WhatsApp or phone number**?`,
-    badPhone: "That number looks incomplete. Please share a full phone or WhatsApp number, e.g. +92 300 1234567.",
+    badPhone: "That number looks incomplete. Please share a full phone or WhatsApp number, e.g. +44 7700 900123.",
     service: "Which service do you need? Pick one below or type it.",
     sending: "Sending your request…",
     done: (n: string) => `Thank you, ${n}! Your request has been sent. Our team will contact you within **24 hours**. Anything else I can help with?`,
@@ -37,7 +37,7 @@ const leadText = {
   ur: {
     name: "Aapka naam kya hai?",
     phone: (n: string) => `Aap se mil kar khushi hui, ${n}! Apna **WhatsApp ya phone number** batayein.`,
-    badPhone: "Yeh number adhoora lag raha hai. Poora phone ya WhatsApp number likhein, jaise +92 300 1234567.",
+    badPhone: "Yeh number adhoora lag raha hai. Poora phone ya WhatsApp number likhein, jaise +44 7700 900123.",
     service: "Aapko kaun si service chahiye? Neeche se chunein ya likh dein.",
     sending: "Aapki request bheji ja rahi hai…",
     done: (n: string) => `Shukriya, ${n}! Aapki request bhej di gayi hai. Hamari team **24 ghante** mein aap se rabta karegi. Kuch aur madad chahiye?`,
@@ -198,7 +198,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
       <form onSubmit={(e) => { e.preventDefault(); send(input); }} className="flex items-center gap-2 border-t border-line bg-card p-3">
         <label htmlFor="nv-chat-input" className="sr-only">Type your message</label>
         <input id="nv-chat-input" ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} autoComplete="off"
-          placeholder={lead === "phone" ? "+92 300 1234567" : lang === "ur" ? "Apna sawal likhein…" : "Type your question…"}
+          placeholder={lead === "phone" ? "+44 7700 900123" : lang === "ur" ? "Apna sawal likhein…" : "Type your question…"}
           className="h-11 flex-1 rounded-full border border-line bg-surface px-4 text-base text-ink outline-none focus:border-brand-600 focus:ring-4 focus:ring-brand-100" />
         <button type="submit" aria-label="Send" disabled={!input.trim()}
           className="solid-primary inline-flex size-11 shrink-0 items-center justify-center rounded-full transition disabled:opacity-40">

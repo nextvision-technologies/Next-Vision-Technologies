@@ -3,10 +3,10 @@
 import { services } from "./services";
 import { packages } from "./pricing";
 import { emailLink, site } from "./site";
+import { SHOW_TEAM } from "./team";
 import type { Intent, Lang, Reply } from "@/types/content";
 
-const PK = site.phones[0].value;
-const UK = site.phones[1].value;
+const UK = site.phones[0].value;
 const EMAIL = site.email;
 const WA = `https://wa.me/${site.whatsapp}`;
 const priceList = packages.map((p) => `**${p.name}** $${p.price}/month`).join(", ");
@@ -37,8 +37,8 @@ const general: Intent[] = [
   {
     id: "about",
     keywords: ["about", "company", "who is next vision", "what do you do", "what you do", "kya karte", "kia karte", "company kya", "aap log", "ap log", "next vision kya", "business kya", "kaam kya", "kam kya"],
-    en: { text: "**Next Vision Technologies** is an IT company working across **A.I, SaaS, websites and marketing**. We build AI chatbots and automations, websites and online stores, mobile apps and custom software, and run SEO and ads, all with one team in Pakistan and the UK. [Learn more about us](/about).", chips: ["Services", "Our team", "Portfolio"] },
-    ur: { text: "**Next Vision Technologies** ek IT company hai jo **A.I, SaaS, websites aur marketing** par kaam karti hai. Hum AI chatbots, automation, websites, online stores, mobile apps aur custom software banate hain, aur SEO aur ads bhi chalate hain. Hamari team Pakistan aur UK mein hai. [Hamare baare mein](/about).", chips: ["Services", "Our team", "Portfolio"] },
+    en: { text: "**Next Vision Technologies** is an IT company working across **A.I, SaaS, websites and marketing**. We build AI chatbots and automations, websites and online stores, mobile apps and custom software, and run SEO and ads, all with one team in Pakistan and the UK. [Learn more about us](/about).", chips: SHOW_TEAM ? ["Services", "Our team", "Portfolio"] : ["Services", "Portfolio"] },
+    ur: { text: "**Next Vision Technologies** ek IT company hai jo **A.I, SaaS, websites aur marketing** par kaam karti hai. Hum AI chatbots, automation, websites, online stores, mobile apps aur custom software banate hain, aur SEO aur ads bhi chalate hain. Hamari team Pakistan aur UK mein hai. [Hamare baare mein](/about).", chips: SHOW_TEAM ? ["Services", "Our team", "Portfolio"] : ["Services", "Portfolio"] },
   },
   {
     id: "services",
@@ -79,20 +79,20 @@ const general: Intent[] = [
   {
     id: "contact",
     keywords: ["contact", "phone", "number", "call you", "email", "mail", "reach", "rabta", "raabta", "contact number", "phone number", "mobile number", "kaise contact", "touch"],
-    en: { text: `You can reach us anytime:\n• Pakistan: **${PK}**\n• UK: **${UK}**\n• Email: [${EMAIL}](${emailLink()})\n• WhatsApp: [Chat now](${WA})\nOr use our [contact page](/contact).`, chips: ["Get a quote", "Office location"] },
-    ur: { text: `Aap hum se kabhi bhi rabta kar sakte hain:\n• Pakistan: **${PK}**\n• UK: **${UK}**\n• Email: [${EMAIL}](${emailLink()})\n• WhatsApp: [Abhi chat karein](${WA})\nYa [contact page](/contact) use karein.`, chips: ["Quote chahiye", "Office location"] },
+    en: { text: `You can reach us anytime:\n• UK (WhatsApp): **${UK}**\n• Email: [${EMAIL}](${emailLink()})\n• WhatsApp: [Chat now](${WA})\nOr use our [contact page](/contact).`, chips: ["Get a quote", "Office location"] },
+    ur: { text: `Aap hum se kabhi bhi rabta kar sakte hain:\n• UK (WhatsApp): **${UK}**\n• Email: [${EMAIL}](${emailLink()})\n• WhatsApp: [Abhi chat karein](${WA})\nYa [contact page](/contact) use karein.`, chips: ["Quote chahiye", "Office location"] },
   },
   {
     id: "whatsapp",
     keywords: ["whatsapp", "whats app", "watsapp", "whatsap", "wa", "chat on whatsapp"],
-    en: { text: `Sure! Chat with our team on WhatsApp: [Open WhatsApp](${WA}) (${PK}).` },
-    ur: { text: `Bilkul! Hamari team se WhatsApp par baat karein: [WhatsApp kholein](${WA}) (${PK}).` },
+    en: { text: `Sure! Chat with our team on WhatsApp: [Open WhatsApp](${WA}) (${UK}).` },
+    ur: { text: `Bilkul! Hamari team se WhatsApp par baat karein: [WhatsApp kholein](${WA}) (${UK}).` },
   },
   {
     id: "human",
     keywords: ["human", "agent", "person", "talk to", "representative", "insaan", "banda", "kisi se baat", "team se baat", "real person", "manager", "sales", "talk to a human", "insaan se baat"],
-    en: { text: `Of course. Our team replies quickly on [WhatsApp](${WA}), or call **${PK}** (Pakistan) / **${UK}** (UK). Prefer a call back? Share your details and we'll contact you.`, chips: ["Get a quote"] },
-    ur: { text: `Zaroor. Hamari team [WhatsApp](${WA}) par jaldi jawab deti hai, ya **${PK}** (Pakistan) / **${UK}** (UK) par call karein. Call back chahiye? Apni details dein, hum rabta karenge.`, chips: ["Quote chahiye"] },
+    en: { text: `Of course. Our team replies quickly on [WhatsApp](${WA}) (**${UK}**). Prefer a call back? Share your details and we'll contact you.`, chips: ["Get a quote"] },
+    ur: { text: `Zaroor. Hamari team [WhatsApp](${WA}) (**${UK}**) par jaldi jawab deti hai. Call back chahiye? Apni details dein, hum rabta karenge.`, chips: ["Quote chahiye"] },
   },
   {
     id: "location",
@@ -124,12 +124,12 @@ const general: Intent[] = [
     en: { text: "We've delivered **100+ projects** for 50+ clients: websites, online stores, AI chatbots, apps and campaigns. See live examples in our [Projects Gallery](/projects), or [book a demo](/book-demo) to see live examples.", chips: ["Book a demo", "Services"] },
     ur: { text: "Hum **100+ projects** 50+ clients ke liye kar chuke hain: websites, online stores, AI chatbots, apps aur campaigns. [Projects Gallery](/projects) dekhein, ya live examples ke liye [demo book karein](/book-demo).", chips: ["Demo book karein", "Services"] },
   },
-  {
+  ...(SHOW_TEAM ? [{
     id: "team",
     keywords: ["team", "founder", "ceo", "owner", "director", "cto", "coo", "ali raza", "ahsan", "babar", "ehtisham", "malik", "who owns", "our team"],
     en: { text: "Our leadership team: **Muhammad Ahsan Khan** (Director & Owner), **Ali Raza** (CEO & Founder), **Babar Ali** (COO & Head of Sales) and **Ehtisham Malik** (CTO). [Meet the team](/team).", chips: ["About", "Contact"] },
     ur: { text: "Hamari leadership team: **Muhammad Ahsan Khan** (Director & Owner), **Ali Raza** (CEO & Founder), **Babar Ali** (COO & Head of Sales) aur **Ehtisham Malik** (CTO). [Team se milein](/team).", chips: ["About", "Contact"] },
-  },
+  }] : []),
   {
     id: "jobs",
     keywords: ["job", "jobs", "career", "careers", "vacancy", "hiring", "internship", "intern", "naukri", "nokri", "apply", "cv", "resume"],

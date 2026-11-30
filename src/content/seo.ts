@@ -4,7 +4,7 @@
 import { services } from "./services";
 import { posts, postImage } from "./blog";
 import { jobs } from "./jobs";
-import { memberSlug, team } from "./team";
+import { memberSlug, SHOW_TEAM, team } from "./team";
 import { locations } from "./locations";
 import { legalPages } from "./legal";
 import { site } from "./site";
@@ -185,9 +185,10 @@ const descriptionOverrides: Record<string, string> = {
   "/team/ehtisham-malik": "Ehtisham Malik leads technology at Next Vision Technologies, building AI chatbots, workflow automations, LLM integrations and the secure backends behind them.",
 };
 
-export function allSeoEntries(): SeoEntry[] {
+export function allSeoEntries({ includeHidden = false } = {}): SeoEntry[] {
+  const showTeam = SHOW_TEAM || includeHidden;
   return withOverrides([
-    ...staticPages,
+    ...staticPages.filter((p) => showTeam || p.path !== "/team"),
     ...services.map<SeoEntry>((s) => ({
       path: `/services/${s.slug}`, group: "Services", priority: 0.9, changeFrequency: "monthly",
       title: serviceSeo[s.slug]?.title ?? `${s.title} Services`,
@@ -197,11 +198,11 @@ export function allSeoEntries(): SeoEntry[] {
       path: `/blog/${p.slug}`, group: "Blog", priority: 0.7, changeFrequency: "monthly",
       title: p.seoTitle ?? p.title, description: p.metaDescription ?? clip(p.excerpt), lastModified: p.updated ?? p.date, image: postImage(p.slug),
     })),
-    ...team.map<SeoEntry>((m) => ({
+    ...(showTeam ? team.map<SeoEntry>((m) => ({
       path: `/team/${memberSlug(m.name)}`, group: "Main pages", priority: 0.6, changeFrequency: "monthly",
       title: `${m.name}, ${m.role}`,
       description: clip(m.bio ?? `${m.name} is ${m.role} at Next Vision Technologies.`),
-    })),
+    })) : []),
     ...jobs.map<SeoEntry>((j) => ({
       path: `/jobs/${j.slug}`, group: "Careers", priority: 0.5, changeFrequency: "weekly",
       title: `${j.title} Job (${j.location})`,
@@ -222,7 +223,7 @@ const withOverrides = (entries: SeoEntry[]) =>
   entries.map((e) => (descriptionOverrides[e.path] ? { ...e, description: descriptionOverrides[e.path] } : e));
 
 export const getSeo = (path: string) => {
-  const e = allSeoEntries().find((x) => x.path === path);
+  const e = allSeoEntries({ includeHidden: true }).find((x) => x.path === path);
   if (!e) throw new Error(`No SEO entry for ${path}. Add it to src/content/seo.ts`);
   return e;
 };

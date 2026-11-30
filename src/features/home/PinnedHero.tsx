@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowRight, BadgeCheck, ChevronDown, Phone, Sparkles } from "lucide-react";
+import { ArrowRight, BadgeCheck, ChevronDown, Sparkles } from "lucide-react";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
+import { SocialIcon } from "@/components/ui/SocialIcons";
 import { subscribeScroll } from "@/hooks/useScroll";
 import { HeroAnimation } from "./HeroAnimation";
 import { CodeTerminal } from "./CodeTerminal";
@@ -128,7 +129,7 @@ export function PinnedHero({ video }: Props) {
               </p>
               <div className="flex flex-wrap gap-3">
                 <Button href="/contact" size="lg">Get a free quote <ArrowRight className="size-4" aria-hidden /></Button>
-                <Button href={phone.href} variant="light" size="lg"><Phone className="size-4" aria-hidden /> Call now</Button>
+                <Button href={phone.href} variant="light" size="lg"><SocialIcon name="whatsapp" className="size-4" /> WhatsApp us</Button>
               </div>
             </div>
           </div>

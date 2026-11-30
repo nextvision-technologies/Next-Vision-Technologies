@@ -155,8 +155,7 @@ export default function Home() {
               text="Share your idea and we'll reply with a clear plan, timeline and fixed price. No obligation." />
             <div className="flex flex-col gap-3">
               {[
-                { label: "WhatsApp Pakistan", value: site.phones[0].value, href: whatsappLink(), icon: <SocialIcon name="whatsapp" className="size-5 text-[#25D366]" /> },
-                { label: "WhatsApp UK", value: site.phones[1].value, href: site.phones[1].href, icon: <SocialIcon name="whatsapp" className="size-5 text-[#25D366]" /> },
+                { label: "WhatsApp UK", value: site.phones[0].value, href: whatsappLink(), icon: <SocialIcon name="whatsapp" className="size-5 text-[#25D366]" /> },
                 { label: "Email", value: site.email, href: emailLink(), icon: <Mail className="size-5 text-brand-600" /> },
               ].map((c) => (
                 <a key={c.label} href={c.href} target={c.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer"

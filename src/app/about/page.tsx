@@ -2,6 +2,7 @@ import { Eye, Rocket, ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand, StatsStrip } from "@/components/sections/Blocks";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SHOW_TEAM } from "@/content/team";
 import { TeamGrid } from "@/features/team/TeamGrid";
 import { pageMetadata } from "@/lib/seo";
 
@@ -50,12 +51,14 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
-      <section className="bg-surface py-20">
-        <div className="container-page flex flex-col gap-14">
-          <SectionHeading eyebrow="Leadership" title="Meet our leadership team" />
-          <TeamGrid />
-        </div>
-      </section>
+      {SHOW_TEAM && (
+        <section className="bg-surface py-20">
+          <div className="container-page flex flex-col gap-14">
+            <SectionHeading eyebrow="Leadership" title="Meet our leadership team" />
+            <TeamGrid />
+          </div>
+        </section>
+      )}
       <CtaBand />
     </>
   );

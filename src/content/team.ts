@@ -2,6 +2,9 @@
 import type { TeamMember } from "@/types/content";
 import { site } from "./site";
 
+/** Flip to `true` to show the Our Team page, navigation links and About leadership section again. */
+export const SHOW_TEAM = false;
+
 // Leadership team. Photos live in /public/team. Add profile URLs to show social icons (empty = hidden).
 export const team: TeamMember[] = [
   {

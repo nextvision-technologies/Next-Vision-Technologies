@@ -243,7 +243,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
                 <p className="text-sm text-white/70">Free consultation and a fixed quote within 24 hours.</p>
                 <Link href="/contact" className={buttonClass("primary", "md", "w-full")}>Get a free quote</Link>
                 <Link href="/book-demo" className={buttonClass("light", "md", "w-full")}><CalendarDays className="size-4" /> Book a demo</Link>
-                <a href={site.phones[0].href} className="text-center text-sm text-white/70 hover:text-white">or call {site.phones[0].value}</a>
+                <a href={site.phones[0].href} target="_blank" rel="noopener noreferrer" className="text-center text-sm text-white/70 hover:text-white">or WhatsApp {site.phones[0].value}</a>
               </div>
             </div>
 

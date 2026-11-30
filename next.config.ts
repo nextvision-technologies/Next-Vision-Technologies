@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { draftSlugs } from "./src/content/blog";
+import { SHOW_TEAM } from "./src/content/team";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -33,6 +34,10 @@ const nextConfig: NextConfig = {
       // The portfolio page was renamed to the Projects Gallery. Permanent (308) so search engines move its ranking over.
       { source: "/portfolio", destination: "/projects", permanent: true },
       ...draftSlugs.map((slug) => ({ source: `/blog/${slug}`, destination: "/blog", permanent: false })),
+      ...(SHOW_TEAM ? [] : [
+        { source: "/team", destination: "/about", permanent: false },
+        { source: "/team/:slug", destination: "/about", permanent: false },
+      ]),
     ];
   },
   partialPrefetching: true,

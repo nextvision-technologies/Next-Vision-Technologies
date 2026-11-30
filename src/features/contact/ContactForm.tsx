@@ -49,7 +49,7 @@ export function ContactForm({ variant = "quote" }: { variant?: "quote" | "demo" 
       </label>
       <label className="flex flex-col gap-1.5 text-sm font-medium text-heading">
         WhatsApp / phone *
-        <input id="cf-phone" name="phone" required type="tel" autoComplete="tel" className={field} placeholder="+92 300 0000000" />
+        <input id="cf-phone" name="phone" required type="tel" autoComplete="tel" className={field} placeholder="+44 7700 900000" />
       </label>
       <label className="flex flex-col gap-1.5 text-sm font-medium text-heading">
         Email

@@ -22,8 +22,7 @@ function TopBar() {
             <Mail className="size-3.5" aria-hidden /> {site.email}
           </a>
           {site.phones.map((p) => (
-            // Tablets: the WhatsApp number is hidden here to keep one line (it's in the floating button and footer)
-            <a key={p.label} href={p.href} className={`items-center gap-2 font-medium whitespace-nowrap hover:opacity-80 ${p.whatsapp ? "hidden lg:inline-flex" : "inline-flex"}`}
+            <a key={p.label} href={p.href} className="inline-flex items-center gap-2 font-medium whitespace-nowrap hover:opacity-80"
               {...(p.whatsapp ? { target: "_blank", rel: "noopener noreferrer", "aria-label": `WhatsApp ${p.value}` } : {})}>
               {p.whatsapp ? <SocialIcon name="whatsapp" className="size-3.5" /> : <Phone className="size-3.5" aria-hidden />}
               <span className="font-bold">{p.label === "Pakistan" ? "PK" : "UK"}</span> {p.value}
