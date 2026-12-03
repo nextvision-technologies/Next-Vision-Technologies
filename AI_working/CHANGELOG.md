@@ -5,6 +5,13 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-03: Mobile responsive fix (page zoomed out on phones)
+- Cause: the long Gmail address (`site.email`) cannot break, so its ~340px min-content width widened grids/cards on the home contact section, /contact, legal pages and job pages. Mobile Chrome then widened the layout viewport (home rendered at 478px) and zoomed the whole page out, leaving an empty strip on the right.
+- `app/globals.css` (base layer): `a[href^="mailto:"], a[href^="http"] { overflow-wrap: anywhere; }`. `app/jobs/[slug]/page.tsx`: the plain-text email gets `[overflow-wrap:anywhere]`.
+- `components/layout/Header.tsx`: below 375px the logo is `h-8` and gaps are smaller (`gap-3`, `gap-2`), so the logo, theme toggle and menu fit on 320px phones.
+- Verified with Playwright (installed Chrome) on all 44 sitemap pages at 320, 360, 375, 390, 412 and 430px: no element wider than the screen, scrollWidth = viewport everywhere. Screenshots checked at 320/390px.
+- Also on 2026-12-03: the domain was suspended by Namecheap for unverified registrant contact (old UMT student email). Owner verified it and set nameservers back to `ns1/ns2.vercel-dns.com`. Open: change the registrant email to the company email and turn on auto-renew for the domain and privacy.
+
 ## 2026-11-20: SEO content: location pages, two new blog posts, off-page kit
 - Location pages rewritten from ~430 to ~1,100 words: `content/locations.ts` now has sections, reasons, industries, process and FAQs per page; `features/locations/LocationView.tsx` renders them with an industries sidebar, process steps, FAQ and FAQPage JSON-LD. Claims follow the Terms (code/designs owned once paid in full) and avoid a UK office address.
 - `components/sections/Blocks.tsx`: `Faq` answers now render [text](link) and **bold** via `RichText`.

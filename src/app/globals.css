@@ -171,6 +171,9 @@
     overflow-x: clip; /* clip, not hidden: hidden would break position: sticky (pinned hero) */
   }
   h1, h2, h3, h4 { font-family: var(--font-serif); text-wrap: balance; letter-spacing: -0.02em; }
+  /* Long unbroken text (the Gmail address, URLs) may wrap anywhere. Without this its min-content width
+     (~340px) widens grids/flex cards past small phone screens and mobile Chrome zooms the whole page out. */
+  a[href^="mailto:"], a[href^="http"] { overflow-wrap: anywhere; }
   :focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; border-radius: 4px; }
   /* Tailwind 4 resets buttons to the default arrow; show a pointer on everything clickable */
   button:not(:disabled), [role="button"], [role="tab"], summary, select, label:has(> input[type="checkbox"]), label:has(> input[type="radio"]) { cursor: pointer; }

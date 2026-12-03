@@ -80,13 +80,13 @@ export function Header() {
     <>
       <TopBar />
       <header className={`sticky top-0 z-40 bg-card/95 transition-shadow md:backdrop-blur ${scrolled || active ? "shadow-card" : ""}`}>
-        <nav ref={navRef} className="container-page relative flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]" aria-label="Main"
+        <nav ref={navRef} className="container-page relative flex h-16 items-center justify-between gap-3 sm:gap-6 lg:h-[4.5rem]" aria-label="Main"
           onMouseLeave={scheduleClose}>
           <Link href="/" className="shrink-0" aria-label={`${site.name} home`}>
             <Image src="/brand/logo-header.webp" alt={`${site.name}: ${site.tagline}`} width={211} height={44} priority
-              className="h-9 w-auto sm:h-10 lg:h-11 dark:hidden" />
+              className="h-8 w-auto min-[375px]:h-9 sm:h-10 lg:h-11 dark:hidden" />
             <Image src="/brand/logo-header-white.webp" alt={`${site.name}: ${site.tagline}`} width={211} height={44} priority
-              className="hidden h-9 w-auto sm:h-10 lg:h-11 dark:block" />
+              className="hidden h-8 w-auto min-[375px]:h-9 sm:h-10 lg:h-11 dark:block" />
           </Link>
 
           <ul className="hidden items-center gap-1 lg:flex">
@@ -112,7 +112,7 @@ export function Header() {
             })}
           </ul>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 min-[375px]:gap-2.5">
             <ThemeToggle />
             <span className="hidden sm:block">
               <Link href="/book-demo" className={buttonClass("primary", "md", "h-10 px-5")}>

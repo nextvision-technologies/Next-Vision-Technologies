@@ -2,7 +2,7 @@
 
 > **Read this first.** It explains what every file does, where new code belongs and the traps that have already cost time.
 > Keep it accurate: after every task, update the sections your change affects and add an entry to [CHANGELOG.md](CHANGELOG.md).
-> Last updated: 2026-11-20
+> Last updated: 2026-12-03
 
 ---
 
@@ -213,6 +213,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 11. PageSpeed baseline (mobile, 2026-11-20): Performance 97, Accessibility/Best Practices/SEO 100. Remaining items are GTM's unused JS (third party), Next's built-in polyfills (not configurable) and Speed Index from the animated hero terminal (intentional).
 12. **Google Maps embed:** a name-only `q=` also pins the nearby "Nextech Vision" listing. Use `q=<listing name>&kgmid=/g/11_1lpfmmp&output=embed` (no API key) to show only our listing with its info card. Don't automate Google Search; it returns a CAPTCHA.
 13. **SEO title length:** Google shows about 60 characters. `pageMetadata` drops the brand suffix when it would push a title past 60, so write titles in `seo.ts` with the keyword first and keep them under 60 on their own. Meta descriptions: 120 to 160 characters (re-crawl and check after changes). Don't rename indexed blog slugs to fix wording; it loses rankings unless a 301 redirect is added.
+14. **Phone layout zoomed out / empty strip on the right:** some element is wider than the screen (usually long unbreakable text like the Gmail address). `body { overflow-x: clip }` hides the scrollbar but mobile Chrome still widens the layout viewport. Long emails/URLs must be able to wrap (`overflow-wrap: anywhere`, set globally for mailto/http links). Test with Playwright at 320-430px: `document.documentElement.scrollWidth` must equal the viewport width. Check phones after any layout change, not only desktop.
 
 ## 8. Open items and owner decisions
 - Team page still lists **"Ehtisham Malik, CTO"**; on blogs the same person is credited as **"Ehtisham Iftikhar, AI Engineer"** (owner's instruction). Confirm whether the team page should change too.

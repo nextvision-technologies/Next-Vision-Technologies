@@ -54,7 +54,7 @@ async function JobContent({ params }: { params: PageProps<"/jobs/[slug]">["param
         </div>
         <aside className="h-fit rounded-card border border-line bg-surface p-7">
           <h2 className="text-lg font-bold text-heading">How to apply</h2>
-          <p className="mt-3 text-muted">Send your CV to <strong className="text-heading">{site.email}</strong> with &ldquo;{job.title}&rdquo; in the subject, or message us on WhatsApp.</p>
+          <p className="mt-3 text-muted">Send your CV to <strong className="text-heading [overflow-wrap:anywhere]">{site.email}</strong> with &ldquo;{job.title}&rdquo; in the subject, or message us on WhatsApp.</p>
           <div className="mt-6 flex flex-col gap-3">
             <Button href={emailLink(`Job application: ${job.title} - Next Vision Technologies`, emailBodies.job(job.title, job.location))}>Email your CV</Button>
             <Button href={whatsappLink(`Hi, I'd like to apply for the ${job.title} role.`)} variant="secondary">Apply on WhatsApp</Button>
