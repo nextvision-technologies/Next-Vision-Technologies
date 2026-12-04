@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { CalendarDays, ChevronDown, Menu, X, Mail, Phone } from "lucide-react";
+import { CalendarDays, ChevronDown, Menu, X, Mail } from "lucide-react";
 import { mainNav } from "@/content/navigation";
 import { emailLink, site } from "@/content/site";
 import { buttonClass } from "@/components/ui/Button";
-import { SocialIcon, SocialLinks } from "@/components/ui/SocialIcons";
+import { SocialLinks } from "@/components/ui/SocialIcons";
 import { useScrolledPast } from "@/hooks/useScroll";
 import { MegaMenuPanel } from "./MegaMenu";
 import { ThemeToggle } from "./ThemeToggle";
@@ -21,13 +21,6 @@ function TopBar() {
           <a href={emailLink()} className="inline-flex items-center gap-2 font-medium whitespace-nowrap hover:opacity-80">
             <Mail className="size-3.5" aria-hidden /> {site.email}
           </a>
-          {site.phones.map((p) => (
-            <a key={p.label} href={p.href} className="inline-flex items-center gap-2 font-medium whitespace-nowrap hover:opacity-80"
-              {...(p.whatsapp ? { target: "_blank", rel: "noopener noreferrer", "aria-label": `WhatsApp ${p.value}` } : {})}>
-              {p.whatsapp ? <SocialIcon name="whatsapp" className="size-3.5" /> : <Phone className="size-3.5" aria-hidden />}
-              <span className="font-bold">{p.shortLabel}</span> {p.value}
-            </a>
-          ))}
         </div>
         <SocialLinks className="gap-1 [&_a]:size-7 [&_a]:border-0 [&_svg]:size-3.5" />
       </div>

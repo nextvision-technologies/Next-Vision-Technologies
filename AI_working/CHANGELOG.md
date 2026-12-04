@@ -5,6 +5,28 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-04: Reviewer photo in blog header
+- `app/blog/[slug]/page.tsx`: the byline now shows the reviewer's round photo next to "Reviewed by <name>", matching the writer's. (The author/reviewer cards at the bottom already showed both photos.)
+
+## 2026-12-04: Our Team page visible again
+- `src/content/team.ts`: `SHOW_TEAM = true`. This one flag restores the /team page (no more redirect to /about), the "Our Team" menu and footer links, the About leadership section, the sitemap entries and the chatbot "Our team" chip.
+- Reminder: the team page still lists "Ehtisham Malik, CTO" while blogs credit "Ehtisham Iftikhar, AI Engineer" (open item below). Owner to confirm.
+
+## 2026-12-04: Off-page SEO cover, top bar phone removed
+- `blog.ts`: Off-page SEO post now uses `/blog/off-page-seo-backlinks-guide-pakistan-hd.webp` (owner's SEO photo, zoomed crop on "EO" + arrow so it differs from the ranking post's full-letters crop), 3840x2160; old cover deleted.
+- `components/layout/Header.tsx`: removed the UK phone/WhatsApp number from the top bar (the number remains on contact, home, footer, chatbot and schema).
+
+## 2026-12-04: New HD cover for the SEO ranking post
+- `blog.ts`: "How to Rank Your Website on Google" now uses `/blog/rank-your-website-on-google-seo.webp` (owner-supplied photo, cropped 16:9, 3840x2160) with new alt text; old `rank-your-website-on-google.webp` deleted.
+- WordPress vs Shopify post: new 3840x2160 cover `/blog/wordpress-vs-shopify-hd.webp` (official WordPress and Shopify logo marks from the simple-icons package, rendered in Chrome); old cover deleted. Logos are trademarks used editorially to name the two platforms.
+
+## 2026-12-04: AI chatbot blog series, Day 1 pillar post + PDF letterhead
+- Added the pillar post `ai-chatbot-development-guide` ("AI Chatbot Development: The Complete Guide for Businesses") to `src/content/blog.ts`. Focus keyword "AI chatbot development"; written by Babar Ali, reviewed by Ehtisham Iftikhar; links to the AI chatbot, CRM, web, Meta ads and AI automation services, `/contact` and `/book-demo`; 5 FAQs.
+- Cover `public/blog/ai-chatbot-development-guide-tablet.webp`: owner-supplied photo cropped to 16:9, 3840x2160 WebP (replaced the first illustration cover).
+- Series plan (agreed in chat): one post per day, each with a unique primary keyword and industry angle, all linking to `/services/ai-chatbot-development` and this pillar. Next: AI chatbot cost in Pakistan, how an AI chatbot works, then industry posts.
+- Added `AI_working/letterhead/Next-Vision-Technologies-Letterhead.pdf` (A4 company letterhead).
+- Owner to decide: confirm the UK street address for the letterhead footer; the pillar post makes no price or ROI claims (none were verified).
+
 ## 2026-12-03: Mobile responsive fix (page zoomed out on phones)
 - Cause: the long Gmail address (`site.email`) cannot break, so its ~340px min-content width widened grids/cards on the home contact section, /contact, legal pages and job pages. Mobile Chrome then widened the layout viewport (home rendered at 478px) and zoomed the whole page out, leaving an empty strip on the right.
 - `app/globals.css` (base layer): `a[href^="mailto:"], a[href^="http"] { overflow-wrap: anywhere; }`. `app/jobs/[slug]/page.tsx`: the plain-text email gets `[overflow-wrap:anywhere]`.

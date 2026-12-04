@@ -2,7 +2,7 @@
 
 > **Read this first.** It explains what every file does, where new code belongs and the traps that have already cost time.
 > Keep it accurate: after every task, update the sections your change affects and add an entry to [CHANGELOG.md](CHANGELOG.md).
-> Last updated: 2026-12-03
+> Last updated: 2026-12-04
 
 ---
 
@@ -226,3 +226,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 - Footer still uses the older SVG logo (`logo-tagline-white.svg`).
 - Suggested: a dedicated "AI CV Screening" service page to rank for that keyword.
 - GTM loads on every visit. For UK/EU visitors a cookie consent banner (GTM Consent Mode) is still needed before analytics/marketing tags fire.
+
+
+## Note (2026-12-04)
+- `AI_working/letterhead/` holds the company letterhead PDF. Blog series on AI chatbots started: pillar post `ai-chatbot-development-guide` (owner-supplied photo cover, 3840x2160 WebP).

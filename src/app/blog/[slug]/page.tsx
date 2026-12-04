@@ -104,9 +104,12 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
               <span>By <span className="font-semibold text-heading">{author.name}</span></span>
             </span>
             {reviewer && (
-              <span className="flex items-center gap-1.5">
-                <BadgeCheck className="size-4 text-brand-600" aria-hidden />
-                Reviewed by <span className="font-semibold text-heading">{reviewer.name}</span>
+              <span className="flex items-center gap-2.5">
+                <Image src={reviewer.photo} alt="" width={36} height={36} className="size-9 rounded-full object-cover ring-2 ring-card" />
+                <span className="flex items-center gap-1.5">
+                  <BadgeCheck className="size-4 text-brand-600" aria-hidden />
+                  <span>Reviewed by <span className="font-semibold text-heading">{reviewer.name}</span></span>
+                </span>
               </span>
             )}
             <span className="flex items-center gap-1.5"><CalendarDays className="size-4" aria-hidden />{formatDate(post.date)}</span>
