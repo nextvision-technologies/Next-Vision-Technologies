@@ -5,6 +5,7 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+<<<<<<< Updated upstream
 ## 2026-12-04: Reviewer photo in blog header
 - `app/blog/[slug]/page.tsx`: the byline now shows the reviewer's round photo next to "Reviewed by <name>", matching the writer's. (The author/reviewer cards at the bottom already showed both photos.)
 
@@ -26,6 +27,15 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 - Series plan (agreed in chat): one post per day, each with a unique primary keyword and industry angle, all linking to `/services/ai-chatbot-development` and this pillar. Next: AI chatbot cost in Pakistan, how an AI chatbot works, then industry posts.
 - Added `AI_working/letterhead/Next-Vision-Technologies-Letterhead.pdf` (A4 company letterhead).
 - Owner to decide: confirm the UK street address for the letterhead footer; the pillar post makes no price or ROI claims (none were verified).
+=======
+## 2026-12-04: Company profile PDF + pulled latest main
+- New `AI_working/company-profile/company-profile.html` (source) and `company-profile.pdf` (5 A4 pages): cover, About us (story, mission, values, SECP/FBR registration), Services (15 services in 4 groups), How we work (process, why us, industries), Contact (UK WhatsApp, email, Lahore office, website, socials). Uses the site's logo SVGs, colour tokens and Plus Jakarta Sans. Render steps in PROJECT_OVERVIEW section 5.
+- Revision (owner feedback, same day): all UK mentions removed (cover pill now "Lahore · Pakistan", "Where we are: Lahore, Pakistan", WhatsApp label without "UK", "Pakistan & UK coverage" replaced by "Fast response"). Readability: body 11pt, card text 9.4-10pt in darker `#433a5c`, white-on-dark text at 78-88% opacity, header rule on inner pages, socials as a one-column list, new "What happens next" 3-step block on the contact page. The WhatsApp number shown is still +44 7448 091908, the only number on the site.
+- Added "Our vision" card on the About page (replaces the "Where we are" card; the address stays on the cover and contact page). Vision wording is new and not on the website; owner to confirm.
+- Deliberately left out: the website's stats ("100+ projects", "50+ clients", "5+ years"), because the company was incorporated on 17 Nov 2026 and the numbers are not backed by listed work; and the Pakistani number, which was removed from the site on 30 Nov.
+- Git: local uncommitted edits to `src/features/home/PinnedHero.tsx` blocked `git pull`. They were stashed (`stash@{0}`, "local PinnedHero mobile layout edits") and main was fast-forwarded to `d3e0d32`. The stashed edit uses a CSS class `pinned-hero__intro-inner` that does not exist in `globals.css`, so it looks unfinished.
+- Open (owner): drop or restore the stash; switch the profile email to the business domain once it exists; add a Pakistani WhatsApp number and the UK street address when available (then the PK/UK WhatsApp menu from commit `8d6e065` can return); confirm or correct the site stats.
+>>>>>>> Stashed changes
 
 ## 2026-12-03: Mobile responsive fix (page zoomed out on phones)
 - Cause: the long Gmail address (`site.email`) cannot break, so its ~340px min-content width widened grids/cards on the home contact section, /contact, legal pages and job pages. Mobile Chrome then widened the layout viewport (home rendered at 478px) and zoomed the whole page out, leaving an empty strip on the right.

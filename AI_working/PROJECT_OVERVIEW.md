@@ -38,6 +38,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 /
 ├── AI_working/            Docs for AI assistants (this file, changelog, design previews, seo-off-page-kit.md for the owner)
 │   └── design-previews/   Standalone HTML mock-ups shown to the owner for approval
+│   └── company-profile/   Company profile PDF for clients (company-profile.html = source, company-profile.pdf = output)
 ├── Logo/00-Final/webp/    Master brand logo (source file, not served)
 ├── public/                Static files served at the site root
 │   ├── brand/             Logos used by the site (header, OG image, app icons)
@@ -187,6 +188,10 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 
 **Add a page**: create `src/app/<route>/page.tsx`, export `metadata = pageMetadata("/<route>")`, and add a matching entry to `staticPages` in `content/seo.ts` (the build fails without it). Add it to `navigation.ts` if it belongs in the menu.
 
+**Update the company profile PDF** (`AI_working/company-profile/`): edit `company-profile.html` (A4 pages, brand colours from `globals.css`, Plus Jakarta Sans from Google Fonts, logos from `public/brand/`), then render it with installed Chrome (needs internet for the font):
+`"C:/Program Files/Google/Chrome/Application/chrome.exe" --headless=new --no-pdf-header-footer --virtual-time-budget=15000 --print-to-pdf=<abs path>\company-profile.pdf file:///<abs path>/company-profile.html`
+Check every page as an image afterwards (`pypdfium2`), since content that overflows a page hides under the footer. When contacts, services or registration details change on the site, update the profile too.
+
 ## 6. Design system
 - Colours (from the logo): deep indigo `#1F0A4D` / `#2A0E6B`, violet `#5B21B6`, magenta `#A21CAF`, logo gradient `#8B2BE2 → #F0437A → #FF9A3C`. All tokens live in `globals.css` `@theme`; dark mode via the `.dark` class.
 - Use tokens (`text-heading`, `bg-card`, `border-line`, `text-brand-600`, `bg-primary`...) instead of raw hex in components.
@@ -214,6 +219,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 12. **Google Maps embed:** a name-only `q=` also pins the nearby "Nextech Vision" listing. Use `q=<listing name>&kgmid=/g/11_1lpfmmp&output=embed` (no API key) to show only our listing with its info card. Don't automate Google Search; it returns a CAPTCHA.
 13. **SEO title length:** Google shows about 60 characters. `pageMetadata` drops the brand suffix when it would push a title past 60, so write titles in `seo.ts` with the keyword first and keep them under 60 on their own. Meta descriptions: 120 to 160 characters (re-crawl and check after changes). Don't rename indexed blog slugs to fix wording; it loses rankings unless a 301 redirect is added.
 14. **Phone layout zoomed out / empty strip on the right:** some element is wider than the screen (usually long unbreakable text like the Gmail address). `body { overflow-x: clip }` hides the scrollbar but mobile Chrome still widens the layout viewport. Long emails/URLs must be able to wrap (`overflow-wrap: anywhere`, set globally for mailto/http links). Test with Playwright at 320-430px: `document.documentElement.scrollWidth` must equal the viewport width. Check phones after any layout change, not only desktop.
+15. **Gradient text in PDFs:** `background-clip: text` prints with stray box lines in Chrome's PDF output. In the company profile use solid brand colours for highlighted words; keep gradients for shapes only.
 
 ## 8. Open items and owner decisions
 - Team page still lists **"Ehtisham Malik, CTO"**; on blogs the same person is credited as **"Ehtisham Iftikhar, AI Engineer"** (owner's instruction). Confirm whether the team page should change too.

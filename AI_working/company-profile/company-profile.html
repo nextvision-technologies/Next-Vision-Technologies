@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Next Vision Technologies - Company Profile</title>
+<!-- Source for company-profile.pdf. Render: see AI_working/PROJECT_OVERVIEW.md (Update the company profile PDF). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night-950: #170b33; --night-900: #1f0a4d;
+    --brand-700: #5b21b6; --brand-600: #a21caf; --brand-400: #f0abfc; --brand-100: #ede4fb; --brand-50: #f6f1fd;
+    --glow-400: #a3480a; --glow-100: #fdebd8;
+    --surface: #f4f0fa; --heading: #1f0a4d; --ink: #2e2645; --body: #433a5c; --line: #e2daee;
+    --logo-gradient: linear-gradient(120deg, #8b2be2 0%, #f0437a 55%, #ff9a3c 100%);
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 11pt; line-height: 1.6; background: #fff; }
+  h1, h2, h3 { color: var(--heading); letter-spacing: -0.015em; line-height: 1.2; }
+  p { color: var(--body); }
+
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; break-after: page; background: #fff; padding: 16mm 20mm 24mm; }
+  .page:last-child { break-after: auto; }
+
+  .eyebrow { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--brand-600); }
+  .hl { color: var(--brand-600); }
+  .rule { height: 4px; width: 56px; border-radius: 4px; background: var(--logo-gradient); margin: 10px 0 14px; }
+  .page-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 6mm; margin-bottom: 9mm; border-bottom: 1px solid var(--line); }
+  .page-head img { height: 32px; }
+  .page-head span { font-size: 8.5pt; font-weight: 600; color: var(--body); letter-spacing: 0.12em; text-transform: uppercase; }
+  .page-foot { position: absolute; left: 20mm; right: 20mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 8.5pt; color: var(--body); border-top: 1px solid var(--line); padding-top: 4mm; }
+  .page-foot b { color: var(--heading); font-weight: 700; }
+  h2.title { font-size: 25pt; font-weight: 800; margin-top: 6px; }
+  .lead { font-size: 12pt; line-height: 1.6; max-width: 155mm; }
+
+  /* Cover */
+  .cover { background: var(--night-950); padding: 0; }
+  .cover .glow1 { position: absolute; width: 150mm; height: 150mm; right: -50mm; top: -40mm; border-radius: 50%; background: radial-gradient(circle, rgba(192,38,211,0.5), rgba(192,38,211,0) 70%); }
+  .cover .glow2 { position: absolute; width: 170mm; height: 170mm; left: -70mm; bottom: -60mm; border-radius: 50%; background: radial-gradient(circle, rgba(255,154,60,0.3), rgba(255,154,60,0) 70%); }
+  .cover .glow3 { position: absolute; width: 120mm; height: 120mm; left: 40mm; top: 90mm; border-radius: 50%; background: radial-gradient(circle, rgba(91,33,182,0.55), rgba(91,33,182,0) 70%); }
+  .cover .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 12mm 12mm; }
+  .cover .inner { position: relative; height: 100%; display: flex; flex-direction: column; padding: 24mm 22mm 20mm; color: #fff; }
+  .cover .logo { height: 56px; align-self: flex-start; }
+  .cover .main { margin-top: auto; }
+  .cover .pill { display: inline-block; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.07); border-radius: 999px; padding: 6px 14px; font-size: 8.5pt; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #fff; }
+  .cover h1 { color: #fff; font-size: 48pt; font-weight: 800; margin: 18px 0 12px; line-height: 1.02; }
+  .cover h1 em { font-style: italic; font-weight: 600; color: #f0abfc; }
+  .cover .sub { font-size: 13.5pt; line-height: 1.55; color: rgba(255,255,255,0.88); max-width: 145mm; }
+  .cover .tags { display: flex; gap: 8px; margin-top: 16mm; flex-wrap: wrap; }
+  .cover .tags span { border-radius: 8px; padding: 8px 13px; font-size: 9.5pt; font-weight: 600; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18); color: #fff; }
+  .cover .bottom { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 16mm; padding-top: 6mm; border-top: 1px solid rgba(255,255,255,0.2); font-size: 9.5pt; color: rgba(255,255,255,0.82); }
+  .cover .bottom b { color: #fff; font-weight: 700; display: block; font-size: 10.5pt; }
+
+  /* About */
+  .two { display: grid; grid-template-columns: 1.05fr 1fr; gap: 9mm; margin-top: 5mm; }
+  .story h3 { font-size: 15pt; margin: 6px 0 10px; }
+  .story p { margin-bottom: 9px; font-size: 10.8pt; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; background: #fff; }
+  .card h3 { font-size: 12pt; margin: 6px 0 5px; }
+  .card p { font-size: 10pt; line-height: 1.55; }
+  .mission { background: var(--brand-50); border-color: var(--brand-100); }
+  .vision { background: var(--glow-100); border-color: #f8d7b5; }
+  .vision .eyebrow { color: var(--glow-400); }
+  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 5mm; }
+  .values h3 { margin-top: 10px; }
+  .num { width: 30px; height: 30px; border-radius: 9px; background: var(--logo-gradient); color: #fff; font-weight: 800; font-size: 10pt; display: flex; align-items: center; justify-content: center; }
+  .reg { margin-top: 4mm; background: var(--night-950); border-radius: 14px; padding: 14px 22px; display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 6mm; align-items: center; }
+  .reg .label { font-size: 8pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brand-400); font-weight: 700; }
+  .reg .value { font-size: 12pt; font-weight: 700; margin-top: 2px; color: #fff; }
+  .reg .intro { font-size: 9.5pt; color: rgba(255,255,255,0.85); line-height: 1.45; }
+  .reg .intro b { color: #fff; font-size: 11pt; display: block; margin-bottom: 2px; }
+
+  /* Services */
+  .svc-group { margin-top: 6mm; }
+  .svc-group h3 { font-size: 11.5pt; display: flex; align-items: center; gap: 10px; margin-bottom: 7px; }
+  .svc-group h3::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .svc-group h3 .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--logo-gradient); }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.5mm; }
+  .svc { border: 1px solid var(--line); border-radius: 11px; padding: 10px 12px; border-top: 3px solid var(--brand-700); }
+  .svc.ai { border-top-color: var(--brand-600); }
+  .svc.mk { border-top-color: #db2777; }
+  .svc.dc { border-top-color: #ea7a1f; }
+  .svc b { display: block; color: var(--heading); font-size: 10.3pt; line-height: 1.3; margin-bottom: 3px; }
+  .svc span { font-size: 9.4pt; color: var(--body); line-height: 1.45; display: block; }
+
+  /* Process + why */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-top: 6mm; }
+  .step { background: var(--surface); border-radius: 14px; padding: 14px 14px 16px; }
+  .step .n { font-size: 20pt; font-weight: 800; line-height: 1; color: var(--brand-600); }
+  .step h3 { font-size: 11.5pt; margin: 8px 0 5px; }
+  .step p { font-size: 9.6pt; line-height: 1.5; }
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin-top: 5mm; }
+  .why .card { display: flex; gap: 12px; align-items: flex-start; padding: 13px 16px; }
+  .why .card h3 { font-size: 11pt; margin: 0 0 3px; }
+  .why .card p { font-size: 9.6pt; }
+  .check { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--brand-100); color: var(--brand-700); font-weight: 800; font-size: 10pt; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .industries { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 6px; }
+  .industries span { background: var(--glow-100); color: var(--glow-400); border-radius: 999px; padding: 5px 12px; font-size: 9.2pt; font-weight: 600; }
+
+  /* Contact */
+  .contact { background: var(--night-950); }
+  .contact .glow1 { position: absolute; width: 160mm; height: 160mm; right: -60mm; bottom: -60mm; border-radius: 50%; background: radial-gradient(circle, rgba(192,38,211,0.4), rgba(192,38,211,0) 70%); }
+  .contact .glow2 { position: absolute; width: 120mm; height: 120mm; left: -40mm; top: -30mm; border-radius: 50%; background: radial-gradient(circle, rgba(255,154,60,0.22), rgba(255,154,60,0) 70%); }
+  .contact .inner { position: relative; height: 100%; display: flex; flex-direction: column; padding-bottom: 0; }
+  .contact .logo { height: 42px; align-self: flex-start; margin-bottom: 12mm; }
+  .contact .eyebrow { color: var(--brand-400); }
+  .contact h2 { color: #fff; font-size: 34pt; font-weight: 800; margin-top: 8px; }
+  .contact h2 em { font-style: italic; font-weight: 600; color: #f0abfc; }
+  .contact .lead { color: rgba(255,255,255,0.88); margin-top: 8px; }
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; margin-top: 10mm; }
+  .cbox { border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); border-radius: 14px; padding: 15px 18px; }
+  .cbox .label { font-size: 8pt; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brand-400); font-weight: 700; }
+  .cbox .value { font-size: 13pt; font-weight: 700; margin-top: 4px; color: #fff; }
+  .cbox .note { font-size: 9.5pt; color: rgba(255,255,255,0.78); margin-top: 3px; }
+  .cbox.wide { grid-column: span 2; }
+  .socials { display: grid; grid-template-columns: 1fr; gap: 5px; margin-top: 8px; }
+  .socials div { font-size: 10.3pt; color: #fff; display: flex; align-items: baseline; }
+  .socials b { flex: none; width: 92px; font-size: 8pt; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.7); font-weight: 600; }
+  .next { margin-top: 9mm; }
+  .next h3 { color: #fff; font-size: 13pt; margin-bottom: 4mm; }
+  .next-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; }
+  .next-steps div { border-left: 3px solid #f0abfc; padding: 2px 0 2px 12px; }
+  .next-steps b { display: block; color: #fff; font-size: 10.8pt; margin-bottom: 2px; }
+  .next-steps span { font-size: 9.5pt; color: rgba(255,255,255,0.8); line-height: 1.5; display: block; }
+  .cta { margin-top: auto; border-radius: 16px; padding: 18px 22px; background: var(--logo-gradient); display: flex; justify-content: space-between; align-items: center; color: #fff; }
+  .cta b { font-size: 15pt; display: block; }
+  .cta span { font-size: 10pt; white-space: nowrap; }
+  .cta .btn { background: #fff; color: var(--night-900); font-weight: 800; border-radius: 999px; padding: 9px 16px; font-size: 10pt; white-space: nowrap; }
+  .contact .legal { font-size: 8.5pt; color: rgba(255,255,255,0.65); margin-top: 5mm; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<!-- 1. COVER -->
+<section class="page cover">
+  <div class="grid"></div><div class="glow1"></div><div class="glow3"></div><div class="glow2"></div>
+  <div class="inner">
+    <img class="logo" src="../../public/brand/logo-tagline-white.svg" alt="Next Vision Technologies">
+    <div class="main">
+      <span class="pill">Lahore · Pakistan</span>
+      <h1>Company<br><em>Profile</em></h1>
+      <p class="sub">One team that plans, builds and grows your digital business, with AI and automation built in from day one.</p>
+      <div class="tags"><span>AI &amp; Automation</span><span>SaaS &amp; Custom Software</span><span>Websites &amp; E-Commerce</span><span>Digital Marketing</span></div>
+    </div>
+    <div class="bottom">
+      <div><b>Next Vision Technologies (Pvt.) Ltd.</b>28 Davis Road, Lahore, Pakistan</div>
+      <div style="text-align:right"><b>www.nextvision-technologies.com</b>December 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ABOUT -->
+<section class="page">
+  <div class="page-head"><img src="../../public/brand/logo-tagline.svg" alt="Next Vision Technologies"><span>About us</span></div>
+  <span class="eyebrow">About us</span>
+  <h2 class="title">We help businesses see what's next <span class="hl">and build it</span></h2>
+  <div class="rule"></div>
+  <p class="lead">Next Vision Technologies is a technology and marketing company working across AI, SaaS, websites and digital growth.</p>
+
+  <div class="two">
+    <div class="story">
+      <span class="eyebrow">Our story</span>
+      <h3>Built by engineers and marketers together</h3>
+      <p>We started Next Vision because businesses kept telling us the same thing: their website, marketing and software were handled by different people who never talked to each other.</p>
+      <p>Today one team plans, builds and grows your digital presence, with AI and automation built in from day one. You get one point of contact, one plan and one team accountable for results.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4.5mm">
+      <div class="card vision"><span class="eyebrow">Our vision</span><h3>The technology partner every growing business trusts</h3><p>To make AI, automation and modern software simple, affordable and useful for every business in Pakistan and beyond.</p></div>
+      <div class="card mission"><span class="eyebrow">Our mission</span><h3>Technology that pays for itself</h3><p>To give growing businesses the software, automation and marketing that large companies use, at a fixed price and with clear results: more leads, more sales and hours saved.</p></div>
+    </div>
+  </div>
+
+  <div class="values">
+    <div class="card"><div class="num">01</div><h3>Vision first</h3><p>We start from where your business needs to be, then choose the technology to get there.</p></div>
+    <div class="card"><div class="num">02</div><h3>Results over output</h3><p>We measure success in leads, sales and hours saved, not pages delivered.</p></div>
+    <div class="card"><div class="num">03</div><h3>Honest partnership</h3><p>Fixed quotes, clear timelines and straight answers, even when that means saying no.</p></div>
+  </div>
+
+  <div class="reg">
+    <div class="intro"><b>Registered &amp; verified</b>Private limited company, Companies Act 2017</div>
+    <div><div class="label">SECP CUIN</div><div class="value">0366776</div></div>
+    <div><div class="label">FBR NTN</div><div class="value">K680541</div></div>
+    <div><div class="label">Incorporated</div><div class="value">17 Nov 2026</div></div>
+  </div>
+
+  <div class="page-foot"><span><b>Next Vision Technologies</b> · Company Profile</span><span>02</span></div>
+</section>
+
+<!-- 3. SERVICES -->
+<section class="page">
+  <div class="page-head"><img src="../../public/brand/logo-tagline.svg" alt="Next Vision Technologies"><span>Services</span></div>
+  <span class="eyebrow">What we do</span>
+  <h2 class="title">Everything your business needs <span class="hl">to grow online</span></h2>
+  <div class="rule"></div>
+  <p class="lead">From AI that saves your team hours every week to websites and campaigns that bring in customers.</p>
+
+  <div class="svc-group">
+    <h3><span class="dot"></span>AI &amp; Automation</h3>
+    <div class="svc-grid">
+      <div class="svc ai"><b>AI Automation</b><span>Automate repetitive work with AI agents and smart workflows.</span></div>
+      <div class="svc ai"><b>AI Chatbot Development</b><span>24/7 chatbots for your website, WhatsApp and social inboxes.</span></div>
+      <div class="svc ai"><b>AI Lead Generation</b><span>Find, qualify and contact the right prospects with AI.</span></div>
+    </div>
+  </div>
+
+  <div class="svc-group">
+    <h3><span class="dot"></span>Development</h3>
+    <div class="svc-grid">
+      <div class="svc"><b>Custom Software</b><span>SaaS products, internal tools and systems built around your business.</span></div>
+      <div class="svc"><b>Web Development</b><span>Fast, modern websites and web apps that convert.</span></div>
+      <div class="svc"><b>Mobile App Development</b><span>iOS and Android apps with one shared codebase.</span></div>
+      <div class="svc"><b>CRM Development</b><span>Custom CRMs and CRM setup for sales and support teams.</span></div>
+      <div class="svc"><b>E-Commerce Solutions</b><span>End-to-end online stores, from catalogue to checkout.</span></div>
+      <div class="svc"><b>Shopify &amp; WordPress</b><span>Stores designed to sell and sites that are easy to manage.</span></div>
+    </div>
+  </div>
+
+  <div class="svc-group">
+    <h3><span class="dot"></span>Marketing</h3>
+    <div class="svc-grid">
+      <div class="svc mk"><b>Digital Marketing</b><span>Campaigns that bring measurable growth.</span></div>
+      <div class="svc mk"><b>SEO Services</b><span>Rank higher on Google and get found by buyers.</span></div>
+      <div class="svc mk"><b>Meta &amp; Google Ads</b><span>Paid campaigns that turn ad spend into customers.</span></div>
+    </div>
+  </div>
+
+  <div class="svc-group">
+    <h3><span class="dot"></span>Design &amp; Consulting</h3>
+    <div class="svc-grid">
+      <div class="svc dc"><b>Graphic Design</b><span>Logos, brand identity and marketing creatives.</span></div>
+      <div class="svc dc"><b>IT Consulting</b><span>Clear technology advice for business decisions.</span></div>
+      <div class="svc dc"><b>Care Agency Software</b><span>Recruitment and compliance system for care agencies.</span></div>
+    </div>
+  </div>
+
+  <div class="page-foot"><span><b>Next Vision Technologies</b> · Company Profile</span><span>03</span></div>
+</section>
+
+<!-- 4. HOW WE WORK -->
+<section class="page">
+  <div class="page-head"><img src="../../public/brand/logo-tagline.svg" alt="Next Vision Technologies"><span>How we work</span></div>
+  <span class="eyebrow">Our process</span>
+  <h2 class="title">A clear path <span class="hl">from idea to launch</span></h2>
+  <div class="rule"></div>
+  <p class="lead">Every project follows the same four steps, so you always know what is happening, what it costs and what comes next.</p>
+
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h3>Discovery</h3><p>We learn your goals, audience and constraints, and agree on what success looks like.</p></div>
+    <div class="step"><div class="n">02</div><h3>Planning</h3><p>Scope, timeline, architecture and a fixed quote you approve before work starts.</p></div>
+    <div class="step"><div class="n">03</div><h3>Build</h3><p>Design and development in short cycles, with a preview link at every stage.</p></div>
+    <div class="step"><div class="n">04</div><h3>Launch &amp; support</h3><p>Testing, go-live, handover training and ongoing support plans.</p></div>
+  </div>
+
+  <div style="margin-top:6mm">
+    <span class="eyebrow">Why Next Vision</span>
+    <h3 style="font-size:16pt;margin-top:5px">What you can expect from us</h3>
+  </div>
+  <div class="why">
+    <div class="card"><div class="check">✓</div><div><h3>One team, one plan</h3><p>Software, website and marketing from one team, so nothing falls between suppliers.</p></div></div>
+    <div class="card"><div class="check">✓</div><div><h3>AI built in from day one</h3><p>Chatbots and automation are part of the plan, not an expensive add-on later.</p></div></div>
+    <div class="card"><div class="check">✓</div><div><h3>Fixed quotes, no surprises</h3><p>You approve the scope and price before work starts.</p></div></div>
+    <div class="card"><div class="check">✓</div><div><h3>You own your work</h3><p>Code and designs belong to you once the project is paid in full.</p></div></div>
+    <div class="card"><div class="check">✓</div><div><h3>Fast response</h3><p>A clear plan and fixed price within 24 hours of your enquiry.</p></div></div>
+    <div class="card"><div class="check">✓</div><div><h3>Support after launch</h3><p>Monthly care plans for updates, monitoring, fixes and growth.</p></div></div>
+  </div>
+
+  <div style="margin-top:5mm">
+    <span class="eyebrow">Industries we build for</span>
+    <div class="industries"><span>Healthcare &amp; Clinics</span><span>Logistics &amp; Courier</span><span>E-Commerce &amp; Retail</span><span>Hospitality</span><span>Real Estate</span><span>Care Agencies</span><span>Professional Services</span></div>
+  </div>
+
+  <div class="page-foot"><span><b>Next Vision Technologies</b> · Company Profile</span><span>04</span></div>
+</section>
+
+<!-- 5. CONTACT -->
+<section class="page contact">
+  <div class="glow2"></div><div class="glow1"></div>
+  <div class="inner">
+    <img class="logo" src="../../public/brand/logo-tagline-white.svg" alt="Next Vision Technologies">
+    <span class="eyebrow">Contact us</span>
+    <h2>Let's build <em>what's next</em></h2>
+    <p class="lead">Tell us about your project and get a clear plan with a fixed price within 24 hours.</p>
+
+    <div class="cgrid">
+      <div class="cbox"><div class="label">WhatsApp</div><div class="value">+44 7448 091908</div><div class="note">Message us any time</div></div>
+      <div class="cbox"><div class="label">Email</div><div class="value" style="font-size:10.5pt;white-space:nowrap">nextvisiontechnologies.pvt.ltd@gmail.com</div><div class="note">We reply within one business day</div></div>
+      <div class="cbox"><div class="label">Office</div><div class="value">28 Davis Road, Lahore</div><div class="note">Garhi Shahu, Lahore 54000, Pakistan</div></div>
+      <div class="cbox"><div class="label">Website</div><div class="value">nextvision-technologies.com</div><div class="note">Services, projects, pricing and blog</div></div>
+      <div class="cbox wide"><div class="label">Follow us</div>
+        <div class="socials">
+          <div><b>LinkedIn</b>linkedin.com/company/next-vision-technologies-pvt-ltd</div>
+          <div><b>Facebook</b>facebook.com/nextvisiontechnologies</div>
+          <div><b>Instagram</b>instagram.com/nextvisiontechnologies</div>
+          <div><b>YouTube</b>youtube.com/@nextvision-technologies</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="next">
+      <h3>What happens next</h3>
+      <div class="next-steps">
+        <div><b>1. Share your idea</b><span>Send a WhatsApp message or email with a few lines about your project.</span></div>
+        <div><b>2. Free consultation</b><span>We discuss your goals, budget and timeline with you.</span></div>
+        <div><b>3. Fixed quote in 24h</b><span>You receive a clear plan and price to approve.</span></div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <div><b>Get a free quote</b><span>Free consultation · fixed price · reply within 24 hours</span></div>
+      <div class="btn">nextvision-technologies.com/contact</div>
+    </div>
+    <div class="legal"><span>Next Vision Technologies (Private) Limited · SECP CUIN 0366776 · NTN K680541</span><span>© 2026</span></div>
+  </div>
+</section>
+
+</body>
+</html>
