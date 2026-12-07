@@ -5,6 +5,41 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-07: UK address added (76 High St, Croydon CR0 1NA)
+- Address taken from the owner's Google listing screenshot (kgmid `/g/11_1n7dn5v`). `src/content/site.ts`: `offices` UK address and `mapOffices` UK entry now have address, Google link (https://share.google/670I4xWuyW7fS90jp), map pin (`kgmid`) and directions, so the footer shows the UK map like Lahore.
+- `company-profile/company-profile.html` + PDF: UK office box shows the Croydon address; cover footer lists both. Rendered again (6 pages).
+- `npm run lint` and `npm run build` pass. Not yet checked in the browser.
+
+
+## 2026-12-07: Company profile PDF updated (company-profile.html -> company-profile.pdf)
+- `AI_working/company-profile/company-profile.html` edited and re-rendered to `company-profile.pdf` (now 6 pages): cover shows "Pakistan · United Kingdom"; About has a longer story; **new Team page (page 5)** with photos, roles, education and bios from `team.ts`; Contact now lists the **Pakistan number +92 300 3209005 only** (UK WhatsApp removed from the profile) and **both offices** (UK first, then Pakistan).
+- Vision, mission and values were already in the profile and are unchanged.
+- My earlier separate reportlab PDF was deleted so there is one source of truth.
+- **Owner still has to give:** the full UK street address (the UK office shows "United Kingdom" + the Google listing link). The Pakistan number is not shown on the website, only in this profile and `seo-off-page-kit.md`.
+
+## 2026-12-07: Footer "Find us on Google" now shows UK office first, then Pakistan
+- `src/content/site.ts`: new `mapOffices` list (UK first, then Lahore). Each has heading, address, Google share link, `mapQuery`, optional `kgmid`, `directionsQuery`. `site.google` is kept for structured data.
+- `src/components/layout/Footer.tsx`: the single Lahore block became a loop over `mapOffices`. The map and "Get directions" button are hidden while `mapQuery` / `directionsQuery` are empty.
+- **Owner still has to give:** the full UK street address. The share link (https://share.google/uQ3wj8Drjy2h9X36D) needs JavaScript so it could not be read. Until `address`, `mapQuery` and `directionsQuery` for `key: "uk"` are filled in, the UK block shows "United Kingdom" and a "View on Google" button only. Also set `offices[1].address`.
+- Blog covers: the four new posts use flat purple illustrations. Photo generation failed (Higgsfield plan too low); owner to choose between upgrading, supplying photos, or a redesign.
+- `npm run lint` and `npm run build` pass.
+
+## 2026-12-07: Keywords from the owner's second Search Console report (Gezora data)
+The report is for another site (Gezora: roleplay chatbot, procurement AI, digital transformation, RAG). Only the keywords that fit Next Vision's real services were taken.
+- **2 new solution pages** (`locations.ts` + `(locations)/<slug>/page.tsx`): `/digital-transformation-consultant` (built on the IT consulting service) and `/custom-ai-agent-development` (built on AI automation). Same template as the UK pages: quick answer, Service + FAQ schema, WhatsApp CTA.
+- **2 new blog posts** (`blog.ts`, writer Babar Ali, reviewer Ehtisham Iftikhar): `how-to-automate-business-processes` and `rag-data-sources-explained`, with 4K original-graphic covers `how-to-automate-business-processes.webp` and `rag-data-sources-explained.webp`. They link to each other, to the new pages, the chatbot guide and the HR automation post.
+- Footer links added; keywords added to `seo.ts`.
+- **Deliberately skipped**: "best ai chatbot for roleplay" (biggest traffic, but entertainment users with no buying intent and off-brand), "gezora" brand queries (another company), procurement AI (not a Next Vision service), voice agents for restaurants (no such service is listed; add the service first if it is real), "KSA" (no presence there).
+
+## 2026-12-07: Search Console keyword work (UK pages, GEO/AIO blocks, 2 blogs)
+Based on the owner's Search Console queries (AI chatbot UK/London, WhatsApp automation UK, custom WordPress UK, online marketing in Pakistan, startups, brand queries).
+- **3 new UK landing pages** (content in `src/content/locations.ts`, routes `src/app/(locations)/<slug>/page.tsx`): `/ai-chatbot-development-uk`, `/whatsapp-automation-uk`, `/wordpress-development-uk`. Each has a keyword title, a custom `metaDescription`, a "quick answer" box, 5 FAQs (FAQPage JSON-LD), reasons, process and internal links to services, the GDPR page and blogs. London is mentioned as a served area only (no London office is claimed).
+- **LocationView** (`features/locations/LocationView.tsx`): new optional fields `metaDescription`, `quickAnswer`, `serviceType` on `LocationPage` (now exported). Added a Service JSON-LD (areaServed UK, or Pakistan + UK), an "In short" answer box with a visible "Last updated" date (SXO / GEO / AIO), and a WhatsApp CTA next to "Get a free quote". The two existing location pages also got a quick answer.
+- **seo.ts**: location entries use `metaDescription` when set; service titles now lead with the searched phrases (AI automation services Pakistan & UK, AI lead generation Pakistan & UK, care recruitment software UK, SEO expert Lahore/Pakistan/UK); more keywords; `SITE_UPDATED` = 2026-12-07.
+- **Footer**: links to the three new UK pages (internal linking).
+- **2 new blog posts** (`blog.ts`, written by Babar Ali, reviewer Muhammad Ahsan Khan via category): `online-marketing-in-pakistan-best-practices` and `digital-marketing-for-startups-in-pakistan`, each with FAQs, table, internal links. Covers are original 3840x2160 WebP graphics. The Day 1 chatbot pillar post now links to the UK chatbot and WhatsApp pages.
+- **Not done / owner to decide**: no Croydon page (no Croydon office exists, a page would be misleading); no chatbot-cost post (no verified prices exist; add real package prices first); naming of "Ehtisham Malik" vs "Iftikhar" still unresolved (people search both); UK street address still missing; Google Business Profile and review collection are off-site tasks; request indexing of the new URLs in Search Console after deploy.
+
 <<<<<<< Updated upstream
 ## 2026-12-04: Reviewer photo in blog header
 - `app/blog/[slug]/page.tsx`: the byline now shows the reviewer's round photo next to "Reviewed by <name>", matching the writer's. (The author/reviewer cards at the bottom already showed both photos.)

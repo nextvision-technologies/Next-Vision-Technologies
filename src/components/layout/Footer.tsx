@@ -50,38 +50,44 @@ export function Footer() {
       </div>
 
       {/* Google Business Profile + map (lazy: loads only when the visitor scrolls down to it) */}
-      <div className="relative border-t border-white/10">
-        <div className="container-page grid gap-8 py-12 lg:grid-cols-[1fr_2fr] lg:items-center lg:gap-12">
-          <div className="flex flex-col gap-4">
-            <p className="text-xs font-semibold tracking-[0.16em] text-glow-400 uppercase">Find us on Google</p>
-            <h3 className="text-2xl font-bold text-white">Visit our Lahore office</h3>
-            <p className="flex gap-2.5 text-sm leading-relaxed text-white/75">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-glow-400" aria-hidden />
-              <span><strong className="font-semibold text-white">{site.name} (Pvt.) Ltd.</strong><br />{site.offices[0].address}</span>
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <a href={site.google.profileUrl} target="_blank" rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-night-900 transition hover:bg-white/90">
-                <Star className="size-4 text-glow-400" aria-hidden /> View on Google
-              </a>
-              <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.google.directionsQuery)}`} target="_blank" rel="noopener noreferrer"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">
-                <Navigation className="size-4" aria-hidden /> Get directions
-              </a>
+      {site.mapOffices.map((o) => (
+        <div key={o.key} className="relative border-t border-white/10">
+          <div className="container-page grid gap-8 py-12 lg:grid-cols-[1fr_2fr] lg:items-center lg:gap-12">
+            <div className="flex flex-col gap-4">
+              <p className="text-xs font-semibold tracking-[0.16em] text-glow-400 uppercase">Find us on Google</p>
+              <h3 className="text-2xl font-bold text-white">{o.heading}</h3>
+              <p className="flex gap-2.5 text-sm leading-relaxed text-white/75">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-glow-400" aria-hidden />
+                <span><strong className="font-semibold text-white">{site.name} (Pvt.) Ltd.</strong><br />{o.address}</span>
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a href={o.profileUrl} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-night-900 transition hover:bg-white/90">
+                  <Star className="size-4 text-glow-400" aria-hidden /> View on Google
+                </a>
+                {o.directionsQuery && (
+                  <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(o.directionsQuery)}`} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition hover:bg-white/10">
+                    <Navigation className="size-4" aria-hidden /> Get directions
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)]">
-            <iframe
-              title={`Map showing ${site.name} office in Lahore`}
-              src={`https://www.google.com/maps?q=${encodeURIComponent(site.google.mapName)}&kgmid=${encodeURIComponent(site.google.kgmid)}&output=embed`}
-              className="block h-72 w-full sm:h-80 lg:h-96"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
+            {o.mapQuery && (
+              <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-[0_20px_50px_-20px_rgb(0_0_0/0.6)]">
+                <iframe
+                  title={`Map showing the ${o.heading.replace("Visit our ", "")}`}
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(o.mapQuery)}${o.kgmid ? `&kgmid=${encodeURIComponent(o.kgmid)}` : ""}&output=embed`}
+                  className="block h-72 w-full sm:h-80 lg:h-96"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+            )}
           </div>
         </div>
-      </div>
+      ))}
 
       <div className="relative border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/55 sm:flex-row">
@@ -89,6 +95,11 @@ export function Footer() {
           <div className="flex flex-wrap justify-center gap-4 sm:gap-5">
             <Link href="/software-house-lahore" className="hover:text-white">Software house in Lahore</Link>
             <Link href="/web-development-company-uk" className="hover:text-white">Web development UK</Link>
+            <Link href="/ai-chatbot-development-uk" className="hover:text-white">AI chatbot development UK</Link>
+            <Link href="/whatsapp-automation-uk" className="hover:text-white">WhatsApp automation UK</Link>
+            <Link href="/wordpress-development-uk" className="hover:text-white">WordPress development UK</Link>
+            <Link href="/custom-ai-agent-development" className="hover:text-white">Custom AI agent development</Link>
+            <Link href="/digital-transformation-consultant" className="hover:text-white">Digital transformation consultant</Link>
           </div>
         </div>
       </div>

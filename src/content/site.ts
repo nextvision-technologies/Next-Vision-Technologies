@@ -15,7 +15,7 @@ export const site = {
   whatsapp: "447448091908", // WhatsApp number, international format, digits only
   offices: [
     { label: "Pakistan Office", address: "28 Davis Road, Lahore, Punjab, Pakistan" }, // registered office (SECP/FBR documents)
-    { label: "UK Office", address: "United Kingdom" }, // TODO: add street address
+    { label: "UK Office", address: "76 High St, Croydon CR0 1NA, United Kingdom" },
   ],
   // Google Business Profile, shown as a map in the footer (no API key needed).
   // `kgmid` is the listing's Google Knowledge Graph ID: with `mapName` it pins only our listing and opens its info card.
@@ -26,6 +26,28 @@ export const site = {
     kgmid: "/g/11_1lpfmmp",
     directionsQuery: "Next Vision Technologies Pvt. Ltd., 28 Davis Road, Garhi Shahu, Lahore 54000",
   },
+  // "Find us on Google" blocks in the footer, shown in this order (UK first, then Pakistan).
+  // `mapQuery` is the address or place name Google Maps pins in the embed; leave it empty and the map is hidden.
+  mapOffices: [
+    {
+      key: "uk",
+      heading: "Visit our UK office",
+      address: "76 High St, Croydon CR0 1NA, United Kingdom",
+      profileUrl: "https://share.google/670I4xWuyW7fS90jp",
+      mapQuery: "Next Vision Technologies Pvt. Ltd.", // with `kgmid` this pins our Croydon listing only
+      kgmid: "/g/11_1n7dn5v",
+      directionsQuery: "Next Vision Technologies Pvt. Ltd., 76 High St, Croydon CR0 1NA, United Kingdom",
+    },
+    {
+      key: "pk",
+      heading: "Visit our Lahore office",
+      address: "28 Davis Road, Lahore, Punjab, Pakistan",
+      profileUrl: "https://share.google/EVQmjR9jFzx2MvSQc",
+      mapQuery: "Next Vision Technologies Pvt. Ltd.",
+      kgmid: "/g/11_1lpfmmp",
+      directionsQuery: "Next Vision Technologies Pvt. Ltd., 28 Davis Road, Garhi Shahu, Lahore 54000",
+    },
+  ] as { key: string; heading: string; address: string; profileUrl: string; mapQuery: string; kgmid?: string; directionsQuery: string }[],
   socials: {
     facebook: "https://www.facebook.com/nextvisiontechnologies",
     instagram: "https://www.instagram.com/nextvisiontechnologies/",

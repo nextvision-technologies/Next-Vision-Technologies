@@ -2,7 +2,7 @@
 
 > **Read this first.** It explains what every file does, where new code belongs and the traps that have already cost time.
 > Keep it accurate: after every task, update the sections your change affects and add an entry to [CHANGELOG.md](CHANGELOG.md).
-> Last updated: 2026-12-04
+> Last updated: 2026-12-07
 
 ---
 
@@ -96,7 +96,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | `contact/page.tsx`, `book-demo/page.tsx` | Contact form and demo booking |
 | `(legal)/*/page.tsx` | Terms, privacy, refund, GDPR, security, cookies (all render `LegalView`) |
 | `(legal)/company-registration/page.tsx` | **Company Registration**: registration details (no incorporation date card, owner's request), official documents (popup viewer, no download), verify steps, SECP online record, fraud notice, FAQ (renders `CompanyRegistrationView`). First item in the Legal menu and footer |
-| `(locations)/*/page.tsx` | Local SEO pages: software-house-lahore, web-development-company-uk |
+| `(locations)/*/page.tsx` | Local SEO pages: software-house-lahore, web-development-company-uk, ai-chatbot-development-uk, whatsapp-automation-uk, wordpress-development-uk (to add one: add an entry to `locations.ts` and a 5-line page.tsx; footer link optional) |
 | `site-map/page.tsx` | Human-readable sitemap built from `content/seo.ts` |
 | `sitemap.ts`, `robots.ts`, `manifest.ts` | sitemap.xml, robots.txt, web manifest |
 | `opengraph-image.tsx` | Default social share image |
@@ -144,7 +144,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | File | Holds |
 |---|---|
 | `company.ts` | Legal registration facts (legal name, SECP CUIN 0366776, FBR No. K680541, incorporation 17 Nov 2026, registered office), `secpRecord`, `companyDocuments`, trust points and FAQs. Values copied exactly from the documents |
-| `site.ts` | Company name, URL, `emailLink(subject?, body?)` + `emailBodies` (every email link opens the mail app with our address, a subject and a template; never write `mailto:` by hand), GTM container ID (`gtmId`), Google Business Profile (`google`: share link, map name, `kgmid` /g/11_1lpfmmp, directions query), email, phones, offices, socials, stats, `whatsappLink()` |
+| `site.ts` | Company name, URL, `emailLink(subject?, body?)` + `emailBodies` (every email link opens the mail app with our address, a subject and a template; never write `mailto:` by hand), GTM container ID (`gtmId`), Google Business Profile (`google`: share link, map name, `kgmid` /g/11_1lpfmmp, directions query), `mapOffices` (footer "Find us on Google" blocks, UK first then Lahore; empty `mapQuery` hides the map), email, phones, offices, socials, stats, `whatsappLink()` |
 | `navigation.ts` | `mainNav` (mega menu groups) and `footerNav` |
 | `services.ts` | 16 services, `getService()`, `serviceCategories` |
 | `projects.ts` | `projectStats` (company totals: 100+ projects, 50+ websites, 30+ software & AI, 20+ industries) and 19 Projects Gallery entries (`type`: Website / Software / AI, `publicSite: false` hides the live link for login-only software) |
@@ -236,3 +236,5 @@ Check every page as an image afterwards (`pypdfium2`), since content that overfl
 
 ## Note (2026-12-04)
 - `AI_working/letterhead/` holds the company letterhead PDF. Blog series on AI chatbots started: pillar post `ai-chatbot-development-guide` (owner-supplied photo cover, 3840x2160 WebP).
+
+- (2026-12-07) `LocationPage` has optional `metaDescription`, `quickAnswer`, `serviceType`; `LocationView` renders the quick-answer box and Service JSON-LD from them.

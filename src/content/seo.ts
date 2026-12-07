@@ -5,7 +5,7 @@ import { services } from "./services";
 import { posts, postImage } from "./blog";
 import { jobs } from "./jobs";
 import { memberSlug, SHOW_TEAM, team } from "./team";
-import { locations } from "./locations";
+import { locations, type LocationPage } from "./locations";
 import { legalPages } from "./legal";
 import { site } from "./site";
 
@@ -23,7 +23,7 @@ export type SeoEntry = {
 };
 
 /** Date the site content was last reviewed. Bump it when pages change significantly. */
-export const SITE_UPDATED = "2026-11-19";
+export const SITE_UPDATED = "2026-12-07";
 
 /**
  * Keyword-targeted titles and descriptions for service pages, based on the Google Search Console
@@ -44,8 +44,8 @@ const serviceSeo: Record<string, { title: string; description: string }> = {
     description: "Chatbot development for UK and Pakistani businesses: AI chatbots and WhatsApp automation that answer customers 24/7, capture leads and book appointments.",
   },
   "ai-automation": {
-    title: "AI Automation & Chatbot Automation Services",
-    description: "AI automation services: chatbot automation, AI agents and smart workflows that remove manual work and connect your apps. Free consultation in 24 hours.",
+    title: "AI Automation Services Pakistan & UK",
+    description: "AI automation services in Pakistan and the UK: chatbot automation, AI agents and smart workflows that remove manual work and connect your apps. Free consultation.",
   },
   "shopify-development": {
     title: "Shopify Store Developers UK & Pakistan",
@@ -56,8 +56,8 @@ const serviceSeo: Record<string, { title: string; description: string }> = {
     description: "Custom WordPress development for UK and Pakistani businesses: bespoke themes, plugins and WooCommerce stores you can manage yourself. Free quote.",
   },
   seo: {
-    title: "SEO Services UK & Pakistan",
-    description: "SEO services for UK and Pakistani businesses: technical SEO, local SEO, content and safe link building that lift your Google rankings. Free SEO audit.",
+    title: "SEO Expert & SEO Services Lahore, Pakistan & UK",
+    description: "SEO expert and SEO services in Lahore, across Pakistan and the UK: technical SEO, local SEO, content and safe link building that lift your Google rankings.",
   },
   "meta-google-ads": {
     title: "Google Ads & Meta Ads Management (PPC)",
@@ -72,22 +72,22 @@ const serviceSeo: Record<string, { title: string; description: string }> = {
     description: "Web development for UK and Pakistani businesses: fast, mobile-first websites and web apps with on-page SEO built in to turn visitors into customers.",
   },
   "ai-lead-generation": {
-    title: "AI Lead Generation Services UK & Pakistan",
-    description: "AI lead generation for UK and Pakistani businesses: find, qualify and contact the right prospects automatically, so your sales team talks to real buyers.",
+    title: "AI Lead Generation Pakistan & UK",
+    description: "AI lead generation in Pakistan and the UK: find, qualify and contact the right prospects automatically, so your sales team talks to real buyers. Free consultation.",
   },
   "it-consulting": {
     title: "IT Consulting Services UK & Pakistan",
     description: "Vendor-neutral IT consulting for UK and Pakistani businesses: software, cloud, security and AI adoption advice with a practical roadmap your team can follow.",
   },
   "care-agency-recruitment-compliance-system": {
-    title: "Care Agency Recruitment & Compliance Software",
-    description: "Recruitment and compliance system for UK care agencies: applicant tracking, DBS and document expiry alerts, training records and audit-ready reports.",
+    title: "Care Recruitment Software UK for Care Agencies",
+    description: "Care recruitment and compliance software for UK care agencies: applicant tracking, DBS and document expiry alerts, training records and audit-ready reports.",
   },
 };
 
 export const keywords = [
   "bespoke CRM development UK", "CRM software development company", "custom CRM development", "bespoke software development",
-  "chatbot development UK", "WhatsApp automation UK", "chatbot automation", "Shopify developers UK", "custom WordPress development UK",
+  "chatbot development UK", "AI chatbot development UK", "AI chatbot development London", "WhatsApp automation UK", "WordPress automation agency UK", "AI lead generation Pakistan", "digital transformation consultant", "custom AI agent development", "how to automate business processes", "AI automation services Pakistan", "chatbot automation", "Shopify developers UK", "custom WordPress development UK",
   "digital marketing for startups Pakistan", "PPC management",
   "software house Lahore", "IT company Pakistan", "web development company UK", "AI automation",
   "AI chatbot development", "WhatsApp chatbot", "SaaS development", "website development",
@@ -208,10 +208,13 @@ export function allSeoEntries({ includeHidden = false } = {}): SeoEntry[] {
       title: `${j.title} Job (${j.location})`,
       description: clip(`${j.type} ${j.title} role at Next Vision Technologies, ${j.location}. ${j.summary} Apply by email or WhatsApp.`),
     })),
-    ...(Object.keys(locations) as (keyof typeof locations)[]).map<SeoEntry>((slug) => ({
-      path: `/${slug}`, group: "Locations", priority: 0.8, changeFrequency: "monthly",
-      title: locations[slug].title, description: clip(locations[slug].intro),
-    })),
+    ...(Object.keys(locations) as (keyof typeof locations)[]).map<SeoEntry>((slug) => {
+      const l: LocationPage = locations[slug];
+      return {
+        path: `/${slug}`, group: "Locations", priority: 0.8, changeFrequency: "monthly",
+        title: l.title, description: l.metaDescription ?? clip(l.intro),
+      };
+    }),
     ...legalPages.map<SeoEntry>((l) => ({
       path: `/${l.slug}`, group: "Legal", priority: 0.3, changeFrequency: "yearly",
       title: l.title, description: clip(l.summary),

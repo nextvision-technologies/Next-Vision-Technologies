@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { CheckCircle2, MapPin } from "lucide-react";
-import { locations } from "@/content/locations";
+import { locations, type LocationPage } from "@/content/locations";
 import { services } from "@/content/services";
-import { site } from "@/content/site";
+import { site, whatsappLink } from "@/content/site";
+import { SITE_UPDATED } from "@/content/seo";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand, Faq, ProcessSteps, StatsStrip } from "@/components/sections/Blocks";
 import { ServiceCard } from "@/components/cards/ServiceCard";
@@ -19,18 +20,48 @@ export const locationMetadata = (slug: Slug): Metadata => pageMetadata(`/${slug}
 const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1");
 
 export function LocationView({ slug }: { slug: Slug }) {
-  const l = locations[slug];
+  const l: LocationPage = locations[slug];
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: l.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })),
   };
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: l.title,
+    serviceType: l.serviceType ?? l.title,
+    description: l.quickAnswer ?? l.intro,
+    url: `${site.url}/${slug}`,
+    provider: { "@type": "Organization", name: site.name, url: site.url },
+    areaServed: slug.endsWith("-uk")
+      ? { "@type": "Country", name: "United Kingdom" }
+      : [{ "@type": "Country", name: "Pakistan" }, { "@type": "Country", name: "United Kingdom" }],
+  };
+  const jsonLd = (data: object) => (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
+  );
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
+      {jsonLd(faqJsonLd)}
+      {jsonLd(serviceJsonLd)}
       <PageHero crumbs={[{ label: l.title }]} eyebrow={l.title} title={l.heading} text={l.intro}>
-        <Button href="/contact" size="lg">Get a free quote</Button>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Button href="/contact" size="lg">Get a free quote</Button>
+          <Button href={whatsappLink(`Hi Next Vision, I'd like to talk about ${l.title}.`)} variant="secondary" size="lg">Chat on WhatsApp</Button>
+        </div>
       </PageHero>
+      {l.quickAnswer && (
+        <section className="container-page pt-12" aria-label="Quick answer">
+          <div className="rounded-card border border-line bg-surface p-6 sm:p-8">
+            <p className="text-xs font-semibold tracking-[0.14em] text-brand-600 uppercase">In short</p>
+            <p className="mt-2 text-lg leading-relaxed text-heading">{l.quickAnswer}</p>
+            <p className="mt-3 text-xs text-muted">
+              Last updated {new Date(SITE_UPDATED).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+            </p>
+          </div>
+        </section>
+      )}
       <section className="container-page py-16"><StatsStrip /></section>
 
       {/* Long-form local content */}

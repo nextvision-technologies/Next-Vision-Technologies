@@ -57,7 +57,7 @@
   /* About */
   .two { display: grid; grid-template-columns: 1.05fr 1fr; gap: 9mm; margin-top: 5mm; }
   .story h3 { font-size: 15pt; margin: 6px 0 10px; }
-  .story p { margin-bottom: 9px; font-size: 10.8pt; }
+  .story p { margin-bottom: 7px; font-size: 10pt; line-height: 1.5; }
   .card { border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; background: #fff; }
   .card h3 { font-size: 12pt; margin: 6px 0 5px; }
   .card p { font-size: 10pt; line-height: 1.55; }
@@ -100,6 +100,17 @@
   .industries { margin-top: 3mm; display: flex; flex-wrap: wrap; gap: 6px; }
   .industries span { background: var(--glow-100); color: var(--glow-400); border-radius: 999px; padding: 5px 12px; font-size: 9.2pt; font-weight: 600; }
 
+  /* Team */
+  .tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 6mm; }
+  .tcard { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fff; }
+  .tcard .top { display: flex; gap: 12px; align-items: center; margin-bottom: 9px; }
+  .tcard img { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; border: 3px solid var(--glow-100); flex: none; }
+  .tcard h3 { font-size: 12.5pt; margin: 0 0 2px; }
+  .tcard .role { font-size: 9.2pt; font-weight: 700; color: var(--brand-600); line-height: 1.3; }
+  .tcard .meta { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .tcard .meta span { background: var(--brand-50); color: var(--brand-700); border-radius: 999px; padding: 3px 9px; font-size: 8.2pt; font-weight: 600; }
+  .tcard p { font-size: 9.3pt; line-height: 1.5; }
+
   /* Contact */
   .contact { background: var(--night-950); }
   .contact .glow1 { position: absolute; width: 160mm; height: 160mm; right: -60mm; bottom: -60mm; border-radius: 50%; background: radial-gradient(circle, rgba(192,38,211,0.4), rgba(192,38,211,0) 70%); }
@@ -140,13 +151,13 @@
   <div class="inner">
     <img class="logo" src="../../public/brand/logo-tagline-white.svg" alt="Next Vision Technologies">
     <div class="main">
-      <span class="pill">Lahore · Pakistan</span>
+      <span class="pill">Pakistan · United Kingdom</span>
       <h1>Company<br><em>Profile</em></h1>
       <p class="sub">One team that plans, builds and grows your digital business, with AI and automation built in from day one.</p>
       <div class="tags"><span>AI &amp; Automation</span><span>SaaS &amp; Custom Software</span><span>Websites &amp; E-Commerce</span><span>Digital Marketing</span></div>
     </div>
     <div class="bottom">
-      <div><b>Next Vision Technologies (Pvt.) Ltd.</b>28 Davis Road, Lahore, Pakistan</div>
+      <div><b>Next Vision Technologies (Pvt.) Ltd.</b>28 Davis Road, Lahore, Pakistan · 76 High St, Croydon, UK</div>
       <div style="text-align:right"><b>www.nextvision-technologies.com</b>December 2026</div>
     </div>
   </div>
@@ -166,6 +177,7 @@
       <h3>Built by engineers and marketers together</h3>
       <p>We started Next Vision because businesses kept telling us the same thing: their website, marketing and software were handled by different people who never talked to each other.</p>
       <p>Today one team plans, builds and grows your digital presence, with AI and automation built in from day one. You get one point of contact, one plan and one team accountable for results.</p>
+      <p>We are a registered company in Lahore with a presence in the UK, serving start-ups and established brands in Pakistan, the UK and beyond. Every project starts with a discovery call and a fixed written quote.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:4.5mm">
       <div class="card vision"><span class="eyebrow">Our vision</span><h3>The technology partner every growing business trusts</h3><p>To make AI, automation and modern software simple, affordable and useful for every business in Pakistan and beyond.</p></div>
@@ -275,7 +287,31 @@
   <div class="page-foot"><span><b>Next Vision Technologies</b> · Company Profile</span><span>04</span></div>
 </section>
 
-<!-- 5. CONTACT -->
+<!-- 5. TEAM -->
+<section class="page">
+  <div class="page-head"><img src="../../public/brand/logo-tagline.svg" alt="Next Vision Technologies"><span>Our team</span></div>
+  <span class="eyebrow">Our team</span>
+  <h2 class="title">The people <span class="hl">behind Next Vision</span></h2>
+  <div class="rule"></div>
+  <p class="lead">A hands-on leadership team that combines software engineering, AI, SEO and business strategy, so every project has the right expert behind it.</p>
+  <div class="tgrid">
+    <div class="tcard"><div class="top"><img src="../../public/team/ali-raza.webp" alt="Ali Raza"><div><h3>Ali Raza</h3><div class="role">CEO &amp; Founder</div></div></div>
+      <div class="meta"><span>Senior Software Engineer</span><span>BSCS, Virtual University of Pakistan</span><span>3+ years</span></div>
+      <p>Ali is a senior software engineer with over three years of experience building websites, web applications and custom software. He works across the full stack with React, Next.js and Node.js, focusing on clean architecture, fast performance and reliable delivery.</p></div>
+    <div class="tcard"><div class="top"><img src="../../public/team/muhammad-ahsan-khan.webp" alt="Muhammad Ahsan Khan"><div><h3>Muhammad Ahsan Khan</h3><div class="role">Director &amp; Owner</div></div></div>
+      <div class="meta"><span>Business Strategy &amp; Growth</span><span>BBA, FAST University</span></div>
+      <p>Ahsan sets the direction of Next Vision Technologies and ties every service to clear business goals. He guides client partnerships, project planning and growth strategy, so clients get solutions that deliver measurable returns, not just technology.</p></div>
+    <div class="tcard"><div class="top"><img src="../../public/team/babar-ali.webp" alt="Babar Ali"><div><h3>Babar Ali</h3><div class="role">COO &amp; Head of Sales</div></div></div>
+      <div class="meta"><span>SEO Expert</span><span>BBIS, UMT</span><span>3+ years in SEO</span></div>
+      <p>Babar helps businesses grow their organic visibility on Google. His work covers technical SEO audits, keyword research, on-page optimisation, content strategy, local SEO and link building, so rankings turn into qualified traffic, leads and sales.</p></div>
+    <div class="tcard"><div class="top"><img src="../../public/team/ehtisham-malik.webp" alt="Ehtisham Malik"><div><h3>Ehtisham Malik</h3><div class="role">Chief Technology Officer (CTO)</div></div></div>
+      <div class="meta"><span>AI Engineer</span><span>Virtual University of Pakistan</span><span>2+ years</span></div>
+      <p>Ehtisham builds AI-powered software and backend systems: intelligent chatbots, workflow automations and LLM integrations, plus the secure APIs, databases and server-side logic behind them.</p></div>
+  </div>
+  <div class="page-foot"><span><b>Next Vision Technologies</b> · Company Profile</span><span>05</span></div>
+</section>
+
+<!-- 6. CONTACT -->
 <section class="page contact">
   <div class="glow2"></div><div class="glow1"></div>
   <div class="inner">
@@ -285,10 +321,10 @@
     <p class="lead">Tell us about your project and get a clear plan with a fixed price within 24 hours.</p>
 
     <div class="cgrid">
-      <div class="cbox"><div class="label">WhatsApp</div><div class="value">+44 7448 091908</div><div class="note">Message us any time</div></div>
+      <div class="cbox"><div class="label">Phone / WhatsApp</div><div class="value">+92 300 3209005</div><div class="note">Message or call us any time</div></div>
       <div class="cbox"><div class="label">Email</div><div class="value" style="font-size:10.5pt;white-space:nowrap">nextvisiontechnologies.pvt.ltd@gmail.com</div><div class="note">We reply within one business day</div></div>
-      <div class="cbox"><div class="label">Office</div><div class="value">28 Davis Road, Lahore</div><div class="note">Garhi Shahu, Lahore 54000, Pakistan</div></div>
-      <div class="cbox"><div class="label">Website</div><div class="value">nextvision-technologies.com</div><div class="note">Services, projects, pricing and blog</div></div>
+      <div class="cbox"><div class="label">United Kingdom office</div><div class="value">76 High St, Croydon</div><div class="note">Croydon CR0 1NA, United Kingdom</div></div>
+      <div class="cbox"><div class="label">Pakistan office (registered)</div><div class="value">28 Davis Road, Lahore</div><div class="note">Garhi Shahu, Lahore 54000, Pakistan</div></div>
       <div class="cbox wide"><div class="label">Follow us</div>
         <div class="socials">
           <div><b>LinkedIn</b>linkedin.com/company/next-vision-technologies-pvt-ltd</div>
