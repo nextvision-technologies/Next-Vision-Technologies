@@ -59,7 +59,7 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
       "@type": "BlogPosting",
       headline: post.title,
       description: post.metaDescription ?? post.excerpt,
-      image: { "@type": "ImageObject", url: `${site.url}${postImage(post.slug)}`, width: 3840, height: 2160, caption: cover },
+      image: { "@type": "ImageObject", url: `${site.url}${postImage(post.slug)}`, caption: cover },
       datePublished: post.date,
       dateModified: post.updated ?? post.date,
       ...(post.focusKeyword ? { keywords: post.focusKeyword } : {}),

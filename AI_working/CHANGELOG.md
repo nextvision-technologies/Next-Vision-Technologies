@@ -5,6 +5,20 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-09: Nano Banana 3 cover image
+- Owner generated the cover with Nano Banana 3 in Gemini (1344x756). Saved as `public/blog/nano-banana-3-cover.webp` (1920x1080, lanczos + light sharpen, 119 KB); placeholder deleted; alt text says the image was made with Nano Banana 3.
+- `src/app/blog/[slug]/page.tsx`: removed the hard-coded 3840x2160 size from the BlogPosting ImageObject (covers now vary in size).
+
+## 2026-12-09: Nano Banana 3 blog
+- New post `/blog/nano-banana-3` in `src/content/blog.ts` (AI & Automation, writer Babar Ali, reviewer Ehtisham Iftikhar). Focus keyword "Nano Banana 3"; secondary: Nano Banana Pro, Nano Banana 2, nano banana ai/gemini, Pro vs 2, release date. SEO title 57 chars, meta 160 chars, 13 H2, 14 H3, 2 tables, 6 FAQs.
+- Facts only from Google's official posts (launch 8 Dec 2026, layers, object isolation, hex colors/fonts, transparent PNG, SVG in API/Flow, native 1K/2K with 4K/8K upscale, batch 4/10 images, SynthID + C2PA); sources linked at the end of the post. Not stated by Google, so not claimed: model ID, pricing, base model.
+- Temporary cover `public/blog/nano-banana-3-placeholder.webp`.
+
+## 2026-12-08: Problem identification blog + CTO name
+- New post `/blog/problem-identification` in `src/content/blog.ts` (category Business Tips, service it-consulting). Writer Babar Ali, reviewer Ehtisham Iftikhar. Focus keyword "problem identification"; secondary: framework, corrective action, chart, problem identified, in research. Written for SEO + AEO (40-word definition, question headings, 5 FAQs) + GEO (clear definitions, numbered framework, tables, quotable lines, no invented statistics). SEO title 57 chars, meta 157 chars, about 1,900 words.
+- Temporary branded cover `public/blog/problem-identification-placeholder.webp` until the owner supplies a Pexels photo.
+- CTO renamed "Ehtisham Malik" → "Ehtisham Iftikhar" in `team.ts`, `seo.ts` (team description + profile override), `chatbot.ts` and README. `/team/ehtisham-malik` 308-redirects to `/team/ehtisham-iftikhar` (`next.config.ts`).
+
 <<<<<<< Updated upstream
 ## 2026-12-04: Reviewer photo in blog header
 - `app/blog/[slug]/page.tsx`: the byline now shows the reviewer's round photo next to "Reviewed by <name>", matching the writer's. (The author/reviewer cards at the bottom already showed both photos.)

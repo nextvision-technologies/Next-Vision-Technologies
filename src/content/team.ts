@@ -44,7 +44,7 @@ export const team: TeamMember[] = [
     },
   },
   {
-    name: "Ehtisham Malik", role: "Chief Technology Officer (CTO)", photo: "/team/ehtisham-malik.webp",
+    name: "Ehtisham Iftikhar", role: "Chief Technology Officer (CTO)", photo: "/team/ehtisham-malik.webp",
     specialty: "AI Engineer",
     education: "Virtual University of Pakistan",
     experience: "2+ years in AI & backend development",
