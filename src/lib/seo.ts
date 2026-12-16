@@ -22,7 +22,8 @@ export function pageMetadata(path: string, extra: { type?: "website" | "article"
   return {
     title: { absolute: fullTitle },
     description: e.description,
-    alternates: { canonical: path },
+    // One English version for every country: hreflang tells search engines it is the right page worldwide
+    alternates: { canonical: path, languages: { en: path, "x-default": path } },
     openGraph: {
       type: extra.type ?? "website",
       url: path,

@@ -5,6 +5,40 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-16: SEO audit of all 66 pages + worldwide targeting
+- Audited every sitemap URL (title, description, H1, canonical, og:image, alt text, JSON-LD, duplicates): no missing or duplicate items.
+- `src/content/seo.ts`, `blog.ts`, `locations.ts`: trimmed 8 meta descriptions that were 161 to 168 characters; service and home descriptions now say "worldwide" instead of "UK and Pakistani" (titles keep the UK/Pakistan keywords from Search Console on purpose).
+- `src/lib/seo.ts`: every page now outputs `hreflang="en"` and `x-default` alternates.
+- `src/app/services/[slug]/page.tsx`: Service schema `areaServed` now includes "Worldwide". `src/content/site.ts`: description mentions worldwide.
+- Owner to decide: whether to also drop "UK & Pakistan" from service titles (not done, it would risk the rankings those keywords bring).
+- Gotcha: an audit that counts characters in the HTML shows `&` as `&amp;` (+4), so it falsely flags titles of about 60 characters.
+
+---
+
+## 2026-12-16: Courses list buttons + career/trust sections
+- `src/app/courses/page.tsx`: card buttons on one line ("Details" / "Enrol now"); poster images removed from the list (dark header with tagline).
+- `src/app/courses/page.tsx`: each card header now has a course-specific icon (Bot, Code, Search, Globe, Megaphone, ShoppingBag), a large faint background icon and tool chips.
+- `src/features/courses/CourseView.tsx`: highlights strip under the hero (live classes, real projects, certificate, internship & job ready); new "After this course" section (internship ready, job ready, start freelancing, roles list, no-guarantee note); hero eyebrow updated.
+- `src/types/content.ts` + `src/content/courses.ts`: new `careers` field on every course.
+- Owner to confirm: the roles lists (written by the assistant) and the "no job guarantee" wording.
+
+---
+
+## 2026-12-16: Full Stack course extended (basics, Linux, VPS, Docker)
+- `src/content/courses.ts` (`full-stack-development-course`): syllabus grew from 8 to 17 topics (web/HTML/CSS/JS basics, MySQL, Git, Linux basics, VPS setup and hardening, Nginx/Apache + SSL, Docker and Compose, deploying on a VPS, backups/logs); more tools; two new FAQs; intro and short text updated.
+- `src/content/seo.ts`: course meta description mentions Linux VPS and Docker.
+- Owner to confirm: these topics are beyond the poster, so reprint the poster if it should list them; confirm they match the real syllabus.
+
+---
+
+## 2026-12-16: Six courses with detail pages
+- New `/courses/<slug>` pages for: AI & Automation, Full Stack Development, SEO, WordPress, Digital Marketing (Meta & Google Ads), Shopify. Data in `src/content/courses.ts` (type `Course` in `types/content.ts`), view in `src/features/courses/CourseView.tsx`, routes `src/app/courses/page.tsx` (poster cards) and `src/app/courses/[slug]/page.tsx`. Posters saved as WebP in `public/courses/`.
+- Internal links: each course links to its service (`/services/...`), 3-4 related blog posts, related courses and `/pricing`; each matching service page now has a "Learn it yourself" card linking to its course. SEO titles/descriptions in `seo.ts` (`courseSeo`), so they appear in the sitemap; Course JSON-LD on every detail page. Chatbot course answer updated to list all six.
+- Facts come only from the posters. **Only the AI course states a duration (3 months, online).** Fees, schedule and start dates are not published; pages say "contact us". Enrol buttons use the site WhatsApp (UK number); the posters show 03003209005, which is not on the website (owner decision).
+- Intro paragraphs and "who it's for" lists were written by the assistant; owner to review. The old four placeholder courses (with made-up week counts) were removed.
+- `npm run lint` and `npm run build` pass.
+
+
 ## 2026-12-07: UK address added (76 High St, Croydon CR0 1NA)
 - Address taken from the owner's Google listing screenshot (kgmid `/g/11_1n7dn5v`). `src/content/site.ts`: `offices` UK address and `mapOffices` UK entry now have address, Google link (https://share.google/670I4xWuyW7fS90jp), map pin (`kgmid`) and directions, so the footer shows the UK map like Lahore.
 - `company-profile/company-profile.html` + PDF: UK office box shows the Croydon address; cover footer lists both. Rendered again (6 pages).

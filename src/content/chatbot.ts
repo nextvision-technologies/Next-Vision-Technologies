@@ -139,8 +139,8 @@ const general: Intent[] = [
   {
     id: "courses",
     keywords: ["course", "courses", "training", "learn", "class", "classes", "sikhna", "seekhna", "batch", "academy", "teach"],
-    en: { text: "We run practical courses in **AI automation, full-stack web development, digital marketing & Meta ads** and **SEO**. See dates and enrol on our [courses page](/courses).", chips: ["Jobs", "Contact"] },
-    ur: { text: "Hum **AI automation, full-stack web development, digital marketing & Meta ads** aur **SEO** ke practical courses karwate hain. Detail aur enrolment ke liye [courses page](/courses) dekhein.", chips: ["Jobs", "Contact"] },
+    en: { text: "We run six practical courses: **AI & automation, full stack development, SEO, WordPress, digital marketing (Meta & Google Ads)** and **Shopify**. See dates and enrol on our [courses page](/courses).", chips: ["Jobs", "Contact"] },
+    ur: { text: "Hum **AI & automation, full stack development, SEO, WordPress, digital marketing (Meta & Google Ads)** aur **Shopify** ke 6 practical courses karwate hain. Detail aur enrolment ke liye [courses page](/courses) dekhein.", chips: ["Jobs", "Contact"] },
   },
   {
     id: "ownership",

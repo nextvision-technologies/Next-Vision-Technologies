@@ -2,6 +2,7 @@
 // Page metadata, /sitemap.xml and the HTML sitemap (/site-map) all read from here,
 // so a page added to this file is automatically listed everywhere.
 import { services } from "./services";
+import { courses } from "./courses";
 import { posts, postImage } from "./blog";
 import { jobs } from "./jobs";
 import { memberSlug, SHOW_TEAM, team } from "./team";
@@ -30,30 +31,40 @@ export const SITE_UPDATED = "2026-12-07";
  * queries that brought impressions to the company's previous website (Nov 2026).
  * Services not listed here use the generated title and description.
  */
+/** Keyword-targeted titles and meta descriptions for the course pages */
+const courseSeo: Record<string, { title: string; description: string }> = {
+  "ai-automation-course": { title: "AI & Automation Course: AI Agents, Chatbots & Workflows", description: "3-month online AI & Automation course: master AI agents, chatbots and workflows with hands-on projects and a verified certificate from Next Vision Technologies." },
+  "full-stack-development-course": { title: "Full Stack Development Course: React, Next.js, PHP & MySQL", description: "Full stack development course: learn React, Next.js, PHP, Django, MySQL and WordPress, plus Linux VPS and Docker deployment. Live classes and a certificate." },
+  "seo-course": { title: "Professional SEO Course: SEO, AEO, GEO, AIO & AXO", description: "Professional SEO course covering technical, on-page and off-page SEO plus AEO, GEO, AIO and AXO. Live classes, hands-on projects and a certificate." },
+  "wordpress-course": { title: "WordPress Web Development Course: Zero Coding Required", description: "Learn WordPress web development with no coding: build professional websites, use themes and plugins, create e-commerce sites and launch. Certificate included." },
+  "digital-marketing-meta-google-ads-course": { title: "Digital Marketing Course: Meta Ads & Google Ads", description: "Digital marketing course focused on Meta Ads and Google Ads: plan targeted campaigns, get more leads and improve ROI, with expert support and certificate." },
+  "shopify-store-development-course": { title: "Shopify Store Development Course", description: "Shopify course: build, customise and grow a mobile-responsive online store, with expert support. Taught by the team that builds Shopify stores for clients." },
+};
+
 const serviceSeo: Record<string, { title: string; description: string }> = {
   "crm-development": {
     title: "Bespoke CRM Development Services UK & Pakistan",
-    description: "Custom and bespoke CRM software development for UK and Pakistani businesses: tailor-made CRMs, HubSpot and Zoho setup, automation and integrations.",
+    description: "Custom and bespoke CRM software development for businesses worldwide: tailor-made CRMs, HubSpot and Zoho setup, automation and integrations.",
   },
   "custom-software-development": {
     title: "Bespoke Software Development Services",
-    description: "Bespoke and customised software development for UK and Pakistani businesses: SaaS products, internal tools, portals and APIs. Free quote in 24 hours.",
+    description: "Bespoke and customised software development for businesses worldwide: SaaS products, internal tools, portals and APIs. Free quote in 24 hours.",
   },
   "ai-chatbot-development": {
     title: "AI & WhatsApp Chatbot Development UK & Pakistan",
-    description: "Chatbot development for UK and Pakistani businesses: AI chatbots and WhatsApp automation that answer customers 24/7, capture leads and book appointments.",
+    description: "Chatbot development for businesses worldwide: AI chatbots and WhatsApp automation that answer customers 24/7, capture leads and book appointments.",
   },
   "ai-automation": {
     title: "AI Automation Services Pakistan & UK",
-    description: "AI automation services in Pakistan and the UK: chatbot automation, AI agents and smart workflows that remove manual work and connect your apps. Free consultation.",
+    description: "AI automation services worldwide: chatbot automation, AI agents and smart workflows that remove manual work and connect your apps. Free consultation.",
   },
   "shopify-development": {
     title: "Shopify Store Developers UK & Pakistan",
-    description: "Shopify developers for UK and Pakistani brands: store setup, custom themes, apps and payment gateways for a fast, high-converting store. Free quote.",
+    description: "Shopify developers for brands worldwide: store setup, custom themes, apps and payment gateways for a fast, high-converting store. Free quote.",
   },
   "wordpress-development": {
     title: "Custom WordPress Development UK & Pakistan",
-    description: "Custom WordPress development for UK and Pakistani businesses: bespoke themes, plugins and WooCommerce stores you can manage yourself. Free quote.",
+    description: "Custom WordPress development for businesses worldwide: bespoke themes, plugins and WooCommerce stores you can manage yourself. Free quote.",
   },
   seo: {
     title: "SEO Expert & SEO Services Lahore, Pakistan & UK",
@@ -61,7 +72,7 @@ const serviceSeo: Record<string, { title: string; description: string }> = {
   },
   "meta-google-ads": {
     title: "Google Ads & Meta Ads Management (PPC)",
-    description: "PPC management for Google Ads, Facebook and Instagram: tracked campaigns that turn ad spend into leads for UK and Pakistani businesses. Free audit.",
+    description: "PPC management for Google Ads, Facebook and Instagram: tracked campaigns that turn ad spend into leads for businesses worldwide. Free audit.",
   },
   "digital-marketing": {
     title: "Digital Marketing Agency for Startups & SMEs",
@@ -69,15 +80,15 @@ const serviceSeo: Record<string, { title: string; description: string }> = {
   },
   "web-development": {
     title: "Web Development Company UK & Pakistan",
-    description: "Web development for UK and Pakistani businesses: fast, mobile-first websites and web apps with on-page SEO built in to turn visitors into customers.",
+    description: "Web development for businesses worldwide: fast, mobile-first websites and web apps with on-page SEO built in to turn visitors into customers.",
   },
   "ai-lead-generation": {
     title: "AI Lead Generation Pakistan & UK",
-    description: "AI lead generation in Pakistan and the UK: find, qualify and contact the right prospects automatically, so your sales team talks to real buyers. Free consultation.",
+    description: "AI lead generation for global businesses: find, qualify and contact the right prospects automatically so sales talks to real buyers. Free consultation.",
   },
   "it-consulting": {
     title: "IT Consulting Services UK & Pakistan",
-    description: "Vendor-neutral IT consulting for UK and Pakistani businesses: software, cloud, security and AI adoption advice with a practical roadmap your team can follow.",
+    description: "Vendor-neutral IT consulting for businesses worldwide: software, cloud, security and AI adoption advice with a practical roadmap your team can follow.",
   },
   "care-agency-recruitment-compliance-system": {
     title: "Care Recruitment Software UK for Care Agencies",
@@ -105,7 +116,7 @@ const staticPages: SeoEntry[] = [
   {
     path: "/", group: "Main pages", priority: 1, changeFrequency: "weekly",
     title: "Software House in Lahore & UK",
-    description: "Software house in Lahore and the UK building AI chatbots, automation, SaaS products, websites and marketing campaigns that grow your business.",
+    description: "Software house in Lahore and the UK building AI chatbots, automation, SaaS, websites and marketing for clients worldwide. Free quote in 24 hours.",
   },
   {
     path: "/services", group: "Main pages", priority: 0.9, changeFrequency: "monthly",
@@ -131,7 +142,7 @@ const staticPages: SeoEntry[] = [
   {
     path: "/team", group: "Main pages", priority: 0.7, changeFrequency: "monthly",
     title: "Our Leadership Team",
-    description: "Meet the leadership team behind Next Vision Technologies: Muhammad Ahsan Khan, Ali Raza, Babar Ali and Ehtisham Iftikhar, leading business, sales and technology.",
+    description: "Meet the leadership team behind Next Vision Technologies: Muhammad Ahsan Khan, Ali Raza, Babar Ali and Ehtisham Iftikhar, leading business, sales and tech.",
   },
   {
     path: "/contact", group: "Main pages", priority: 0.8, changeFrequency: "yearly",
@@ -146,7 +157,7 @@ const staticPages: SeoEntry[] = [
   {
     path: "/courses", group: "Main pages", priority: 0.6, changeFrequency: "monthly",
     title: "Courses in AI, Web Development & Marketing",
-    description: "Hands-on courses in AI automation, full-stack web development, SEO, digital marketing and Meta ads, taught by working professionals in Lahore.",
+    description: "Six hands-on online and live courses: AI automation, full stack, SEO, WordPress, Meta and Google Ads, and Shopify. Certificate included.",
   },
   {
     path: "/blog", group: "Blog", priority: 0.8, changeFrequency: "weekly",
@@ -182,7 +193,7 @@ const clip = (text: string, max = 158) => {
  */
 const descriptionOverrides: Record<string, string> = {
   "/cookie-policy": "Which cookies the Next Vision Technologies website uses, why we use them, and how you can control or delete them in your browser settings at any time.",
-  "/team/ehtisham-iftikhar": "Ehtisham Iftikhar leads technology at Next Vision Technologies, building AI chatbots, workflow automations, LLM integrations and the secure backends behind them.",
+  "/team/ehtisham-iftikhar": "Ehtisham Iftikhar leads technology at Next Vision Technologies, building AI chatbots, workflow automations, LLM integrations and secure backends.",
 };
 
 export function allSeoEntries({ includeHidden = false } = {}): SeoEntry[] {
@@ -193,6 +204,10 @@ export function allSeoEntries({ includeHidden = false } = {}): SeoEntry[] {
       path: `/services/${s.slug}`, group: "Services", priority: 0.9, changeFrequency: "monthly",
       title: serviceSeo[s.slug]?.title ?? `${s.title} Services`,
       description: serviceSeo[s.slug]?.description ?? clip(`${s.short} ${s.tagline} Free consultation and a fixed quote within 24 hours from Next Vision Technologies.`),
+    })),
+    ...courses.map<SeoEntry>((c) => ({
+      path: `/courses/${c.slug}`, group: "Main pages", priority: 0.7, changeFrequency: "monthly",
+      title: courseSeo[c.slug]?.title ?? c.title, description: courseSeo[c.slug]?.description ?? clip(c.intro), image: c.poster,
     })),
     ...posts.map<SeoEntry>((p) => ({
       path: `/blog/${p.slug}`, group: "Blog", priority: 0.7, changeFrequency: "monthly",

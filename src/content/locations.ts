@@ -292,7 +292,7 @@ export const locations = {
     title: "Digital Transformation Consultant",
     heading: "Digital transformation consulting for growing businesses",
     intro: "Next Vision Technologies advises businesses on digital transformation: which processes to digitise, where AI helps, and a practical roadmap your team can follow.",
-    metaDescription: "Digital transformation consulting for small and mid-size businesses: process audit, AI readiness, automation roadmap and vendor-neutral advice. Free consultation.",
+    metaDescription: "Digital transformation consulting for small and mid-size businesses: process audit, AI readiness, automation roadmap and vendor-neutral advice.",
     serviceType: "Digital transformation consulting",
     quickAnswer: "A digital transformation consultant helps a business replace manual, paper-based or disconnected processes with connected digital systems and automation. Next Vision Technologies audits your current processes, shows where AI and automation pay off, and gives you a practical, vendor-neutral roadmap, with a free consultation first.",
     sections: [

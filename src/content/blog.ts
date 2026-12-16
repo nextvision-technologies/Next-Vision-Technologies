@@ -292,7 +292,7 @@ const allPosts: Post[] = [
     service: "ai-chatbot-development",
     focusKeyword: "AI chatbot development",
     seoTitle: "AI Chatbot Development: The Complete Business Guide",
-    metaDescription: "AI chatbot development explained: how a bot works, the steps to build one, what affects the cost and how to choose a partner. A plain-English guide for business owners.",
+    metaDescription: "AI chatbot development explained: how a bot works, the steps to build one, what affects the cost and how to choose a partner. A plain-English guide.",
     cover: "/blog/ai-chatbot-development-guide-tablet.webp",
     coverAlt: "AI chatbot development: a person holding a tablet showing an AI assistant on screen",
     author: "babar-ali",

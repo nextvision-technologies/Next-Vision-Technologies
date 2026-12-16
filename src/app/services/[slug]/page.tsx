@@ -3,9 +3,10 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ArrowUpRight, BadgeCheck, CalendarDays, Check, ChevronRight, Clock, FileText, Wrench } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, CalendarDays, Check, ChevronRight, Clock, FileText, GraduationCap, Wrench } from "lucide-react";
 import { defaultProcess, getService, services } from "@/content/services";
 import { postImage, sortedPosts } from "@/content/blog";
+import { courses } from "@/content/courses";
 import { site, whatsappLink } from "@/content/site";
 import { CtaBand, Faq } from "@/components/sections/Blocks";
 import { ServiceCard } from "@/components/cards/ServiceCard";
@@ -52,6 +53,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
   if (!s) notFound();
   const related = s.related.map(getService).filter((r) => r !== undefined);
   const sameCategory = services.filter((x) => x.category === s.category && x.slug !== s.slug);
+  const course = courses.find((c) => c.service === s.slug);
   const allPosts = sortedPosts();
   const articles = [...allPosts.filter((p) => p.service === s.slug), ...allPosts.filter((p) => p.service !== s.slug)].slice(0, 2);
 
@@ -62,7 +64,7 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
     description: s.intro,
     serviceType: s.category,
     provider: { "@type": "Organization", name: site.name, url: site.url },
-    areaServed: ["Pakistan", "United Kingdom"],
+    areaServed: ["Pakistan", "United Kingdom", "Worldwide"],
   };
 
   return (
@@ -263,6 +265,17 @@ async function ServiceContent({ params }: { params: PageProps<"/services/[slug]"
                 </ul>
                 <Link href="/services" className="mt-2 inline-flex items-center gap-1.5 px-2 text-sm font-semibold text-brand-600">View all {services.length} services <ArrowRight className="size-4" aria-hidden /></Link>
               </nav>
+            )}
+
+            {course && (
+              <Link href={`/courses/${course.slug}`} className="group flex items-center gap-4 rounded-2xl border border-line p-5 transition hover:border-brand-600/30 hover:shadow-card">
+                <span className="inline-flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><GraduationCap className="size-5" /></span>
+                <span className="flex-1">
+                  <span className="block text-sm font-semibold text-heading">Learn it yourself</span>
+                  <span className="block text-xs text-muted">{course.title}</span>
+                </span>
+                <ArrowRight className="size-4 text-brand-600 transition group-hover:translate-x-1" aria-hidden />
+              </Link>
             )}
 
             <Link href="/pricing" className="group flex items-center gap-4 rounded-2xl border border-line p-5 transition hover:border-brand-600/30 hover:shadow-card">

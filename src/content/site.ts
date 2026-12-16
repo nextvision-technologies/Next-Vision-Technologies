@@ -5,7 +5,7 @@ export const site = {
   tagline: "A.I • SaaS • Website • Marketing",
   copyrightYear: 2026, // static so pages stay fully prerendered; bump each January
   description:
-    "Next Vision Technologies builds AI automation, SaaS products, websites and digital marketing campaigns that help businesses grow.",
+    "Next Vision Technologies builds AI automation, SaaS products, websites and digital marketing campaigns that help businesses worldwide grow.",
   url: "https://www.nextvision-technologies.com", // primary domain (the bare domain redirects here)
   gtmId: "GTM-PM9BTDMZ", // Google Tag Manager container (analytics and marketing tags are managed inside GTM)
   email: "nextvisiontechnologies.pvt.ltd@gmail.com", // temporary; switch to the business domain email (info@nextvision-technologies.com) once it is set up

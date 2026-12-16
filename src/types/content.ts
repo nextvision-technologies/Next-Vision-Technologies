@@ -109,3 +109,26 @@ export type TeamMember = {
 export type Lang = "en" | "ur";
 export type Reply = { text: string; chips?: string[]; action?: "lead" };
 export type Intent = { id: string; keywords: string[]; en: Reply; ur: Reply };
+
+// ---------- Courses ----------
+export type Course = {
+  slug: string;
+  title: string;
+  short: string; // one line for cards
+  tagline: string;
+  intro: string; // one paragraph for the detail page
+  poster: string; // /public/courses path (the course poster)
+  posterAlt: string;
+  duration?: string; // only set when the owner has confirmed it
+  mode?: string;
+  learn: string[]; // what students learn
+  tools?: string[];
+  audience: string[];
+  /** Roles/paths the skills prepare students for (shown in "After this course"). */
+  careers: string[];
+  includes: string[]; // what every student gets
+  service: string; // related service slug (/services/<slug>)
+  posts: string[]; // related blog slugs
+  related: string[]; // other course slugs
+  faqs: { q: string; a: string }[];
+};
