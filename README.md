@@ -138,4 +138,4 @@ Useful classes defined in `globals.css`:
 
 ## Credits
 
-Developed by **Ehtisham Malik** (AI Engineer) and **Ali Raza** (Software Engineer).
+Developed by **Ehtisham Iftikhar** (AI Engineer) and **Ali Raza** (Software Engineer).

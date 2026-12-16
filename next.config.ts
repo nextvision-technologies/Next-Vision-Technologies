@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
     return [
       // The portfolio page was renamed to the Projects Gallery. Permanent (308) so search engines move its ranking over.
       { source: "/portfolio", destination: "/projects", permanent: true },
+      // CTO's name corrected from "Ehtisham Malik" to "Ehtisham Iftikhar" (2026-12-08)
+      { source: "/team/ehtisham-malik", destination: "/team/ehtisham-iftikhar", permanent: true },
       ...draftSlugs.map((slug) => ({ source: `/blog/${slug}`, destination: "/blog", permanent: false })),
       ...(SHOW_TEAM ? [] : [
         { source: "/team", destination: "/about", permanent: false },

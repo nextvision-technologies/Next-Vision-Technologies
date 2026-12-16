@@ -39,8 +39,20 @@ Based on the owner's Search Console queries (AI chatbot UK/London, WhatsApp auto
 - **Footer**: links to the three new UK pages (internal linking).
 - **2 new blog posts** (`blog.ts`, written by Babar Ali, reviewer Muhammad Ahsan Khan via category): `online-marketing-in-pakistan-best-practices` and `digital-marketing-for-startups-in-pakistan`, each with FAQs, table, internal links. Covers are original 3840x2160 WebP graphics. The Day 1 chatbot pillar post now links to the UK chatbot and WhatsApp pages.
 - **Not done / owner to decide**: no Croydon page (no Croydon office exists, a page would be misleading); no chatbot-cost post (no verified prices exist; add real package prices first); naming of "Ehtisham Malik" vs "Iftikhar" still unresolved (people search both); UK street address still missing; Google Business Profile and review collection are off-site tasks; request indexing of the new URLs in Search Console after deploy.
+## 2026-12-09: Nano Banana 3 cover image
+- Owner generated the cover with Nano Banana 3 in Gemini (1344x756). Saved as `public/blog/nano-banana-3-cover.webp` (1920x1080, lanczos + light sharpen, 119 KB); placeholder deleted; alt text says the image was made with Nano Banana 3.
+- `src/app/blog/[slug]/page.tsx`: removed the hard-coded 3840x2160 size from the BlogPosting ImageObject (covers now vary in size).
 
-<<<<<<< Updated upstream
+## 2026-12-09: Nano Banana 3 blog
+- New post `/blog/nano-banana-3` in `src/content/blog.ts` (AI & Automation, writer Babar Ali, reviewer Ehtisham Iftikhar). Focus keyword "Nano Banana 3"; secondary: Nano Banana Pro, Nano Banana 2, nano banana ai/gemini, Pro vs 2, release date. SEO title 57 chars, meta 160 chars, 13 H2, 14 H3, 2 tables, 6 FAQs.
+- Facts only from Google's official posts (launch 8 Dec 2026, layers, object isolation, hex colors/fonts, transparent PNG, SVG in API/Flow, native 1K/2K with 4K/8K upscale, batch 4/10 images, SynthID + C2PA); sources linked at the end of the post. Not stated by Google, so not claimed: model ID, pricing, base model.
+- Temporary cover `public/blog/nano-banana-3-placeholder.webp`.
+
+## 2026-12-08: Problem identification blog + CTO name
+- New post `/blog/problem-identification` in `src/content/blog.ts` (category Business Tips, service it-consulting). Writer Babar Ali, reviewer Ehtisham Iftikhar. Focus keyword "problem identification"; secondary: framework, corrective action, chart, problem identified, in research. Written for SEO + AEO (40-word definition, question headings, 5 FAQs) + GEO (clear definitions, numbered framework, tables, quotable lines, no invented statistics). SEO title 57 chars, meta 157 chars, about 1,900 words.
+- Temporary branded cover `public/blog/problem-identification-placeholder.webp` until the owner supplies a Pexels photo.
+- CTO renamed "Ehtisham Malik" → "Ehtisham Iftikhar" in `team.ts`, `seo.ts` (team description + profile override), `chatbot.ts` and README. `/team/ehtisham-malik` 308-redirects to `/team/ehtisham-iftikhar` (`next.config.ts`).
+
 ## 2026-12-04: Reviewer photo in blog header
 - `app/blog/[slug]/page.tsx`: the byline now shows the reviewer's round photo next to "Reviewed by <name>", matching the writer's. (The author/reviewer cards at the bottom already showed both photos.)
 
@@ -62,7 +74,6 @@ Based on the owner's Search Console queries (AI chatbot UK/London, WhatsApp auto
 - Series plan (agreed in chat): one post per day, each with a unique primary keyword and industry angle, all linking to `/services/ai-chatbot-development` and this pillar. Next: AI chatbot cost in Pakistan, how an AI chatbot works, then industry posts.
 - Added `AI_working/letterhead/Next-Vision-Technologies-Letterhead.pdf` (A4 company letterhead).
 - Owner to decide: confirm the UK street address for the letterhead footer; the pillar post makes no price or ROI claims (none were verified).
-=======
 ## 2026-12-04: Company profile PDF + pulled latest main
 - New `AI_working/company-profile/company-profile.html` (source) and `company-profile.pdf` (5 A4 pages): cover, About us (story, mission, values, SECP/FBR registration), Services (15 services in 4 groups), How we work (process, why us, industries), Contact (UK WhatsApp, email, Lahore office, website, socials). Uses the site's logo SVGs, colour tokens and Plus Jakarta Sans. Render steps in PROJECT_OVERVIEW section 5.
 - Revision (owner feedback, same day): all UK mentions removed (cover pill now "Lahore · Pakistan", "Where we are: Lahore, Pakistan", WhatsApp label without "UK", "Pakistan & UK coverage" replaced by "Fast response"). Readability: body 11pt, card text 9.4-10pt in darker `#433a5c`, white-on-dark text at 78-88% opacity, header rule on inner pages, socials as a one-column list, new "What happens next" 3-step block on the contact page. The WhatsApp number shown is still +44 7448 091908, the only number on the site.
@@ -70,7 +81,6 @@ Based on the owner's Search Console queries (AI chatbot UK/London, WhatsApp auto
 - Deliberately left out: the website's stats ("100+ projects", "50+ clients", "5+ years"), because the company was incorporated on 17 Nov 2026 and the numbers are not backed by listed work; and the Pakistani number, which was removed from the site on 30 Nov.
 - Git: local uncommitted edits to `src/features/home/PinnedHero.tsx` blocked `git pull`. They were stashed (`stash@{0}`, "local PinnedHero mobile layout edits") and main was fast-forwarded to `d3e0d32`. The stashed edit uses a CSS class `pinned-hero__intro-inner` that does not exist in `globals.css`, so it looks unfinished.
 - Open (owner): drop or restore the stash; switch the profile email to the business domain once it exists; add a Pakistani WhatsApp number and the UK street address when available (then the PK/UK WhatsApp menu from commit `8d6e065` can return); confirm or correct the site stats.
->>>>>>> Stashed changes
 
 ## 2026-12-03: Mobile responsive fix (page zoomed out on phones)
 - Cause: the long Gmail address (`site.email`) cannot break, so its ~340px min-content width widened grids/cards on the home contact section, /contact, legal pages and job pages. Mobile Chrome then widened the layout viewport (home rendered at 478px) and zoomed the whole page out, leaving an empty strip on the right.

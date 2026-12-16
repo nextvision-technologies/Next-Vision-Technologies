@@ -131,7 +131,7 @@ const staticPages: SeoEntry[] = [
   {
     path: "/team", group: "Main pages", priority: 0.7, changeFrequency: "monthly",
     title: "Our Leadership Team",
-    description: "Meet the leadership team behind Next Vision Technologies: Muhammad Ahsan Khan, Ali Raza, Babar Ali and Ehtisham Malik, leading business, sales and technology.",
+    description: "Meet the leadership team behind Next Vision Technologies: Muhammad Ahsan Khan, Ali Raza, Babar Ali and Ehtisham Iftikhar, leading business, sales and technology.",
   },
   {
     path: "/contact", group: "Main pages", priority: 0.8, changeFrequency: "yearly",
@@ -182,7 +182,7 @@ const clip = (text: string, max = 158) => {
  */
 const descriptionOverrides: Record<string, string> = {
   "/cookie-policy": "Which cookies the Next Vision Technologies website uses, why we use them, and how you can control or delete them in your browser settings at any time.",
-  "/team/ehtisham-malik": "Ehtisham Malik leads technology at Next Vision Technologies, building AI chatbots, workflow automations, LLM integrations and the secure backends behind them.",
+  "/team/ehtisham-iftikhar": "Ehtisham Iftikhar leads technology at Next Vision Technologies, building AI chatbots, workflow automations, LLM integrations and the secure backends behind them.",
 };
 
 export function allSeoEntries({ includeHidden = false } = {}): SeoEntry[] {
