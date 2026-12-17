@@ -1,4 +1,5 @@
 import { Eye, Rocket, ShieldCheck } from "lucide-react";
+import { PageJsonLd } from "@/components/seo/SiteJsonLd";
 import { PageHero } from "@/components/sections/PageHero";
 import { CtaBand, StatsStrip } from "@/components/sections/Blocks";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -17,6 +18,7 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <PageJsonLd path="/about" type="AboutPage" />
       <PageHero crumbs={[{ label: "About Us" }]} eyebrow="About us" title="We help businesses see what's next and build it"
         text="Next Vision Technologies is a technology and marketing company working across AI, SaaS, websites and digital growth." />
       <section className="container-page grid gap-12 py-20 lg:grid-cols-2">

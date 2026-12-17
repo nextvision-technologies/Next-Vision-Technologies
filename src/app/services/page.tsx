@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageJsonLd } from "@/components/seo/SiteJsonLd";
 import { ArrowRight, Bot, CodeXml, Megaphone, Palette, type LucideIcon } from "lucide-react";
 import { services, serviceCategories } from "@/content/services";
 import type { ServiceCategory } from "@/types/content";
@@ -22,6 +23,7 @@ const categoryInfo: Record<ServiceCategory, { id: string; icon: LucideIcon; text
 export default function ServicesPage() {
   return (
     <>
+      <PageJsonLd path="/services" type="CollectionPage" />
       <PageHero crumbs={[{ label: "Services" }]} eyebrow={`${services.length} services · 4 categories`} title="Services to build, automate and grow your business"
         text="Pick a single service or combine them. Every project gets one team, one plan and one point of contact.">
         <Button href="/contact" size="lg">Get a free quote <ArrowRight className="size-4" /></Button>

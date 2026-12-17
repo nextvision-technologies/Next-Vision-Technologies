@@ -1,4 +1,5 @@
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { PageJsonLd } from "@/components/seo/SiteJsonLd";
 import { emailLink, site, whatsappLink } from "@/content/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/features/contact/ContactForm";
@@ -18,6 +19,7 @@ export default function ContactPage() {
   ];
   return (
     <>
+      <PageJsonLd path="/contact" type="ContactPage" />
       <PageHero crumbs={[{ label: "Contact" }]} eyebrow="Contact us" title="Let's talk about your project"
         text="Send us a message and we'll reply within one working day with next steps and a free quote." />
       <section className="container-page grid gap-12 py-20 lg:grid-cols-[1fr_1.4fr]">

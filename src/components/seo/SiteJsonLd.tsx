@@ -1,6 +1,8 @@
 import { site } from "@/content/site";
 import { company } from "@/content/company";
 import { services } from "@/content/services";
+import { getSeo } from "@/content/seo";
+import { SHOW_TEAM, memberSlug, team } from "@/content/team";
 import type { Job } from "@/types/content";
 
 /** Registered office (SECP/FBR documents), matching the Google Business Profile listing */
@@ -12,6 +14,70 @@ const lahoreAddress = {
   postalCode: "54000",
   addressCountry: "PK",
 };
+
+/** Stable @id of a person's profile page, so every page can point to the same Person */
+export const personId = (name: string) => `${site.url}/team/${memberSlug(name)}#person`;
+
+/** Person structured data for a team member or article writer/reviewer */
+export function personLd(p: { name: string; role: string; photo: string; socials?: Record<string, string | undefined> }) {
+  const sameAs = Object.values(p.socials ?? {}).filter(Boolean);
+  return {
+    "@type": "Person",
+    "@id": personId(p.name),
+    name: p.name,
+    jobTitle: p.role,
+    url: `${site.url}/team/${memberSlug(p.name)}`,
+    image: `${site.url}${p.photo}`,
+    ...(sameAs.length ? { sameAs } : {}),
+    worksFor: { "@id": `${site.url}/#organization` },
+  };
+}
+
+/** UK office (Google Business Profile listing, Croydon) */
+const ukAddress = {
+  "@type": "PostalAddress",
+  streetAddress: "76 High St",
+  addressLocality: "Croydon",
+  postalCode: "CR0 1NA",
+  addressCountry: "GB",
+};
+
+const ldScript = (data: object) => (
+  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\u003c") }} />
+);
+
+/** Strips the small markdown used in content ([text](url) and **bold**) so structured data holds plain text */
+const plain = (text: string) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1");
+
+/** FAQPage structured data for the questions shown on a page */
+export function FaqJsonLd({ items }: { items: { q: string; a: string }[] }) {
+  if (!items.length) return null;
+  return ldScript({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })),
+  });
+}
+
+/**
+ * WebPage structured data for a page listed in src/content/seo.ts. Use `ContactPage` on /contact,
+ * `AboutPage` on /about and `CollectionPage` on list pages. Links the page to the Organization and WebSite.
+ */
+export function PageJsonLd({ path, type = "WebPage" }: { path: string; type?: "WebPage" | "ContactPage" | "AboutPage" | "CollectionPage" }) {
+  const e = getSeo(path);
+  return ldScript({
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${site.url}${path}#webpage`,
+    url: `${site.url}${path}`,
+    name: e.title,
+    description: e.description,
+    inLanguage: "en",
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#organization` },
+    ...(type === "ContactPage" ? { mainEntity: { "@id": `${site.url}/#organization` } } : {}),
+  });
+}
 
 /** Organization + WebSite structured data, rendered once in the root layout */
 export function SiteJsonLd() {
@@ -35,8 +101,10 @@ export function SiteJsonLd() {
       telephone: site.phones[0].value.replace(/\s/g, ""),
       address: [
         lahoreAddress,
-        { "@type": "PostalAddress", addressCountry: "GB" },
+        ukAddress,
       ],
+      ...(SHOW_TEAM ? { employee: team.map((m) => personLd(m)), founder: personLd(team[0]) } : {}),
+      location: [{ "@id": `${site.url}/#lahore-office` }, { "@id": `${site.url}/#uk-office` }],
       areaServed: ["Pakistan", "United Kingdom", "Worldwide"],
       contactPoint: site.phones.map((p) => ({
         "@type": "ContactPoint",
@@ -67,6 +135,24 @@ export function SiteJsonLd() {
       hasMap: site.google.profileUrl,
       areaServed: ["Lahore", "Pakistan", "United Kingdom"],
       knowsLanguage: ["en", "ur"],
+    },
+    {
+      // Local business entity for the UK office (Croydon), tied to its own Google Business Profile listing
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "@id": `${site.url}/#uk-office`,
+      name: site.google.mapName,
+      parentOrganization: { "@id": `${site.url}/#organization` },
+      url: site.url,
+      image: `${site.url}/brand/logo-og.png`,
+      logo: `${site.url}/brand/logo-square.png`,
+      description: site.description,
+      email: site.email,
+      telephone: site.phones[0].value.replace(/\s/g, ""),
+      address: ukAddress,
+      hasMap: site.mapOffices[0].profileUrl,
+      areaServed: ["United Kingdom", "Worldwide"],
+      knowsLanguage: ["en"],
     },
     {
       "@context": "https://schema.org",

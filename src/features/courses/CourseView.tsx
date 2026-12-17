@@ -25,7 +25,10 @@ export function CourseView({ course: c }: { course: Course }) {
     "@type": "Course",
     name: c.title,
     description: c.intro,
-    provider: { "@type": "Organization", name: site.name, url: site.url },
+    inLanguage: "en",
+    provider: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, url: site.url },
+    // Course instance: only what the owner has published (the AI course is a 3-month online course)
+    hasCourseInstance: { "@type": "CourseInstance", ...(c.mode?.toLowerCase() === "online" ? { courseMode: "online" } : {}), ...(c.duration === "3 months" ? { courseWorkload: "P3M" } : {}) },
     image: `${site.url}${c.poster}`,
     url: `${site.url}/courses/${c.slug}`,
   };

@@ -7,9 +7,9 @@ const KEY = "nv-theme";
 
 /**
  * Runs before the page paints (inlined in <head>) so there is no light flash.
- * Uses the saved choice, otherwise the visitor's system setting.
+ * Uses the saved choice; the default is light mode (the system dark setting is ignored on purpose).
  */
-export const themeInitScript = `(function(){try{var t=localStorage.getItem("${KEY}");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
+export const themeInitScript = `(function(){try{var t=localStorage.getItem("${KEY}");var d=t==="dark";document.documentElement.classList.toggle("dark",d);}catch(e){}})();`;
 
 // Read the current theme from the <html> class and re-render when it changes
 function subscribe(cb: () => void) {

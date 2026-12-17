@@ -119,7 +119,7 @@ export function LocationView({ slug }: { slug: Slug }) {
         </div>
       </section>
 
-      <section className="container-page py-20"><Faq items={l.faqs} /></section>
+      <section className="container-page py-20"><Faq items={l.faqs} schema={false} /></section>
       <CtaBand />
     </>
   );

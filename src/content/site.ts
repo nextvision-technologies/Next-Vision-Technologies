@@ -34,8 +34,8 @@ export const site = {
       heading: "Visit our UK office",
       address: "76 High St, Croydon CR0 1NA, United Kingdom",
       profileUrl: "https://share.google/670I4xWuyW7fS90jp",
-      mapQuery: "Next Vision Technologies Pvt. Ltd.", // with `kgmid` this pins our Croydon listing only
-      kgmid: "/g/11_1n7dn5v",
+      // The company name alone matches the Lahore listing first, so the UK map searches the Croydon address instead (no kgmid).
+      mapQuery: "Next Vision Technologies Pvt. Ltd., 76 High St, Croydon CR0 1NA, United Kingdom",
       directionsQuery: "Next Vision Technologies Pvt. Ltd., 76 High St, Croydon CR0 1NA, United Kingdom",
     },
     {

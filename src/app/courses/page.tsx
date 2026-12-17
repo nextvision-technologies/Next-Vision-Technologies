@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageJsonLd } from "@/components/seo/SiteJsonLd";
 import { ArrowRight, Award, Bot, Clock, Code, GraduationCap, Globe, Megaphone, Search, ShoppingBag, type LucideIcon } from "lucide-react";
 import { courses } from "@/content/courses";
 import { getService } from "@/content/services";
@@ -22,6 +23,7 @@ const icons: Record<string, LucideIcon> = {
 export default function CoursesPage() {
   return (
     <>
+      <PageJsonLd path="/courses" type="CollectionPage" />
       <PageHero crumbs={[{ label: "Courses" }]} eyebrow="Learn with us" title="Courses taught by working professionals"
         text="Hands-on training in AI, development, SEO and marketing: the same skills our team uses on client projects every day." />
       <section className="container-page grid gap-6 py-16 sm:grid-cols-2 sm:py-20 lg:grid-cols-3">

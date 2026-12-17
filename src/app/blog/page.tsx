@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { PageJsonLd } from "@/components/seo/SiteJsonLd";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock } from "lucide-react";
 import { postImage, sortedPosts } from "@/content/blog";
@@ -14,6 +15,7 @@ export default function BlogPage() {
   const [featured, ...rest] = sortedPosts();
   return (
     <>
+      <PageJsonLd path="/blog" type="CollectionPage" />
       <PageHero crumbs={[{ label: "Blog" }]} eyebrow="Knowledge base" title="Insights to grow your business online"
         text="Practical guides on AI, websites, SEO and marketing, written by the people who do the work." />
 

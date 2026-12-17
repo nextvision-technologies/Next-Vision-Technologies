@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SocialIcon } from "@/components/ui/SocialIcons";
 import { PixelCluster } from "@/components/sections/PageHero";
-import { CtaBand, Faq, Testimonials } from "@/components/sections/Blocks";
+import { CtaBand, Faq, Testimonials, parseStat, statIcons } from "@/components/sections/Blocks";
+import { CountUp } from "@/components/ui/CountUp";
 import { PricingCards } from "@/features/pricing/PricingCards";
 import { ContactForm } from "@/features/contact/ContactForm";
 import { PinnedHero } from "@/features/home/PinnedHero";
@@ -58,12 +59,20 @@ export default function Home() {
       {/* ---------- Stats card overlapping hero ---------- */}
       <section className="container-page relative z-10 -mt-10 sm:-mt-14 lg:-mt-20">
         <dl data-reveal="zoom" className="grid grid-cols-2 divide-line overflow-hidden rounded-[1.5rem] border border-line bg-card shadow-lift lg:grid-cols-4 lg:divide-x">
-          {site.stats.map((s) => (
-            <div key={s.label} className="flex flex-col gap-1 p-4 text-center sm:p-6 lg:p-8">
-              <dd className="text-brand-600 font-display text-3xl font-extrabold sm:text-4xl lg:text-5xl">{s.value}</dd>
-              <dt className="text-sm font-medium text-muted">{s.label}</dt>
-            </div>
-          ))}
+          {site.stats.map((s, i) => {
+            const Icon = statIcons[i % statIcons.length];
+            const num = parseStat(s.value);
+            return (
+              <div key={s.label} className="group relative flex flex-col items-center gap-2 p-4 text-center transition duration-300 hover:bg-brand-50/60 sm:p-6 lg:p-8">
+                <span className="bg-logo-gradient absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition duration-500 group-hover:scale-x-100" aria-hidden />
+                <span className="inline-flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition duration-300 group-hover:scale-110" aria-hidden><Icon className="size-5" strokeWidth={1.9} /></span>
+                <dd className="text-brand-600 font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+                  {num ? <CountUp value={num.n} suffix={num.suffix} delay={i * 150} /> : s.value}
+                </dd>
+                <dt className="text-sm font-medium text-muted">{s.label}</dt>
+              </div>
+            );
+          })}
         </dl>
       </section>
 

@@ -5,6 +5,43 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-17: Structured data (schema) completed on all pages
+- `src/components/seo/SiteJsonLd.tsx`: new `FaqJsonLd`, `PageJsonLd` (WebPage / ContactPage / AboutPage / CollectionPage), `personLd` and `personId`. Organization now has the full UK address (76 High St, Croydon), `location` links to both offices, and `employee` + `founder` Person entries for the team. New `ProfessionalService` entity for the UK office with its own Google listing as `hasMap`.
+- `src/components/sections/Blocks.tsx`: `Faq` now outputs FAQPage schema itself (new `schema` prop, default on). Blog posts and location pages already had their own, so they pass `schema={false}` (checked: exactly one FAQPage per page). Pages that gained FAQPage: home, pricing, all services, all courses, company registration.
+- `/contact` = ContactPage, `/about` = AboutPage, `/pricing` = WebPage, `/services`, `/blog`, `/courses`, `/team` = CollectionPage (all link to the Organization and WebSite).
+- Person: team profile pages, blog author/reviewer and the Organization now share one Person `@id` per member (`/team/<slug>#person`), with profile URL, photo and social links.
+- Blog: BlogPosting gets `inLanguage` and the Organization `@id`. Courses: Course gets provider `@id`, `inLanguage` and `hasCourseInstance` (online mode and P3M workload only for the AI course, because the owner has published nothing else).
+- Still missing on purpose (not invented): opening hours, geo coordinates, price range, course prices. Add them when the owner confirms; check the site in Google's Rich Results Test and Search Console after deploying.
+
+---
+
+## 2026-12-17: UK footer map showed the Lahore office
+- Cause: the UK map searched only the company name ("Next Vision Technologies Pvt. Ltd."), which Google matches to the Lahore listing, so the Croydon block showed Lahore.
+- `src/content/site.ts`: UK `mapQuery` now includes the Croydon address and the `kgmid` was removed. If Google still pins the wrong place, use Google Maps > Share > Embed a map for the Croydon listing and put that URL in the footer.
+
+---
+
+## 2026-12-17: Animated stat counters on the home page
+- `src/app/page.tsx`: the stats card under the hero now counts up when it scrolls into view (100+, 50+, 5+, 24h), with an icon per stat, a hover accent line and a staggered start.
+- `src/components/ui/CountUp.tsx`: smoother exponential ease-out, new `delay` prop for staggering, small "pop" when the number lands. Reduced-motion visitors still see the final value at once; real numbers stay in the HTML for SEO and screen readers.
+- `src/components/sections/Blocks.tsx`: `parseStat` and `statIcons` are now exported; `StatsStrip` (About page etc.) uses the same stagger.
+
+---
+
+## 2026-12-17: Light mode is now the default
+- `src/components/layout/ThemeToggle.tsx`: theme init script no longer follows the visitor's system dark setting; the site opens in light unless the visitor chose dark with the toggle (saved in localStorage `nv-theme`).
+- `src/app/layout.tsx`: browser bar colour is light only.
+
+---
+
+## 2026-12-17: Two new blog posts (focus keywords from AnswerThePublic)
+- `src/content/blog.ts`: `automate-business-processes-with-ai` (focus keyword "automate business processes"; covers meaning, AI, examples, onboarding, recruiting app, CRM + email, admin, tools, "Is ChatGPT an automation tool?", BPM vs BPO, identifying processes) and `best-practices-for-online-marketing` (10 practices, measures table, 90-day plan). Both use the owner's AnswerThePublic / Google suggestion phrases as headings and FAQs.
+- To avoid competing with the existing `how-to-automate-business-processes` and `online-marketing-in-pakistan-best-practices` posts, the new ones take a different angle and link to them.
+- Covers: `public/blog/automate-business-processes-with-ai.webp` and `best-practices-for-online-marketing.webp` (3840x2160, drawn in the brand style with HTML and Chrome; no stock photo or paid generator used). Replace with photos if preferred, under a new file name.
+- Owner to check: tool list (Power Automate, Zapier, Make, n8n, Salesforce Flow) has no prices on purpose; writer/reviewer are Babar Ali / Ehtisham Iftikhar and Muhammad Ahsan Khan; sitemap and SEO entries are automatic.
+
+---
+
 ## 2026-12-16: SEO audit of all 66 pages + worldwide targeting
 - Audited every sitemap URL (title, description, H1, canonical, og:image, alt text, JSON-LD, duplicates): no missing or duplicate items.
 - `src/content/seo.ts`, `blog.ts`, `locations.ts`: trimmed 8 meta descriptions that were 161 to 168 characters; service and home descriptions now say "worldwide" instead of "UK and Pakistani" (titles keep the UK/Pakistan keywords from Search Console on purpose).

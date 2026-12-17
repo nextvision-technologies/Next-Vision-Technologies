@@ -18,7 +18,8 @@ import { IconTile } from "@/components/ui/ServiceIcon";
 import { buttonClass } from "@/components/ui/Button";
 import { pageMetadata } from "@/lib/seo";
 import { PageSkeleton } from "@/components/sections/PageSkeleton";
-import { BreadcrumbJsonLd } from "@/components/seo/SiteJsonLd";
+import { BreadcrumbJsonLd, personId } from "@/components/seo/SiteJsonLd";
+import { memberSlug } from "@/content/team";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -51,7 +52,7 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
   const author = postAuthor(post);
   const reviewer = postReviewer(post);
   const cover = post.coverAlt ?? post.title;
-  const person = (p: Person) => ({ "@type": "Person", name: p.name, jobTitle: p.role, image: `${site.url}${p.photo}`, worksFor: { "@type": "Organization", name: site.name, url: site.url } });
+  const person = (p: Person) => ({ "@type": "Person", "@id": personId(p.name), name: p.name, jobTitle: p.role, url: `${site.url}/team/${memberSlug(p.name)}`, image: `${site.url}${p.photo}`, worksFor: { "@id": `${site.url}/#organization` } });
 
   const jsonLd = [
     {
@@ -65,7 +66,8 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
       ...(post.focusKeyword ? { keywords: post.focusKeyword } : {}),
       articleSection: post.category,
       author: person(author),
-      publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/logo-square.png` } },
+      inLanguage: "en",
+      publisher: { "@type": "Organization", "@id": `${site.url}/#organization`, name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/logo-square.png` } },
       mainEntityOfPage: { "@type": "WebPage", "@id": url, ...(reviewer ? { reviewedBy: person(reviewer) } : {}) },
     },
     ...(post.faqs?.length
@@ -161,7 +163,7 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
 
           {post.faqs && post.faqs.length > 0 && (
             <section id="faq" className="mt-16 scroll-mt-32">
-              <Faq items={post.faqs} />
+              <Faq items={post.faqs} schema={false} />
             </section>
           )}
 

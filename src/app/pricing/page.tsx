@@ -1,4 +1,5 @@
 import { PageHero } from "@/components/sections/PageHero";
+import { PageJsonLd } from "@/components/seo/SiteJsonLd";
 import { CtaBand, Faq } from "@/components/sections/Blocks";
 import { PricingCards } from "@/features/pricing/PricingCards";
 import { pageMetadata } from "@/lib/seo";
@@ -15,6 +16,7 @@ const faqs = [
 export default function PricingPage() {
   return (
     <>
+      <PageJsonLd path="/pricing" type="WebPage" />
       <PageHero crumbs={[{ label: "Pricing" }]} eyebrow="Pricing" title="Simple, transparent pricing"
         text="Choose a monthly growth package, or ask for a fixed quote on a one-off project." />
       <section className="container-page py-20"><PricingCards /></section>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, BriefcaseBusiness, CalendarDays, GraduationCap, Mail, Sparkles, UserRound, type LucideIcon } from "lucide-react";
 import { memberSlug, team } from "@/content/team";
 import { emailLink, site } from "@/content/site";
+import { personId } from "@/components/seo/SiteJsonLd";
 import { buttonClass } from "@/components/ui/Button";
 import { PageHero } from "@/components/sections/PageHero";
 import type { TeamMember } from "@/types/content";
@@ -33,14 +34,16 @@ export function MemberProfile({ member: m }: { member: TeamMember }) {
     url,
     mainEntity: {
       "@type": "Person",
+      "@id": personId(m.name),
       name: m.name,
       jobTitle: m.role,
+      url,
       image: `${site.url}${m.photo}`,
       ...(m.bio ? { description: m.bio } : {}),
       ...(m.specialty ? { knowsAbout: m.specialty } : {}),
       ...(m.education ? { alumniOf: m.education } : {}),
       ...(sameAs.length ? { sameAs } : {}),
-      worksFor: { "@type": "Organization", name: site.name, url: site.url },
+      worksFor: { "@id": `${site.url}/#organization`, "@type": "Organization", name: site.name, url: site.url },
     },
   };
 

@@ -1,4 +1,5 @@
 // Shared page sections used on many pages: CTA band, FAQ, process steps, stats, testimonials.
+import { FaqJsonLd } from "@/components/seo/SiteJsonLd";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarCheck, FolderCheck, HeartHandshake, Quote, Timer } from "lucide-react";
 import { testimonials } from "@/content/testimonials";
@@ -26,9 +27,11 @@ export function CtaBand({ title = "Ready to take your business to the next level
   );
 }
 
-export function Faq({ items, title = "Frequently asked questions" }: { items: { q: string; a: string }[]; title?: string }) {
+/** FAQ list. Also outputs FAQPage structured data; pass `schema={false}` when the page already outputs its own. */
+export function Faq({ items, title = "Frequently asked questions", schema = true }: { items: { q: string; a: string }[]; title?: string; schema?: boolean }) {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-8">
+      {schema && <FaqJsonLd items={items} />}
       <SectionHeading eyebrow="FAQ" title={title} />
       <div className="flex flex-col gap-3">
         {items.map((f) => (
@@ -59,10 +62,10 @@ export function ProcessSteps({ steps }: { steps: { title: string; text: string }
   );
 }
 
-const statIcons = [FolderCheck, HeartHandshake, CalendarCheck, Timer];
+export const statIcons = [FolderCheck, HeartHandshake, CalendarCheck, Timer];
 
 /** Splits "100+" / "24h" into a number to count up to and its suffix */
-const parseStat = (v: string) => {
+export const parseStat = (v: string) => {
   const m = v.match(/^(\d+)(.*)$/);
   return m ? { n: Number(m[1]), suffix: m[2] } : null;
 };
@@ -89,7 +92,7 @@ export function StatsStrip({ tone = "light" }: { tone?: "light" | "dark" }) {
               {"detail" in s && <span className={`text-sm leading-snug ${dark ? "text-white/60" : "text-muted"}`}>{s.detail}</span>}
             </dt>
             <dd className={`order-2 font-display text-4xl leading-none font-extrabold tracking-tight sm:text-5xl ${dark ? "text-white" : "text-heading"}`}>
-              {num ? <CountUp value={num.n} suffix={num.suffix} /> : s.value}
+              {num ? <CountUp value={num.n} suffix={num.suffix} delay={i * 150} /> : s.value}
             </dd>
           </div>
         );
