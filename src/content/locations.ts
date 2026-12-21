@@ -106,7 +106,7 @@ export const locations = {
       },
     ],
     reasons: [
-      { title: "UK-hours support", text: "Reach us on our UK WhatsApp number, email or video call during your working day." },
+      { title: "UK-hours support", text: "Reach us on WhatsApp, email or video call during your working day." },
       { title: "Fixed, written quotes", text: "A clear scope and price within 24 hours, so the budget does not creep." },
       { title: "Cost-effective delivery", text: "An experienced team in Lahore keeps prices fair without lowering quality." },
       { title: "SEO from day one", text: "Fast pages, clean structure and tracking built in before launch." },
@@ -121,7 +121,7 @@ export const locations = {
       { title: "Launch & support", text: "Go live, then ongoing updates, SEO and marketing." },
     ],
     faqs: [
-      { q: "How can UK clients reach you?", a: "On our UK WhatsApp number, by email or on a video call during UK working hours. All contact details are on our [contact page](/contact)." },
+      { q: "How can UK clients reach you?", a: "On WhatsApp, by email or on a video call during UK working hours. All contact details are on our [contact page](/contact)." },
       { q: "How do we communicate during the project?", a: "On WhatsApp, by email and on video calls, whichever suits you. You get regular progress updates and a preview link so you can see the work before it goes live." },
       { q: "Will my website be GDPR-friendly?", a: "Yes. We add a privacy notice, cookie controls and secure forms, and we only collect the data your business needs. Your own GDPR obligations as the data controller still apply." },
       { q: "Can you take over and improve an existing website?", a: "Yes. We can audit your current site for speed, SEO and security, fix problems and add features, or rebuild it if that is better value." },

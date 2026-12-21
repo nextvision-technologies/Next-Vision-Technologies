@@ -5,6 +5,14 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-21: UK phone number removed everywhere, Pakistan number only
+- `src/content/site.ts`: `phones` is now only **+92 300 3209005** (call and WhatsApp, `wa.me/923003209005`); `whatsapp` number updated. Everything that reads `site.phones` / `whatsappLink()` follows automatically: header, footer, contact page, home contact card, service pages, WhatsApp button, chatbot, schema (telephone + ContactPoint, now areaServed PK), SEO description of /contact.
+- `src/content/chatbot.ts`, `src/app/page.tsx`: removed "UK (WhatsApp)" / "WhatsApp UK" labels. `ContactForm.tsx`, `ChatPanel.tsx`: phone examples now +92. `src/content/locations.ts`: UK pages no longer mention a "UK WhatsApp number".
+- The UK **address** (Croydon) is unchanged. Checked the built home, contact, about and a service page: 0 matches for the old number. `AI_working/seo-off-page-kit.md` updated; the old number remains only in old changelog text and `design-previews/ui-ux-before-after-demo.html` (internal, not published).
+- Owner to confirm: the Google Business Profile for Croydon and any social profiles may still list the old UK number; update them outside the code. The ContactPoint says English and Urdu.
+
+---
+
 ## 2026-12-17: Structured data (schema) completed on all pages
 - `src/components/seo/SiteJsonLd.tsx`: new `FaqJsonLd`, `PageJsonLd` (WebPage / ContactPage / AboutPage / CollectionPage), `personLd` and `personId`. Organization now has the full UK address (76 High St, Croydon), `location` links to both offices, and `employee` + `founder` Person entries for the team. New `ProfessionalService` entity for the UK office with its own Google listing as `hasMap`.
 - `src/components/sections/Blocks.tsx`: `Faq` now outputs FAQPage schema itself (new `schema` prop, default on). Blog posts and location pages already had their own, so they pass `schema={false}` (checked: exactly one FAQPage per page). Pages that gained FAQPage: home, pricing, all services, all courses, company registration.

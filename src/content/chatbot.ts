@@ -6,7 +6,7 @@ import { emailLink, site } from "./site";
 import { SHOW_TEAM } from "./team";
 import type { Intent, Lang, Reply } from "@/types/content";
 
-const UK = site.phones[0].value;
+const PHONE = site.phones[0].value;
 const EMAIL = site.email;
 const WA = `https://wa.me/${site.whatsapp}`;
 const priceList = packages.map((p) => `**${p.name}** $${p.price}/month`).join(", ");
@@ -79,20 +79,20 @@ const general: Intent[] = [
   {
     id: "contact",
     keywords: ["contact", "phone", "number", "call you", "email", "mail", "reach", "rabta", "raabta", "contact number", "phone number", "mobile number", "kaise contact", "touch"],
-    en: { text: `You can reach us anytime:\n• UK (WhatsApp): **${UK}**\n• Email: [${EMAIL}](${emailLink()})\n• WhatsApp: [Chat now](${WA})\nOr use our [contact page](/contact).`, chips: ["Get a quote", "Office location"] },
-    ur: { text: `Aap hum se kabhi bhi rabta kar sakte hain:\n• UK (WhatsApp): **${UK}**\n• Email: [${EMAIL}](${emailLink()})\n• WhatsApp: [Abhi chat karein](${WA})\nYa [contact page](/contact) use karein.`, chips: ["Quote chahiye", "Office location"] },
+    en: { text: `You can reach us anytime:\n• Phone / WhatsApp: **${PHONE}**\n• Email: [${EMAIL}](${emailLink()})\n• WhatsApp: [Chat now](${WA})\nOr use our [contact page](/contact).`, chips: ["Get a quote", "Office location"] },
+    ur: { text: `Aap hum se kabhi bhi rabta kar sakte hain:\n• Phone / WhatsApp: **${PHONE}**\n• Email: [${EMAIL}](${emailLink()})\n• WhatsApp: [Abhi chat karein](${WA})\nYa [contact page](/contact) use karein.`, chips: ["Quote chahiye", "Office location"] },
   },
   {
     id: "whatsapp",
     keywords: ["whatsapp", "whats app", "watsapp", "whatsap", "wa", "chat on whatsapp"],
-    en: { text: `Sure! Chat with our team on WhatsApp: [Open WhatsApp](${WA}) (${UK}).` },
-    ur: { text: `Bilkul! Hamari team se WhatsApp par baat karein: [WhatsApp kholein](${WA}) (${UK}).` },
+    en: { text: `Sure! Chat with our team on WhatsApp: [Open WhatsApp](${WA}) (${PHONE}).` },
+    ur: { text: `Bilkul! Hamari team se WhatsApp par baat karein: [WhatsApp kholein](${WA}) (${PHONE}).` },
   },
   {
     id: "human",
     keywords: ["human", "agent", "person", "talk to", "representative", "insaan", "banda", "kisi se baat", "team se baat", "real person", "manager", "sales", "talk to a human", "insaan se baat"],
-    en: { text: `Of course. Our team replies quickly on [WhatsApp](${WA}) (**${UK}**). Prefer a call back? Share your details and we'll contact you.`, chips: ["Get a quote"] },
-    ur: { text: `Zaroor. Hamari team [WhatsApp](${WA}) (**${UK}**) par jaldi jawab deti hai. Call back chahiye? Apni details dein, hum rabta karenge.`, chips: ["Quote chahiye"] },
+    en: { text: `Of course. Our team replies quickly on [WhatsApp](${WA}) (**${PHONE}**). Prefer a call back? Share your details and we'll contact you.`, chips: ["Get a quote"] },
+    ur: { text: `Zaroor. Hamari team [WhatsApp](${WA}) (**${PHONE}**) par jaldi jawab deti hai. Call back chahiye? Apni details dein, hum rabta karenge.`, chips: ["Quote chahiye"] },
   },
   {
     id: "location",

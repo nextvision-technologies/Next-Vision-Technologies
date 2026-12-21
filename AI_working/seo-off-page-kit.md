@@ -13,7 +13,7 @@ Last updated: 2026-11-20
 | Legal name | Next Vision Technologies (Private) Limited |
 | Address | 28 Davis Road, Garhi Shahu, Lahore 54000, Punjab, Pakistan |
 | Phone | +92 300 3209005 |
-| UK WhatsApp | +44 7448 091908 |
+| Phone / WhatsApp | +92 300 3209005 (the UK number is switched off) |
 | Website | https://www.nextvision-technologies.com |
 | Email | nextvisiontechnologies.pvt.ltd@gmail.com (switch everywhere when the business email is ready) |
 | Category | Software company (secondary: Website designer, Internet marketing service) |
