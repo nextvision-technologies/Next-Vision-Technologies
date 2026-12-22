@@ -21,7 +21,7 @@ export function PostCard({ p }: { p: Post }) {
           <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0 after:content-['']">{p.title}</Link>
         </h3>
         <p className="line-clamp-3 text-sm leading-relaxed text-muted">{p.excerpt}</p>
-        <PostByline p={p} className="mt-auto border-t border-line pt-3 text-xs" />
+        <PostByline p={p} className="mt-auto border-t border-line pt-4" />
       </div>
     </article>
   );

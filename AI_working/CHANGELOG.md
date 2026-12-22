@@ -5,6 +5,10 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-22: Photos in the blog card byline
+- `src/features/blog/PostByline.tsx`: now shows each person's round photo, with a check badge before "Reviewed by" (same look as the post page hero). Photo + name together are the link to `/team/<slug>`. New `size` prop: `sm` (cards, 28px photos) and `md` (featured card on `/blog`, 36px).
+- Long reviewer names (Ehtisham Iftikhar, Muhammad Ahsan Khan) wrap onto a second line in the 3-column grid; that is expected.
+
 ## 2026-12-22: Writer and reviewer names on blog cards, linked to team pages
 - New `src/features/blog/PostByline.tsx`: "By <writer> · Reviewed by <reviewer>", each name links to `/team/<slug>` (uses `postAuthor`, `postReviewer`, `memberSlug`).
 - `src/features/blog/PostCard.tsx` and the featured card in `src/app/blog/page.tsx` are now `<article>`s: the title link is stretched over the card (`after:absolute after:inset-0`), so the whole card still opens the post, and the name links sit above it (`relative z-10`). No nested `<a>`.

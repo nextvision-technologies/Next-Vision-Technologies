@@ -39,7 +39,7 @@ export default function BlogPage() {
                 <span className="inline-flex items-center gap-1.5"><CalendarDays className="size-4" aria-hidden />{formatDate(featured.date)}</span>
                 <span className="inline-flex items-center gap-1.5"><Clock className="size-4" aria-hidden />{featured.readMinutes} min read</span>
               </p>
-              <PostByline p={featured} className="text-sm" />
+              <PostByline p={featured} size="md" />
               <span className="mt-2 inline-flex items-center gap-1.5 font-semibold text-brand-600">
                 Read article <ArrowRight className="size-4 transition group-hover:translate-x-1" aria-hidden />
               </span>

@@ -132,7 +132,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 |---|---|
 | `home/` | `PinnedHero` (scroll-driven hero), `CodeTerminal` (**hacker SSH terminal**: boot sequence, decrypt bar, typed "Welcome to Next Vision Technologies", matrix rain canvas, pauses off-screen), `HeroAnimation` (CSS backdrop), `Typewriter` (hero words), `ServiceTabs`, `TechMarquee` |
 | `projects/` | `ProjectsGallery` (client): filter chips (All / Websites / Software & Portals / AI) and project cards with browser-frame screenshots |
-| `blog/` | `PostCard`, `PostByline` (writer + reviewer names linked to team pages) |
+| `blog/` | `PostCard`, `PostByline` (writer + reviewer photos and names linked to team pages; `size` sm/md) |
 | `chat/` | `ChatBot` (launcher), `ChatPanel` (lazy chat window), `engine.ts` (rule-based matching; no AI API is called) |
 | `contact/` | `ContactForm`, `DemoBooking` |
 | `legal/` | `LegalView` (policy pages), `CompanyRegistrationView` (/company-registration), `DocumentGallery` (client: document cards + native `<dialog>` popup with Previous/Next and arrow keys; the document is fitted with `object-contain` so the whole page shows without scrolling, popup width follows the A4 ratio of the screen height) |
