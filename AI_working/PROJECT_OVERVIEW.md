@@ -132,7 +132,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 |---|---|
 | `home/` | `PinnedHero` (scroll-driven hero), `CodeTerminal` (**hacker SSH terminal**: boot sequence, decrypt bar, typed "Welcome to Next Vision Technologies", matrix rain canvas, pauses off-screen), `HeroAnimation` (CSS backdrop), `Typewriter` (hero words), `ServiceTabs`, `TechMarquee` |
 | `projects/` | `ProjectsGallery` (client): filter chips (All / Websites / Software & Portals / AI) and project cards with browser-frame screenshots |
-| `blog/` | `PostCard` |
+| `blog/` | `PostCard`, `PostByline` (writer + reviewer names linked to team pages) |
 | `chat/` | `ChatBot` (launcher), `ChatPanel` (lazy chat window), `engine.ts` (rule-based matching; no AI API is called) |
 | `contact/` | `ContactForm`, `DemoBooking` |
 | `legal/` | `LegalView` (policy pages), `CompanyRegistrationView` (/company-registration), `DocumentGallery` (client: document cards + native `<dialog>` popup with Previous/Next and arrow keys; the document is fitted with `object-contain` so the whole page shows without scrolling, popup width follows the A4 ratio of the screen height) |
@@ -220,6 +220,7 @@ Check every page as an image afterwards (`pypdfium2`), since content that overfl
 13. **SEO title length:** Google shows about 60 characters. `pageMetadata` drops the brand suffix when it would push a title past 60, so write titles in `seo.ts` with the keyword first and keep them under 60 on their own. Meta descriptions: 120 to 160 characters (re-crawl and check after changes). Don't rename indexed blog slugs to fix wording; it loses rankings unless a 301 redirect is added.
 14. **Phone layout zoomed out / empty strip on the right:** some element is wider than the screen (usually long unbreakable text like the Gmail address). `body { overflow-x: clip }` hides the scrollbar but mobile Chrome still widens the layout viewport. Long emails/URLs must be able to wrap (`overflow-wrap: anywhere`, set globally for mailto/http links). Test with Playwright at 320-430px: `document.documentElement.scrollWidth` must equal the viewport width. Check phones after any layout change, not only desktop.
 15. **Gradient text in PDFs:** `background-clip: text` prints with stray box lines in Chrome's PDF output. In the company profile use solid brand colours for highlighted words; keep gradients for shapes only.
+16. **Links inside a clickable card:** never wrap a card in `<Link>` if it holds other links (nested `<a>` is invalid HTML and breaks hydration). Make the card an `<article class="relative">`, stretch the title link with `after:absolute after:inset-0 after:content-['']`, and give inner links `relative z-10` (see `PostCard`).
 
 ## 8. Open items and owner decisions
 - Team page still lists **"Ehtisham Iftikhar, CTO"**; on blogs the same person is credited as **"Ehtisham Iftikhar, AI Engineer"** (owner's instruction). Confirm whether the team page should change too.

@@ -5,6 +5,11 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-22: Writer and reviewer names on blog cards, linked to team pages
+- New `src/features/blog/PostByline.tsx`: "By <writer> · Reviewed by <reviewer>", each name links to `/team/<slug>` (uses `postAuthor`, `postReviewer`, `memberSlug`).
+- `src/features/blog/PostCard.tsx` and the featured card in `src/app/blog/page.tsx` are now `<article>`s: the title link is stretched over the card (`after:absolute after:inset-0`), so the whole card still opens the post, and the name links sit above it (`relative z-10`). No nested `<a>`.
+- Shows on `/blog` and in "related articles" on each post page.
+
 ## 2026-12-22: Blog dates and reviewers for the Gemini agent and custom GPT posts
 - `src/content/blog.ts`: `custom-gpt-retirement` date moved to 2026-12-21; `gemini-agent` stays 2026-12-22 (owner asked for one post on each day).
 - Both posts now have `reviewer: "ali-raza"` instead of Ehtisham Iftikhar (owner's choice; overrides the AI → Ehtisham category rule for these two posts).
