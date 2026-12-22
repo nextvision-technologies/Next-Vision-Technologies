@@ -5,6 +5,12 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-22: Gemini agent + custom GPT retirement blogs, in-article images
+- New `image` block for posts (`types/content.ts`, rendered as a `<figure>` with next/image + caption in `components/article/ArticleBlocks.tsx`).
+- `/blog/gemini-agent`: focus keyword "Gemini agent" (URL, SEO title 54, meta 155, H1, first paragraph, 8 of 13 H2s, image alts). Facts from Google's Gemini release notes (14-15 Dec 2026: Gemini agent, next-gen Gemini Live, Mac computer use + Apple apps, Windows mini chat). Note: the release notes were read in an Urdu locale; facts are paraphrased, not quoted.
+- `/blog/custom-gpt-retirement`: focus keyword "custom GPT retirement". Facts from OpenAI's custom GPT retirement and migration FAQ (retired 11 Dec 2026 10 AM PT; deferrals to 28 Feb 2027; what transfers to plugins; Projects as alternative). The owner's infographic said "retiring tomorrow" and suggested downloading files; both were out of date, so the post explains the situation after retirement instead.
+- Original branded infographics: `gemini-agent-how-it-works.webp`, `gemini-december-2026-updates.webp`, `custom-gpt-retirement-timeline.webp`, `custom-gpt-migration-what-transfers.webp`; temporary heroes `gemini-agent-placeholder.webp`, `custom-gpt-retirement-placeholder.webp`.
+
 ## 2026-12-21: UK phone number removed everywhere, Pakistan number only
 - `src/content/site.ts`: `phones` is now only **+92 300 3209005** (call and WhatsApp, `wa.me/923003209005`); `whatsapp` number updated. Everything that reads `site.phones` / `whatsappLink()` follows automatically: header, footer, contact page, home contact card, service pages, WhatsApp button, chatbot, schema (telephone + ContactPoint, now areaServed PK), SEO description of /contact.
 - `src/content/chatbot.ts`, `src/app/page.tsx`: removed "UK (WhatsApp)" / "WhatsApp UK" labels. `ContactForm.tsx`, `ChatPanel.tsx`: phone examples now +92. `src/content/locations.ts`: UK pages no longer mention a "UK WhatsApp number".

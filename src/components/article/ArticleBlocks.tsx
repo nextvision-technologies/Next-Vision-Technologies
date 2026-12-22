@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Check, Lightbulb, Quote } from "lucide-react";
 import { headingId } from "@/lib/format";
 import type { Block } from "@/types/content";
@@ -49,6 +50,14 @@ export function ArticleBlock({ block, h2Prefix }: { block: Block; h2Prefix?: str
           <Quote className="absolute top-7 left-6 size-8 text-glow-400 sm:left-8" aria-hidden />
           <p className="!mb-0 font-display text-xl leading-snug font-semibold !text-white sm:text-2xl">{block.text}</p>
         </blockquote>
+      );
+    case "image":
+      return (
+        <figure className="my-10">
+          <Image src={block.src} alt={block.alt} width={block.width} height={block.height}
+            sizes="(min-width: 1024px) 46rem, 100vw" className="h-auto w-full rounded-2xl border border-line shadow-card" />
+          {block.caption && <figcaption className="mt-3 text-center text-sm text-muted"><RichText text={block.caption} /></figcaption>}
+        </figure>
       );
     case "table":
       return (

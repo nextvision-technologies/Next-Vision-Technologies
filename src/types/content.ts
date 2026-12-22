@@ -28,7 +28,9 @@ export type Block =
   | { type: "ol"; items: string[] }
   | { type: "tip"; title: string; text: string }
   | { type: "quote"; text: string }
-  | { type: "table"; head: string[]; rows: string[][]; note?: string };
+  | { type: "table"; head: string[]; rows: string[][]; note?: string }
+  /** In-article image: WebP in /public/blog/, with its real pixel size and descriptive alt text */
+  | { type: "image"; src: string; alt: string; width: number; height: number; caption?: string };
 
 export type BlogCategory =
   | "AI & Automation" | "Web Development" | "SEO" | "E-Commerce"
