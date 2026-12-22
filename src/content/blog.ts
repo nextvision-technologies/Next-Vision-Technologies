@@ -1177,7 +1177,7 @@ const allPosts: Post[] = [
     metaDescription: "The Gemini agent is Google's new AI agent in the Gemini app, launched 14 December 2026. Learn its features, how to use the Gemini agent and who can get it.",
     cover: "/blog/gemini-agent-cover.webp",
     coverAlt: "Gemini agent: glowing Google Gemini AI orb with code, voice and vision icons, representing next-generation multimodal AI",
-    reviewer: "ehtisham-iftikhar",
+    reviewer: "ali-raza",
     takeaways: [
       "The Gemini agent is a new AI agent in the Gemini app, launched by Google on 14 December 2026 as a free rollout.",
       "It handles several tasks at once in one continuous conversation, while you keep chatting.",
@@ -1276,7 +1276,7 @@ const allPosts: Post[] = [
     title: "Custom GPT Retirement: ChatGPT Custom GPTs Are Gone. Here's What to Do Now",
     excerpt: "OpenAI retired custom GPTs on all ChatGPT plans on 11 December 2026. Your old chats are safe, but GPT links now show Not Found. Here is what the custom GPT retirement means, what transfers to plugins, and how to rebuild your workflows.",
     category: "AI & Automation",
-    date: "2026-12-22",
+    date: "2026-12-21",
     readMinutes: 9,
     service: "ai-automation",
     focusKeyword: "custom GPT retirement",
@@ -1285,7 +1285,7 @@ const allPosts: Post[] = [
     metaDescription: "The custom GPT retirement took effect on 11 December 2026. See what happened to your GPTs, what transfers to ChatGPT plugins and how to rebuild your workflows.",
     cover: "/blog/custom-gpt-retirement-cover-v2.webp",
     coverAlt: "Custom GPT retirement: a developer rebuilding ChatGPT custom GPT workflows on two screens after custom GPTs were retired",
-    reviewer: "ehtisham-iftikhar",
+    reviewer: "ali-raza",
     takeaways: [
       "The custom GPT retirement took effect on 11 December 2026 at 10 AM Pacific, across all ChatGPT plans.",
       "Retired GPTs disappear from the sidebar and their links show Not Found, but your past conversations stay in your chat history.",

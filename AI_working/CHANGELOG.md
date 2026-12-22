@@ -5,6 +5,10 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-22: Blog dates and reviewers for the Gemini agent and custom GPT posts
+- `src/content/blog.ts`: `custom-gpt-retirement` date moved to 2026-12-21; `gemini-agent` stays 2026-12-22 (owner asked for one post on each day).
+- Both posts now have `reviewer: "ali-raza"` instead of Ehtisham Iftikhar (owner's choice; overrides the AI → Ehtisham category rule for these two posts).
+
 ## 2026-12-22: Feature images for problem identification + new custom GPT cover
 - `problem-identification`: owner's image set as cover (`public/blog/problem-identification-cover.webp`, 1920x1080); placeholder removed.
 - `custom-gpt-retirement`: replaced by the owner's new image without flags, under a new file name for cache busting (`custom-gpt-retirement-cover-v2.webp`); old cover removed. Alt texts updated with the focus keywords.

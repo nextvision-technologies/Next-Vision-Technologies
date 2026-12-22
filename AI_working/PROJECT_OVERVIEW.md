@@ -180,7 +180,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 
 **Add a blog post** (`src/content/blog.ts`)
 1. Add an object to `allPosts`: `slug` (contains the focus keyword), `title` (the H1, contains the keyword), `excerpt`, `category`, `date`, `readMinutes`, `service`, `focusKeyword`, `keywords` (related phrases for the page's meta keywords; without it the page uses only the focus keyword, never the site-wide list), `seoTitle` (≤ 60 chars), `metaDescription` (140-160 chars), `cover`, `coverAlt`, `takeaways`, `body`, `faqs`.
-2. Writer defaults to Babar Ali. Reviewer comes from `reviewerByCategory` in `people.ts` (AI → Ehtisham Iftikhar, Web → Ali Raza, SEO/Marketing → Muhammad Ahsan Khan) unless `reviewer` is set.
+2. Writer defaults to Babar Ali. Reviewer comes from `reviewerByCategory` in `people.ts` (AI → Ehtisham Iftikhar, Web → Ali Raza, SEO/Marketing → Muhammad Ahsan Khan) unless `reviewer` is set. Exceptions set by the owner: `gemini-agent` and `custom-gpt-retirement` are reviewed by Ali Raza.
 3. Put the cover at `/public/blog/<name>.webp`, 3840x2160, licensed for commercial use (Unsplash/Pexels).
 4. SEO entry, sitemap and JSON-LD are generated automatically.
 
