@@ -5,6 +5,10 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-22: Custom GPT retirement cover
+- Owner's image (1344x756) set as the `custom-gpt-retirement` cover: `public/blog/custom-gpt-retirement-cover.webp` (1920x1080, 132 KB); placeholder removed; alt text includes the focus keyword.
+- Flagged to owner: the Saudi flag in the image has AI-garbled Arabic script, and a small card reads "Futuristic Upgrade" misspelled.
+
 ## 2026-12-22: Per-post keywords + Gemini agent cover
 - Blog pages no longer output the site-wide keyword list (CRM, WordPress...). New `Post.keywords` (`types/content.ts`); `pageMetadata()` accepts `keywords` (`lib/seo.ts`); `blog/[slug]/page.tsx` passes the post's list, or its focus keyword. BlogPosting JSON-LD uses the same list.
 - Keyword lists added for `gemini-agent` (12) and `custom-gpt-retirement` (11). Chosen as specific, long-tail and question phrases; KD and volume were not measured (the HYPD SEO connector is not authorised in this environment).

@@ -1283,8 +1283,8 @@ const allPosts: Post[] = [
     keywords: ["custom GPT retirement", "custom GPTs retired", "ChatGPT custom GPTs", "what happened to custom GPTs", "custom GPT to plugin", "migrate custom GPT to plugin", "ChatGPT plugins", "ChatGPT Projects", "custom GPT alternative", "custom GPT not found", "OpenAI custom GPT shutdown"],
     seoTitle: "Custom GPT Retirement: What Changed & What to Do Now",
     metaDescription: "The custom GPT retirement took effect on 11 December 2026. See what happened to your GPTs, what transfers to ChatGPT plugins and how to rebuild your workflows.",
-    cover: "/blog/custom-gpt-retirement-placeholder.webp",
-    coverAlt: "Custom GPT retirement: ChatGPT custom GPTs replaced by plugins and Projects",
+    cover: "/blog/custom-gpt-retirement-cover.webp",
+    coverAlt: "Custom GPT retirement: ChatGPT custom GPTs retired, with an AI workflow moving to plugins and automation",
     reviewer: "ehtisham-iftikhar",
     takeaways: [
       "The custom GPT retirement took effect on 11 December 2026 at 10 AM Pacific, across all ChatGPT plans.",
