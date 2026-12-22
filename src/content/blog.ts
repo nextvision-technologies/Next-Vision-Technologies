@@ -960,8 +960,8 @@ const allPosts: Post[] = [
     focusKeyword: "problem identification",
     seoTitle: "Problem Identification: A 5-Step Framework for Businesses",
     metaDescription: "Problem identification means finding the root cause before choosing a fix. Use our 5-step framework, chart and checklist to solve the right business problem.",
-    cover: "/blog/problem-identification-placeholder.webp", // temporary branded cover until the Pexels photo arrives
-    coverAlt: "Problem identification: a team mapping a business workflow to find the root cause",
+    cover: "/blog/problem-identification-cover.webp",
+    coverAlt: "Problem identification: two consultants mapping a business workflow on a glass board to find the root cause",
     reviewer: "ehtisham-iftikhar",
     takeaways: [
       "Problem identification is the process of finding the real cause of a business issue before you spend money on a solution.",
@@ -1283,8 +1283,8 @@ const allPosts: Post[] = [
     keywords: ["custom GPT retirement", "custom GPTs retired", "ChatGPT custom GPTs", "what happened to custom GPTs", "custom GPT to plugin", "migrate custom GPT to plugin", "ChatGPT plugins", "ChatGPT Projects", "custom GPT alternative", "custom GPT not found", "OpenAI custom GPT shutdown"],
     seoTitle: "Custom GPT Retirement: What Changed & What to Do Now",
     metaDescription: "The custom GPT retirement took effect on 11 December 2026. See what happened to your GPTs, what transfers to ChatGPT plugins and how to rebuild your workflows.",
-    cover: "/blog/custom-gpt-retirement-cover.webp",
-    coverAlt: "Custom GPT retirement: ChatGPT custom GPTs retired, with an AI workflow moving to plugins and automation",
+    cover: "/blog/custom-gpt-retirement-cover-v2.webp",
+    coverAlt: "Custom GPT retirement: a developer rebuilding ChatGPT custom GPT workflows on two screens after custom GPTs were retired",
     reviewer: "ehtisham-iftikhar",
     takeaways: [
       "The custom GPT retirement took effect on 11 December 2026 at 10 AM Pacific, across all ChatGPT plans.",

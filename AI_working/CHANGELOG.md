@@ -5,6 +5,10 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-22: Feature images for problem identification + new custom GPT cover
+- `problem-identification`: owner's image set as cover (`public/blog/problem-identification-cover.webp`, 1920x1080); placeholder removed.
+- `custom-gpt-retirement`: replaced by the owner's new image without flags, under a new file name for cache busting (`custom-gpt-retirement-cover-v2.webp`); old cover removed. Alt texts updated with the focus keywords.
+
 ## 2026-12-22: Custom GPT retirement cover
 - Owner's image (1344x756) set as the `custom-gpt-retirement` cover: `public/blog/custom-gpt-retirement-cover.webp` (1920x1080, 132 KB); placeholder removed; alt text includes the focus keyword.
 - Flagged to owner: the Saudi flag in the image has AI-garbled Arabic script, and a small card reads "Futuristic Upgrade" misspelled.
