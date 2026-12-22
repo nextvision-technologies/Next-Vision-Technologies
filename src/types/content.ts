@@ -49,6 +49,8 @@ export type Post = {
   readMinutes: number;
   /** SEO: the one search phrase this article targets */
   focusKeyword?: string;
+  /** SEO: related search phrases for this article's <meta name="keywords">. Replaces the site-wide list on this page */
+  keywords?: string[];
   /** SEO: <title> tag, about 50 to 60 characters. Defaults to `title` */
   seoTitle?: string;
   /** SEO: meta description, about 140 to 160 characters. Defaults to `excerpt` */

@@ -9,7 +9,7 @@ const TITLE_MAX = 60;
  * Full metadata for a page listed in src/content/seo.ts:
  * title, description, canonical URL, Open Graph and Twitter cards.
  */
-export function pageMetadata(path: string, extra: { type?: "website" | "article" | "profile"; publishedTime?: string } = {}): Metadata {
+export function pageMetadata(path: string, extra: { type?: "website" | "article" | "profile"; publishedTime?: string; keywords?: string[] } = {}): Metadata {
   const e = getSeo(path);
   // Google cuts titles at about 60 characters. The brand suffix is only added when it still fits,
   // so the page's keywords are never pushed out of view.
@@ -22,6 +22,8 @@ export function pageMetadata(path: string, extra: { type?: "website" | "article"
   return {
     title: { absolute: fullTitle },
     description: e.description,
+    // Page-specific keywords replace the site-wide list from the root layout
+    ...(extra.keywords?.length ? { keywords: extra.keywords } : {}),
     // One English version for every country: hreflang tells search engines it is the right page worldwide
     alternates: { canonical: path, languages: { en: path, "x-default": path } },
     openGraph: {

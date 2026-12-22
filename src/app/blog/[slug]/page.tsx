@@ -28,7 +28,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const p = getPost((await params).slug);
   if (!p) return {};
-  return pageMetadata(`/blog/${p.slug}`, { type: "article", publishedTime: p.date });
+  return pageMetadata(`/blog/${p.slug}`, {
+    type: "article",
+    publishedTime: p.date,
+    // The post's own keywords (or at least its focus keyword) instead of the site-wide list
+    keywords: p.keywords ?? (p.focusKeyword ? [p.focusKeyword] : undefined),
+  });
 }
 
 // `params` is read inside <Suspense> so navigations stay instant under Cache Components.
@@ -63,7 +68,7 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
       image: { "@type": "ImageObject", url: `${site.url}${postImage(post.slug)}`, caption: cover },
       datePublished: post.date,
       dateModified: post.updated ?? post.date,
-      ...(post.focusKeyword ? { keywords: post.focusKeyword } : {}),
+      ...(post.keywords?.length || post.focusKeyword ? { keywords: (post.keywords ?? [post.focusKeyword]).join(", ") } : {}),
       articleSection: post.category,
       author: person(author),
       inLanguage: "en",

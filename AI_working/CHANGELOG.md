@@ -5,6 +5,11 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-22: Per-post keywords + Gemini agent cover
+- Blog pages no longer output the site-wide keyword list (CRM, WordPress...). New `Post.keywords` (`types/content.ts`); `pageMetadata()` accepts `keywords` (`lib/seo.ts`); `blog/[slug]/page.tsx` passes the post's list, or its focus keyword. BlogPosting JSON-LD uses the same list.
+- Keyword lists added for `gemini-agent` (12) and `custom-gpt-retirement` (11). Chosen as specific, long-tail and question phrases; KD and volume were not measured (the HYPD SEO connector is not authorised in this environment).
+- Owner's Gemini image (1344x756) set as the `gemini-agent` cover: `public/blog/gemini-agent-cover.webp` (1920x1080); placeholder removed; alt text includes the focus keyword.
+
 ## 2026-12-22: Gemini agent + custom GPT retirement blogs, in-article images
 - New `image` block for posts (`types/content.ts`, rendered as a `<figure>` with next/image + caption in `components/article/ArticleBlocks.tsx`).
 - `/blog/gemini-agent`: focus keyword "Gemini agent" (URL, SEO title 54, meta 155, H1, first paragraph, 8 of 13 H2s, image alts). Facts from Google's Gemini release notes (14-15 Dec 2026: Gemini agent, next-gen Gemini Live, Mac computer use + Apple apps, Windows mini chat). Note: the release notes were read in an Urdu locale; facts are paraphrased, not quoted.
