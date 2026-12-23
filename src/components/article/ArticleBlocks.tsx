@@ -3,6 +3,8 @@ import { Check, Lightbulb, Quote } from "lucide-react";
 import { headingId } from "@/lib/format";
 import type { Block } from "@/types/content";
 import { RichText } from "@/components/ui/RichText";
+import { AgentDemo } from "./AgentDemo";
+import { StatsRow } from "./StatsRow";
 
 
 /** One content block (shared by blog posts and legal pages) */
@@ -79,6 +81,10 @@ export function ArticleBlock({ block, h2Prefix }: { block: Block; h2Prefix?: str
           {block.note && <figcaption className="mt-3 text-sm text-muted"><RichText text={block.note} /></figcaption>}
         </figure>
       );
+    case "agentDemo":
+      return <AgentDemo title={block.title} channel={block.channel} message={block.message} steps={block.steps} />;
+    case "stats":
+      return <StatsRow items={block.items} source={block.source} />;
     default:
       return <p><RichText text={block.text} /></p>;
   }

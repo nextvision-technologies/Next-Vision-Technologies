@@ -30,7 +30,11 @@ export type Block =
   | { type: "quote"; text: string }
   | { type: "table"; head: string[]; rows: string[][]; note?: string }
   /** In-article image: WebP in /public/blog/, with its real pixel size and descriptive alt text */
-  | { type: "image"; src: string; alt: string; width: number; height: number; caption?: string };
+  | { type: "image"; src: string; alt: string; width: number; height: number; caption?: string }
+  /** Animated "AI agent at work" demo: a message comes in, then each step runs. `approval` marks a step a person approves */
+  | { type: "agentDemo"; title: string; channel: string; message: string; steps: { label: string; tool: string; approval?: string }[] }
+  /** Row of numbers that count up when scrolled into view. Only use figures from a named, linked source */
+  | { type: "stats"; items: { value: number; suffix?: string; when: string; label: string }[]; source?: string };
 
 export type BlogCategory =
   | "AI & Automation" | "Web Development" | "SEO" | "E-Commerce"
@@ -64,6 +68,8 @@ export type Post = {
   reviewer?: string;
   draft?: boolean;
   service?: string; // related service slug, used for the in-article call to action
+  /** Short topic labels shown as chips at the end of the post */
+  tags?: string[];
   takeaways?: string[];
   faqs?: { q: string; a: string }[];
   body: Block[];

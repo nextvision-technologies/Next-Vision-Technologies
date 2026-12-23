@@ -5,6 +5,23 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-23: Animated blog blocks and tags (approved by owner)
+- Owner approved the preview ("animation meri website k hisab se lgao, copyright na aay"), so all three pieces were built in the site's own design system (section-dark panel, logo gradient, Plus Jakarta Sans, existing `animate-soft-pulse` / `animate-rise` / `CountUp`). All original.
+- New block types in `src/types/content.ts`: `agentDemo` (animated "AI agent at work" panel) and `stats` (count-up research numbers). New optional `Post.tags`.
+- New `src/components/article/AgentDemo.tsx` (client): message types in, steps run one by one, pauses on the approval step, loops only while on screen. Server HTML shows the finished state; reduced-motion visitors see it still.
+- New `src/components/article/StatsRow.tsx` (client): cards rise in with a stagger, numbers count up (`CountUp`), a logo-gradient bar fills under each card.
+- `src/components/article/ArticleBlocks.tsx`: renders the two new blocks. `src/app/blog/[slug]/page.tsx`: tag chips (not links, no tag pages yet) after the FAQ.
+- `src/content/blog.ts`: `ai-agents-for-business` now uses `agentDemo` (after "What are AI agents for business?"), `stats` (research section) and `tags`.
+- Open: tag chips are plain labels. If the owner wants clickable tag pages later, add a filtered `/blog` view (needs a Suspense boundary for `searchParams`).
+
+## 2026-12-23: New blog "AI agents for business" (competitor-inspired, original content)
+- Owner asked for a better, original blog on the topic of a competitor page (ConnectWise `/platform/ai-agents`, a product landing page about agentic AI for service desks). Nothing was copied: own structure, wording and graphics.
+- `src/content/blog.ts`: new post `ai-agents-for-business` (23 Dec 2026, AI & Automation, writer Babar Ali, reviewer Ali Raza). Focus keyword in slug, H1, SEO title (56 chars), meta description (157 chars), first paragraph, H2s and image alts. 19 keywords incl. country terms (USA, UK, UAE, Saudi Arabia, Qatar, Kuwait, Oman, Pakistan). FAQ (6), takeaways, internal links to `/custom-ai-agent-development`, `/services/ai-automation`, `/services/ai-chatbot-development`, related blogs and `/book-demo`.
+- Facts checked: Gartner press releases of 5 Mar 2025 (80% of common service issues by 2029, 30% cost cut) and 25 Jun 2025 (40%+ agentic AI projects cancelled by end of 2027; 15% of decisions and 33% of enterprise apps by 2028). Country data-law table: Pakistan has no comprehensive data protection act passed yet (late 2026, secondary sources); Kuwait's CITRA Reg. 26/2024 covers CITRA licensees only. Marked as not legal advice.
+- New brand-colour graphics (generated from SVG with sharp, script kept in the session scratchpad): `public/blog/ai-agents-for-business-cover.webp` (1920x1080), `ai-agent-how-it-works.webp`, `ai-agent-use-cases.webp`, `ai-agents-by-country.webp`, `ai-agent-deployment-steps.webp` (1600x900).
+- Design preview for animations + tags: `AI_working/design-previews/ai-agents-blog-animations.html` (A: animated "AI agent at work" demo, B: count-up research stats, C: tag chips). Approved and implemented the same day (see entry above).
+- Keyword volume/difficulty not measured: the HYPD SEO connector still needs authorising.
+
 ## 2026-12-22: Photos in the blog card byline
 - `src/features/blog/PostByline.tsx`: now shows each person's round photo, with a check badge before "Reviewed by" (same look as the post page hero). Photo + name together are the link to `/team/<slug>`. New `size` prop: `sm` (cards, 28px photos) and `md` (featured card on `/blog`, 36px).
 - Long reviewer names (Ehtisham Iftikhar, Muhammad Ahsan Khan) wrap onto a second line in the 3-column grid; that is expected.

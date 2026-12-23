@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, BadgeCheck, CalendarDays, Check, ChevronRight, Clock, Sparkles } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarDays, Check, ChevronRight, Clock, Sparkles, Tag } from "lucide-react";
 import { getPost, postAuthor, postImage, postReviewer, posts, sortedPosts } from "@/content/blog";
 import type { Person } from "@/types/content";
 import { formatDate, headingId } from "@/lib/format";
@@ -170,6 +170,15 @@ async function PostContent({ params }: { params: PageProps<"/blog/[slug]">["para
             <section id="faq" className="mt-16 scroll-mt-32">
               <Faq items={post.faqs} schema={false} />
             </section>
+          )}
+
+          {post.tags && post.tags.length > 0 && (
+            <div className="mt-12 flex flex-wrap items-center gap-2 border-t border-line pt-6">
+              <span className="mr-1 inline-flex items-center gap-1.5 text-sm font-semibold text-heading"><Tag className="size-4 text-brand-600" aria-hidden />Tags:</span>
+              {post.tags.map((t) => (
+                <span key={t} className="rounded-full border border-brand-100 bg-brand-50 px-3 py-1 text-sm font-semibold text-brand-700 transition hover:-translate-y-0.5 hover:border-brand-600">{t}</span>
+              ))}
+            </div>
           )}
 
           {/* Writer and expert reviewer */}
