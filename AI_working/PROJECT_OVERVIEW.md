@@ -114,11 +114,14 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | `layout/ThemeToggle.tsx` | Light/dark toggle + `themeInitScript` (runs before paint) |
 | `layout/SmoothScroll.tsx` | Lenis smooth scrolling for desktop |
 | `layout/WhatsAppButton.tsx` | Floating WhatsApp button |
+| `layout/HolidayGreeting.tsx` + `.css` | Client: seasonal greeting poster, once per browser, dates and text in `content/holiday.ts` (mounted in `app/layout.tsx`) |
 | `sections/PageHero.tsx` | Dark page header with breadcrumb (+ `PixelCluster` motif) |
 | `sections/Blocks.tsx` | CtaBand, Faq (answers support [text](link) and **bold**), process steps, stats, testimonials |
 | `sections/PageSkeleton.tsx` | Suspense fallback for `[slug]` pages |
 | `article/ArticleBlocks.tsx` | Renders content `Block`s (h2, h3, p, ul, ol, tip, quote, table, **image**: `{ type: "image", src, alt, width, height, caption? }`, **agentDemo**, **stats**) for blog and legal pages |
 | `article/AgentDemo.tsx` | Client: animated "AI agent at work" panel for the `agentDemo` block (server HTML = finished state; loops only on screen; respects reduced motion) |
+| `article/AgentHub.tsx` + `.css` | Pure-CSS animated AI hub illustration for the `agentHub` block (scales with `cqw`) |
+| `article/AgentRelay.tsx` + `.css` | Client: three-agent relay animation for the `agentRelay` block (server HTML = finished state; loops only on screen) |
 | `article/StatsRow.tsx` | Client: count-up research numbers for the `stats` block (only use figures from a linked source) |
 | `article/ArticleChrome.tsx` | Reading progress bar, table of contents, share buttons |
 | `cards/ServiceCard.tsx` | Service card with per-category tint (services pages + location pages) |
@@ -146,6 +149,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | File | Holds |
 |---|---|
 | `company.ts` | Legal registration facts (legal name, SECP CUIN 0366776, FBR No. K680541, incorporation 17 Nov 2026, registered office), `secpRecord`, `companyDocuments`, trust points and FAQs. Values copied exactly from the documents |
+| `holiday.ts` | Seasonal greeting poster: `id` (change it for a new season), `from`/`until` (local time), wording, auto-close seconds |
 | `site.ts` | Company name, URL, `emailLink(subject?, body?)` + `emailBodies` (every email link opens the mail app with our address, a subject and a template; never write `mailto:` by hand), GTM container ID (`gtmId`), Google Business Profile (`google`: share link, map name, `kgmid` /g/11_1lpfmmp, directions query), `mapOffices` (footer "Find us on Google" blocks, UK first then Lahore; empty `mapQuery` hides the map), email, phones, offices, socials, stats, `whatsappLink()` |
 | `navigation.ts` | `mainNav` (mega menu groups) and `footerNav` |
 | `services.ts` | 16 services, `getService()`, `serviceCategories` |
@@ -223,6 +227,8 @@ Check every page as an image afterwards (`pypdfium2`), since content that overfl
 14. **Phone layout zoomed out / empty strip on the right:** some element is wider than the screen (usually long unbreakable text like the Gmail address). `body { overflow-x: clip }` hides the scrollbar but mobile Chrome still widens the layout viewport. Long emails/URLs must be able to wrap (`overflow-wrap: anywhere`, set globally for mailto/http links). Test with Playwright at 320-430px: `document.documentElement.scrollWidth` must equal the viewport width. Check phones after any layout change, not only desktop.
 15. **Gradient text in PDFs:** `background-clip: text` prints with stray box lines in Chrome's PDF output. In the company profile use solid brand colours for highlighted words; keep gradients for shapes only.
 16. **Links inside a clickable card:** never wrap a card in `<Link>` if it holds other links (nested `<a>` is invalid HTML and breaks hydration). Make the card an `<article class="relative">`, stretch the title link with `after:absolute after:inset-0 after:content-['']`, and give inner links `relative z-10` (see `PostCard`).
+17. **`AI_working` folder name case:** on disk the folder is `ai_working` (lowercase) but Git tracks `AI_working/`. Existing files are fine, but `git add` of a NEW file there shows it as untracked `ai_working/...` and adding it would create a second folder on Linux (Vercel). Add new files with `git update-index --add --cacheinfo 100644,$(git hash-object -w ai_working/<path>),AI_working/<path>`, or rename the disk folder back to `AI_working`.
+18. **CSS Modules do not work here:** the Turbopack rule in `next.config.ts` (`"*.css"` -> `@tailwindcss/turbopack`, `as: "*.css"`) turns `*.module.css` into plain global CSS, so `import s from "./x.module.css"` gives `s.foo === undefined` (no error, styles just vanish). Write component CSS as a normal `.css` file imported in the component, with a unique class prefix (`nv-hub-`, `nv-relay-`, `nv-xmas-`), or use Tailwind classes.
 
 ## 8. Open items and owner decisions
 - Team page still lists **"Ehtisham Iftikhar, CTO"**; on blogs the same person is credited as **"Ehtisham Iftikhar, AI Engineer"** (owner's instruction). Confirm whether the team page should change too.

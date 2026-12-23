@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: agent relay + AI hub animations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night-950:#170b33; --night-900:#1f0a4d; --night-800:#2a0e6b; --brand-700:#5b21b6; --brand-600:#a21caf;
+    --brand-400:#f0abfc; --page:#faf8fd; --line:#e4ddf0; --heading:#1f0a4d; --body:#352b4d; --muted:#5e5670;
+    --ok:#4ade80; --pink:#f0437a; --orange:#ff9a3c; --violet:#c084fc;
+    --grad: linear-gradient(90deg,#c084fc,#f0437a 55%,#ff9a3c);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Plus Jakarta Sans",system-ui,sans-serif; background:var(--page); color:var(--body); }
+  .wrap { max-width:46rem; margin:0 auto; padding:48px 20px 80px; }
+  .note { background:#fff7ed; border:1px solid #fed7aa; color:#7c2d12; border-radius:14px; padding:14px 18px; font-size:14px; line-height:1.6; margin-bottom:24px; }
+  .label { font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--brand-600); margin:56px 0 10px; }
+  h2 { color:var(--heading); font-size:28px; margin:0 0 12px; }
+  p { line-height:1.75; }
+  .cap { font-size:12.5px; color:var(--muted); text-align:center; margin-top:10px; }
+
+  /* =============== D: Agent relay =============== */
+  .relay { margin-top:20px; }
+  .relay-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .rc { position:relative; border-radius:18px; padding:16px; color:#fff; overflow:hidden;
+    background:linear-gradient(150deg,var(--night-950) 0%,var(--night-800) 55%,#4a1053 100%);
+    box-shadow:0 10px 30px -12px rgba(31,10,77,.45); transition:box-shadow .5s, transform .5s; }
+  .rc::after { content:""; position:absolute; inset:0; border-radius:inherit; padding:1.5px; background:var(--grad); opacity:0; transition:opacity .5s;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; }
+  .rc.active { transform:translateY(-3px); box-shadow:0 18px 40px -14px rgba(240,67,122,.55); }
+  .rc.active::after, .rc.done::after { opacity:1; }
+  .rc-top { display:flex; align-items:center; gap:10px; }
+  .rc-ico { flex:none; width:34px; height:34px; border-radius:10px; display:grid; place-items:center; background:rgba(255,255,255,.1); }
+  .rc-ico svg { width:18px; height:18px; stroke:#fff; }
+  .rc.active .rc-ico, .rc.done .rc-ico { background:var(--grad); }
+  .rc h4 { margin:0; font-size:14px; font-weight:800; }
+  .rc small { display:block; font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--brand-400); }
+  .rc p { margin:10px 0 8px; font-size:12.5px; line-height:1.55; color:#ddd3f5; min-height:3.1em; }
+  .rc ul { list-style:none; margin:0; padding:0; border-top:1px solid rgba(255,255,255,.12); }
+  .rc li { display:flex; align-items:center; gap:9px; font-size:12.5px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.12); color:#c9bfe3; transition:color .3s; }
+  .rc li i { flex:none; width:18px; height:18px; border-radius:50%; border:1.5px solid rgba(255,255,255,.35); display:grid; place-items:center; font-style:normal; font-size:11px; font-weight:800; transition:all .3s; }
+  .rc li.run { color:#fff; }
+  .rc li.run i { border-color:var(--orange); border-top-color:transparent; animation:spin .7s linear infinite; }
+  .rc li.ok { color:#fff; }
+  .rc li.ok i { background:#fff; border-color:#fff; color:var(--brand-700); animation:pop .35s ease-out; }
+  .rc li.ok i::before { content:"✓"; }
+  .rc li .appr { margin-left:auto; font-size:10px; font-weight:800; color:var(--night-950); background:var(--ok); border-radius:999px; padding:2px 7px; opacity:0; transform:scale(.6); transition:all .3s; }
+  .rc li.ok .appr { opacity:1; transform:none; }
+  .rc-foot { display:flex; align-items:baseline; gap:8px; margin-top:12px; }
+  .rc-foot b { font-size:22px; font-weight:800; line-height:1; }
+  .rc-foot span { font-size:11.5px; color:#c9bfe3; }
+  .rc-time { position:absolute; top:16px; right:14px; font-size:10.5px; font-weight:700; color:#86efac; opacity:0; transition:opacity .3s; }
+  .rc.done .rc-time { opacity:1; }
+
+  .relay-lines { display:block; width:100%; height:110px; }
+  .relay-lines path { fill:none; stroke:#b8a9d6; stroke-width:2; stroke-dasharray:5 7; }
+  .relay-lines path.live { stroke:url(#lg); stroke-width:2.5; animation:march .6s linear infinite; }
+  .relay-lines circle { fill:var(--brand-700); }
+  @keyframes march { to { stroke-dashoffset:-12; } }
+
+  .relay-bottom { display:grid; grid-template-columns:1.15fr 40px 1fr; align-items:stretch; }
+  .ctx, .out { border-radius:18px; padding:16px; color:#fff; background:linear-gradient(150deg,var(--night-950),var(--night-800) 60%,#4a1053); }
+  .ctx-top { display:flex; align-items:center; gap:10px; }
+  .target { flex:none; width:34px; height:34px; border-radius:50%; border:2px solid rgba(255,255,255,.5); display:grid; place-items:center; position:relative; }
+  .target::before { content:""; width:12px; height:12px; border-radius:50%; background:#fff; }
+  .target::after { content:""; position:absolute; inset:-2px; border-radius:50%; border:2px solid var(--pink); animation:ripple 2s ease-out infinite; }
+  @keyframes ripple { to { transform:scale(1.6); opacity:0; } }
+  .ctx small, .out small { font-size:10.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--brand-400); }
+  .ctx h4, .out h4 { margin:2px 0 0; font-size:15px; font-weight:800; }
+  .ctx-count { margin-left:auto; font-size:11.5px; color:#c9bfe3; white-space:nowrap; }
+  .chips { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:12px; }
+  .chip { font-size:11px; font-weight:600; border:1px solid rgba(255,255,255,.18); border-radius:10px; padding:8px 8px; display:flex; align-items:center; gap:6px; color:#a79cc4; transition:all .4s; }
+  .chip::before { content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor; }
+  .chip.on { color:#fff; border-color:rgba(240,171,252,.6); background:rgba(240,171,252,.12); }
+  .arrow { display:grid; place-items:center; }
+  .arrow svg path { fill:none; stroke:#b8a9d6; stroke-width:2; stroke-dasharray:4 5; animation:march .6s linear infinite; }
+  .out { display:flex; gap:12px; align-items:flex-start; position:relative; transition:box-shadow .5s; }
+  .out.win { box-shadow:0 0 0 2px var(--ok), 0 18px 40px -14px rgba(74,222,128,.5); }
+  .out .tick { flex:none; width:38px; height:38px; border-radius:50%; background:#fff; color:var(--brand-700); display:grid; place-items:center; font-weight:800; font-size:18px; }
+  .out.win .tick { background:var(--ok); color:var(--night-950); animation:pop .4s ease-out; }
+  .out p { margin:6px 0 0; font-size:12px; line-height:1.55; color:#ddd3f5; }
+  .pill { position:absolute; top:14px; right:14px; font-size:10.5px; font-weight:800; border-radius:999px; padding:4px 10px; border:1px solid rgba(255,255,255,.4); color:#fff; }
+  .out.win .pill { background:var(--ok); border-color:var(--ok); color:var(--night-950); }
+
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @keyframes pop { 0% { transform:scale(.5); } 70% { transform:scale(1.15); } 100% { transform:scale(1); } }
+
+  @media (max-width:640px) {
+    .relay-cards { grid-template-columns:1fr; }
+    .relay-lines { display:none; }
+    .relay-cards { position:relative; }
+    .relay-bottom { grid-template-columns:1fr; gap:0; margin-top:14px; }
+    .arrow { height:30px; }
+    .arrow svg { transform:rotate(90deg); }
+    .rc p { min-height:0; }
+  }
+
+  /* =============== E: AI hub =============== */
+  .hub { position:relative; container-type:inline-size; aspect-ratio:10/7; border-radius:24px; overflow:hidden; margin-top:20px;
+    background:linear-gradient(135deg,#4c1d95 0%,#a21caf 38%,#f0437a 68%,#ff9a3c 100%); }
+  .hub .rays { position:absolute; left:50%; top:50%; width:160cqw; height:160cqw; margin:-80cqw 0 0 -80cqw;
+    background:repeating-conic-gradient(rgba(255,255,255,.13) 0 1.2deg, transparent 1.2deg 6deg);
+    -webkit-mask:radial-gradient(circle,transparent 9cqw,#000 12cqw,#000 30cqw,transparent 48cqw);
+    mask:radial-gradient(circle,transparent 9cqw,#000 12cqw,#000 30cqw,transparent 48cqw); animation:spin 60s linear infinite; }
+  .hub .dots { position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.18) 1px,transparent 1.5px); background-size:3cqw 3cqw; opacity:.5; }
+  .hub svg.wires { position:absolute; inset:0; width:100%; height:100%; }
+  .wires .base { fill:none; stroke:rgba(255,255,255,.7); stroke-width:3.5; stroke-linecap:round; }
+  .wires .pulse { fill:none; stroke:#fff; stroke-width:6; stroke-linecap:round; stroke-dasharray:6 100; animation:travel 2.4s linear infinite; filter:drop-shadow(0 0 4px #fff); }
+  .wires .pulse.rev { animation-direction:reverse; }
+  .wires rect { fill:#fff; }
+  @keyframes travel { from { stroke-dashoffset:106; } to { stroke-dashoffset:0; } }
+
+  .core { position:absolute; left:40.5%; top:36.4%; width:19%; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; }
+  .core .halo { position:absolute; inset:-12%; border-radius:50%; border:.3cqw solid rgba(255,255,255,.5); animation:halo 2.6s ease-out infinite; }
+  .core .halo.b { animation-delay:1.3s; }
+  @keyframes halo { from { transform:scale(.9); opacity:1; } to { transform:scale(1.35); opacity:0; } }
+  .core .ring { position:absolute; inset:-5%; border-radius:50%; border:.35cqw dashed rgba(255,255,255,.8); animation:spin 14s linear infinite; }
+  .core .disc { position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 35% 30%,#ffb46b,#f0437a 55%,#a21caf); box-shadow:0 0 0 .8cqw rgba(255,255,255,.25), 0 2cqw 5cqw -1cqw rgba(23,11,51,.6); }
+  .core .in { position:relative; text-align:center; color:#fff; }
+  .core .in svg { width:7cqw; height:7cqw; display:block; margin:0 auto -.6cqw; animation:spin 10s linear infinite; }
+  .core .in b { display:block; font-size:5.4cqw; font-weight:800; line-height:1; letter-spacing:-.02em; }
+  .core .in span { display:block; font-size:1.25cqw; font-weight:800; letter-spacing:.3em; margin-top:.5cqw; }
+
+  .panel { position:absolute; background:#fff; border-radius:1.6cqw; box-shadow:0 2cqw 4cqw -1.5cqw rgba(23,11,51,.45); padding:1.6cqw; color:var(--heading); animation:bob 6s ease-in-out infinite; }
+  @keyframes bob { 50% { transform:translateY(-.8cqw); } }
+  .panel h5 { margin:0 0 1.2cqw; font-size:1.5cqw; font-weight:800; letter-spacing:.04em; display:flex; align-items:center; gap:.8cqw; }
+  .panel h5 em { font-style:normal; font-size:1.05cqw; font-weight:700; color:#15803d; background:#dcfce7; border-radius:99px; padding:.2cqw .8cqw; }
+  .bar { height:.8cqw; border-radius:99px; background:#e9e3f5; }
+  .bar.d { background:#cfc4e6; }
+
+  .crm { left:4%; top:4.3%; width:36%; height:33%; }
+  .crm .grid { display:grid; grid-template-columns:1fr 1fr; gap:1cqw; }
+  .tile { background:#f6f1fd; border-radius:1cqw; padding:1.1cqw; height:9cqw; position:relative; }
+  .tile .row { display:flex; align-items:center; gap:.8cqw; margin-top:1cqw; }
+  .tile .av { width:2.8cqw; height:2.8cqw; border-radius:50%; display:grid; place-items:center; font-size:1.2cqw; font-weight:800; color:#fff; }
+  .fill { height:.7cqw; border-radius:99px; background:#e4ddf0; margin-top:1.4cqw; overflow:hidden; }
+  .fill i { display:block; height:100%; width:30%; border-radius:inherit; animation:grow 4s ease-in-out infinite alternate; }
+  @keyframes grow { to { width:88%; } }
+  .donut { position:absolute; right:1.2cqw; top:1.6cqw; width:5.6cqw; height:5.6cqw; transform:rotate(-90deg); }
+  .donut circle { fill:none; stroke-width:5; }
+  .donut .t { stroke:#e4ddf0; }
+  .donut .v { stroke-dasharray:100; stroke-dashoffset:70; stroke-linecap:round; animation:ring 4s ease-in-out infinite alternate; }
+  @keyframes ring { to { stroke-dashoffset:22; } }
+
+  .chat { left:46%; top:7%; width:25%; padding:1.2cqw 1.4cqw; animation-delay:-2s; border:.25cqw solid #ffb46b; }
+  .chat .hd { display:flex; align-items:center; gap:.8cqw; padding-bottom:1cqw; border-bottom:1px solid var(--line); }
+  .chat .hd i { width:1cqw; height:1cqw; border-radius:50%; background:var(--line); }
+  .chat .hd b { margin-left:auto; font-size:1.3cqw; color:var(--muted); }
+  .chat .msg { margin:1.2cqw 0 1cqw auto; width:max-content; font-size:1.15cqw; font-weight:700; background:#fdf0e3; border:1px solid #ffc999; border-radius:.8cqw; padding:.6cqw 1cqw; }
+  .chat .st { position:relative; height:1.6cqw; font-size:1.15cqw; font-weight:700; }
+  .chat .st span { position:absolute; left:0; top:0; display:flex; align-items:center; gap:.6cqw; white-space:nowrap; }
+  .chat .st .s1 { animation:swapA 6s infinite; }
+  .chat .st .s2 { animation:swapB 6s infinite; color:#15803d; }
+  .chat .st .sp { width:1.2cqw; height:1.2cqw; border-radius:50%; border:.25cqw solid var(--orange); border-top-color:transparent; animation:spin .8s linear infinite; }
+  @keyframes swapA { 0%,55% { opacity:1; } 60%,95% { opacity:0; } 100% { opacity:1; } }
+  @keyframes swapB { 0%,55% { opacity:0; } 60%,95% { opacity:1; } 100% { opacity:0; } }
+
+  .bubble { position:absolute; width:12%; aspect-ratio:1; border-radius:50%; background:#fff; display:grid; place-items:center; box-shadow:0 2cqw 4cqw -1.5cqw rgba(23,11,51,.45); animation:bob 5s ease-in-out infinite; }
+  .bubble svg { width:55%; height:55%; }
+  .b-ticket { left:80%; top:34.6%; animation-delay:-1s; }
+  .b-flow { left:8%; top:55.7%; animation-delay:-3s; }
+  .gear { transform-origin:center; transform-box:fill-box; animation:spin 4s linear infinite; }
+
+  .board { left:56%; top:61%; width:40%; animation-delay:-4s; }
+  .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:1cqw; position:relative; }
+  .col { background:#f6f1fd; border-radius:1cqw; padding:1cqw; height:15cqw; }
+  .col .hdr { height:.6cqw; border-radius:99px; margin-bottom:1cqw; }
+  .card { background:#fff; border-radius:.7cqw; padding:.9cqw; border-left:.4cqw solid; margin-bottom:.8cqw; box-shadow:0 .3cqw .8cqw rgba(31,10,77,.08); }
+  .card .bar { height:.6cqw; }
+  .card .bar + .bar { width:60%; margin-top:.6cqw; }
+  .mover { position:absolute; left:0; top:2.6cqw; width:calc((100% - 2cqw)/3); padding:0 1cqw; animation:move 9s ease-in-out infinite; z-index:2; }
+  .mover .card { border-color:var(--pink); box-shadow:0 1cqw 2cqw -.5cqw rgba(240,67,122,.5); }
+  @keyframes move { 0%,12% { transform:translateX(0); } 38%,50% { transform:translateX(calc(100% + 1cqw)); } 76%,92% { transform:translateX(calc(200% + 2cqw)); } 100% { transform:translateX(0); opacity:0; } }
+
+  .trigger { left:22%; top:84%; width:30%; padding:1.1cqw 1.3cqw; animation-delay:-1.5s; border:.25cqw solid #ffb46b; }
+  .trigger b { display:flex; align-items:center; gap:.6cqw; font-size:1.25cqw; }
+  .trigger .sel { margin-top:.8cqw; border:1px solid var(--line); border-radius:.7cqw; padding:.6cqw; display:flex; align-items:center; }
+  .trigger .sel span { font-size:1.1cqw; font-weight:700; color:#c2410c; background:#ffedd5; border:1px solid #fdba74; border-radius:.5cqw; padding:.2cqw .7cqw; }
+  .trigger .sel i { margin-left:auto; font-style:normal; color:var(--muted); font-size:1.2cqw; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="note"><b>Preview only.</b> Two new animated blocks for <code>/blog/ai-agents-for-business</code>, in Next Vision colours. Layout and wording are our own (not copied from ConnectWise).
+    <b>D</b> sits under "How does an AI agent work?". <b>E</b> replaces the static "how it works" image near the top. The cover is already swapped to your new image.</div>
+
+  <!-- ================= E ================= -->
+  <div class="label">E · AI hub (replaces the first static image)</div>
+  <h2>What are AI agents for business?</h2>
+  <p>An AI agent sits in the middle of your tools. It reads a request, uses your CRM, helpdesk and workflows, and finishes the job.</p>
+
+  <div class="hub" aria-hidden="true">
+    <div class="rays"></div><div class="dots"></div>
+    <svg class="wires" viewBox="0 0 1000 700">
+      <g>
+        <path class="base" d="M260 262 V300 Q260 330 290 330 H410"/>
+        <path class="base" d="M200 430 H230 Q260 430 260 400 V385 Q260 370 280 370 H405"/>
+        <path class="base" d="M594 340 H690 Q720 340 720 310 Q720 290 750 290 H800"/>
+        <path class="base" d="M590 385 H700 Q730 385 730 405 V427"/>
+        <path class="base" d="M545 262 V215 Q545 200 560 200 V183"/>
+        <path class="base" d="M455 440 V560 Q455 590 425 590"/>
+      </g>
+      <g>
+        <path class="pulse" pathLength="100" d="M260 262 V300 Q260 330 290 330 H410"/>
+        <path class="pulse rev" pathLength="100" style="animation-delay:-.8s" d="M200 430 H230 Q260 430 260 400 V385 Q260 370 280 370 H405"/>
+        <path class="pulse rev" pathLength="100" style="animation-delay:-1.2s" d="M594 340 H690 Q720 340 720 310 Q720 290 750 290 H800"/>
+        <path class="pulse rev" pathLength="100" style="animation-delay:-.4s" d="M590 385 H700 Q730 385 730 405 V427"/>
+        <path class="pulse rev" pathLength="100" style="animation-delay:-1.6s" d="M545 262 V215 Q545 200 560 200 V183"/>
+        <path class="pulse" pathLength="100" style="animation-delay:-2s" d="M455 440 V560 Q455 590 425 590"/>
+      </g>
+      <g>
+        <rect x="253" y="255" width="14" height="14" rx="2"/><rect x="403" y="323" width="14" height="14" rx="2"/>
+        <rect x="193" y="423" width="14" height="14" rx="2"/><rect x="398" y="363" width="14" height="14" rx="2"/>
+        <rect x="587" y="333" width="14" height="14" rx="2"/><rect x="793" y="283" width="14" height="14" rx="2"/>
+        <rect x="583" y="378" width="14" height="14" rx="2"/><rect x="723" y="420" width="14" height="14" rx="2"/>
+      </g>
+    </svg>
+
+    <div class="panel crm">
+      <h5>CRM <em>synced</em></h5>
+      <div class="grid">
+        <div class="tile"><div class="bar d" style="width:50%"></div>
+          <div class="row"><div class="av" style="background:var(--brand-700)">AR</div><div style="flex:1"><div class="bar d" style="width:70%"></div><div class="bar" style="width:45%;margin-top:.5cqw"></div></div></div>
+          <div class="fill"><i style="background:var(--brand-700)"></i></div></div>
+        <div class="tile"><div class="bar d" style="width:45%"></div><div class="bar" style="width:30%;margin-top:.6cqw"></div>
+          <svg class="donut" viewBox="0 0 40 40"><circle class="t" cx="20" cy="20" r="15.9"/><circle class="v" cx="20" cy="20" r="15.9" pathLength="100" style="stroke:var(--orange)"/></svg></div>
+        <div class="tile"><div class="bar d" style="width:55%"></div>
+          <div class="row"><div class="av" style="background:var(--violet)">☁</div><div style="flex:1"><div class="bar d" style="width:60%"></div></div></div>
+          <div class="fill"><i style="background:var(--violet);animation-delay:-2s"></i></div></div>
+        <div class="tile"><div class="bar d" style="width:45%"></div><div class="bar" style="width:30%;margin-top:.6cqw"></div>
+          <svg class="donut" viewBox="0 0 40 40"><circle class="t" cx="20" cy="20" r="15.9"/><circle class="v" cx="20" cy="20" r="15.9" pathLength="100" style="stroke:var(--pink);animation-delay:-2s"/></svg></div>
+      </div>
+    </div>
+
+    <div class="panel chat">
+      <div class="hd"><i></i><i></i><i></i><b>×</b></div>
+      <div class="msg">Refund order #2417</div>
+      <div class="st"><span class="s1"><i class="sp"></i>Agent is working…</span><span class="s2">✓ Refund sent · ticket closed</span></div>
+    </div>
+
+    <div class="bubble b-ticket">
+      <svg viewBox="0 0 48 48" fill="none"><rect x="5" y="12" width="32" height="22" rx="4" fill="#1f0a4d"/><path d="M11 20h14M11 26h9" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="gear"><circle cx="37" cy="33" r="7" fill="#f0437a"/><circle cx="37" cy="33" r="2.6" fill="#fff"/><path d="M37 23.5v3M37 39.5v3M27.5 33h3M43.5 33h3M30.3 26.3l2.1 2.1M41.6 37.6l2.1 2.1M30.3 39.7l2.1-2.1M41.6 28.4l2.1-2.1" stroke="#f0437a" stroke-width="3" stroke-linecap="round"/></g></svg>
+    </div>
+    <div class="bubble b-flow">
+      <svg viewBox="0 0 48 48" fill="none"><path d="M14 12h18a6 6 0 0 1 0 12H16a6 6 0 0 0 0 12h18" stroke="#1f0a4d" stroke-width="3" fill="none"/>
+        <circle cx="14" cy="12" r="5" fill="#a21caf"/><path d="M11.8 12l1.6 1.6 3-3" stroke="#fff" stroke-width="1.8" fill="none"/>
+        <circle cx="25" cy="24" r="5" fill="#a21caf"/><path d="M22.8 24l1.6 1.6 3-3" stroke="#fff" stroke-width="1.8" fill="none"/>
+        <circle cx="35" cy="36" r="5" fill="#ff9a3c"/><path d="M33 34l4 4M37 34l-4 4" stroke="#fff" stroke-width="1.8"/></svg>
+    </div>
+
+    <div class="panel board">
+      <h5>Helpdesk</h5>
+      <div class="cols">
+        <div class="col"><div class="hdr" style="background:var(--violet)"></div><div class="card" style="border-color:var(--violet);margin-top:5cqw"><div class="bar d"></div><div class="bar"></div></div></div>
+        <div class="col"><div class="hdr" style="background:var(--pink)"></div><div class="card" style="border-color:var(--violet);margin-top:5cqw"><div class="bar d"></div><div class="bar"></div></div></div>
+        <div class="col"><div class="hdr" style="background:var(--orange)"></div><div class="card" style="border-color:var(--orange);margin-top:5cqw"><div class="bar d"></div><div class="bar"></div></div></div>
+        <div class="mover"><div class="card"><div class="bar d"></div><div class="bar"></div></div></div>
+      </div>
+    </div>
+
+    <div class="panel trigger">
+      <b>⚡ Starts when</b>
+      <div class="sel"><span>New WhatsApp message ×</span><i>⌄</i></div>
+    </div>
+
+    <div class="core">
+      <div class="halo"></div><div class="halo b"></div><div class="ring"></div><div class="disc"></div>
+      <div class="in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="5"/></svg>
+        <b>AI</b><span>AGENT</span>
+      </div>
+    </div>
+  </div>
+  <div class="cap">The agent connects your channels, CRM, helpdesk and workflows. Illustration.</div>
+
+  <!-- ================= D ================= -->
+  <div class="label">D · Agent relay (under "How does an AI agent work?")</div>
+  <h2>How does an AI agent work?</h2>
+  <p>Big jobs are split between small agents. Each one does its part, writes to the same customer record, and hands over to the next.</p>
+
+  <div class="relay" id="relay">
+    <div class="relay-cards">
+      <div class="rc" data-i="0">
+        <span class="rc-time">1.8s</span>
+        <div class="rc-top"><div class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div><small>Intake agent</small><h4>Capture the request</h4></div></div>
+        <p>Turns WhatsApp, email and calls into one clear case.</p>
+        <ul><li><i></i>Read the customer's message</li><li><i></i>Find the order and customer</li><li><i></i>Open a case with full context</li></ul>
+        <div class="rc-foot"><b>3</b><span>channels, one inbox</span></div>
+      </div>
+      <div class="rc" data-i="1">
+        <span class="rc-time">2.4s</span>
+        <div class="rc-top"><div class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></div>
+          <div><small>Decision agent</small><h4>Choose the next step</h4></div></div>
+        <p>Checks your rules and history, then routes the work.</p>
+        <ul><li><i></i>Classify intent and urgency</li><li><i></i>Check the refund policy</li><li><i></i>Ask a manager<span class="appr">Approved</span></li></ul>
+        <div class="rc-foot"><b>1</b><span>human check on money</span></div>
+      </div>
+      <div class="rc" data-i="2">
+        <span class="rc-time">1.5s</span>
+        <div class="rc-top"><div class="rc-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+          <div><small>Action agent</small><h4>Finish the job</h4></div></div>
+        <p>Uses your tools to complete the work and log it.</p>
+        <ul><li><i></i>Send the refund</li><li><i></i>Update the CRM and ticket</li><li><i></i>Reply to the customer</li></ul>
+        <div class="rc-foot"><b>0</b><span>copy-paste between apps</span></div>
+      </div>
+    </div>
+
+    <svg class="relay-lines" viewBox="0 0 700 110" preserveAspectRatio="none">
+      <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#c084fc"/><stop offset=".55" stop-color="#f0437a"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient></defs>
+      <path id="p0" d="M117 0 C117 70, 350 40, 350 108"/>
+      <path id="p1" d="M350 0 V108"/>
+      <path id="p2" d="M583 0 C583 70, 350 40, 350 108"/>
+    </svg>
+
+    <div class="relay-bottom">
+      <div class="ctx">
+        <div class="ctx-top"><div class="target"></div>
+          <div><small>Shared business context</small><h4>One customer record</h4></div>
+          <span class="ctx-count" id="count">0 of 3 agents done</span></div>
+        <div class="chips"><span class="chip">Message</span><span class="chip">Decision</span><span class="chip">Action log</span></div>
+      </div>
+      <div class="arrow"><svg width="36" height="20" viewBox="0 0 36 20"><path d="M2 10H30M24 4l7 6-7 6"/></svg></div>
+      <div class="out" id="out">
+        <div class="tick">✓</div>
+        <div><small>Outcome</small><h4>Customer refunded, fully logged</h4>
+          <p>The customer gets a reply, the ticket closes and your team can see every step.</p></div>
+        <span class="pill" id="pill">Waiting</span>
+      </div>
+    </div>
+  </div>
+  <div class="cap">Illustrative example of a three-agent workflow.</div>
+</div>
+
+<script>
+(() => {
+  const root = document.getElementById('relay');
+  const cards = [...root.querySelectorAll('.rc')];
+  const chips = [...root.querySelectorAll('.chip')];
+  const lines = [0,1,2].map(i => document.getElementById('p'+i));
+  const count = document.getElementById('count'), out = document.getElementById('out'), pill = document.getElementById('pill');
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let visible = false, running = false;
+
+  function reset() {
+    cards.forEach(c => { c.className = 'rc'; c.querySelectorAll('li').forEach(l => l.className = ''); });
+    chips.forEach(c => c.classList.remove('on')); lines.forEach(l => l.classList.remove('live'));
+    count.textContent = '0 of 3 agents done'; out.classList.remove('win'); pill.textContent = 'Waiting';
+  }
+  async function loop() {
+    if (running) return; running = true;
+    while (visible) {
+      reset(); await sleep(600);
+      for (let i = 0; i < 3 && visible; i++) {
+        const c = cards[i]; c.classList.add('active');
+        for (const li of c.querySelectorAll('li')) { li.className = 'run'; await sleep(i === 1 && !li.nextElementSibling ? 1300 : 750); li.className = 'ok'; }
+        c.classList.remove('active'); c.classList.add('done');
+        lines[i].classList.add('live'); chips[i].classList.add('on');
+        count.textContent = (i + 1) + ' of 3 agents done'; await sleep(450);
+      }
+      if (!visible) break;
+      out.classList.add('win'); pill.textContent = 'Resolved';
+      await sleep(3500);
+    }
+    running = false;
+  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    cards.forEach(c => { c.classList.add('done'); c.querySelectorAll('li').forEach(l => l.className = 'ok'); });
+    chips.forEach(c => c.classList.add('on')); out.classList.add('win'); pill.textContent = 'Resolved'; count.textContent = '3 of 3 agents done';
+    return;
+  }
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }, { threshold: .3 }).observe(root);
+})();
+</script>
+</body>
+</html>

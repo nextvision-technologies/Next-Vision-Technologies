@@ -1,0 +1,92 @@
+/* AI hub illustration for blog posts. Every size is in cqw (container width) so the whole scene scales like an image. */
+.nv-hub-wrap { margin: 2rem 0; }
+.nv-hub-hub { position: relative; container-type: inline-size; aspect-ratio: 10 / 7; border-radius: 1.5rem; overflow: hidden;
+  background: linear-gradient(135deg, #4c1d95 0%, #a21caf 38%, #f0437a 68%, #ff9a3c 100%); }
+.nv-hub-rays { position: absolute; left: 50%; top: 50%; width: 160cqw; height: 160cqw; margin: -80cqw 0 0 -80cqw;
+  background: repeating-conic-gradient(rgba(255,255,255,.13) 0 1.2deg, transparent 1.2deg 6deg);
+  -webkit-mask: radial-gradient(circle, transparent 9cqw, #000 12cqw, #000 30cqw, transparent 48cqw);
+  mask: radial-gradient(circle, transparent 9cqw, #000 12cqw, #000 30cqw, transparent 48cqw); animation: spin 60s linear infinite; }
+.nv-hub-dots { position: absolute; inset: 0; opacity: .5; background-image: radial-gradient(rgba(255,255,255,.18) 1px, transparent 1.5px); background-size: 3cqw 3cqw; }
+.nv-hub-wires { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nv-hub-base { fill: none; stroke: rgba(255,255,255,.7); stroke-width: 3.5; stroke-linecap: round; }
+.nv-hub-pulse { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 6 100; animation: travel 2.4s linear infinite; filter: drop-shadow(0 0 4px #fff); }
+.nv-hub-rev { animation-direction: reverse; }
+.nv-hub-cap { fill: #fff; }
+@keyframes travel { from { stroke-dashoffset: 106; } to { stroke-dashoffset: 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes bob { 50% { transform: translateY(-.8cqw); } }
+
+.nv-hub-core { position: absolute; left: 40.5%; top: 36.4%; width: 19%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; }
+.nv-hub-halo { position: absolute; inset: -12%; border-radius: 50%; border: .3cqw solid rgba(255,255,255,.5); animation: halo 2.6s ease-out infinite; }
+.nv-hub-haloLate { animation-delay: 1.3s; }
+@keyframes halo { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+.nv-hub-ring { position: absolute; inset: -5%; border-radius: 50%; border: .35cqw dashed rgba(255,255,255,.8); animation: spin 14s linear infinite; }
+.nv-hub-disc { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffb46b, #f0437a 55%, #a21caf);
+  box-shadow: 0 0 0 .8cqw rgba(255,255,255,.25), 0 2cqw 5cqw -1cqw rgba(23,11,51,.6); }
+.nv-hub-coreIn { position: relative; text-align: center; color: #fff; }
+.nv-hub-coreIcon { width: 7cqw; height: 7cqw; display: block; margin: 0 auto -.6cqw; animation: spin 10s linear infinite; }
+.nv-hub-coreAi { display: block; font-size: 5.4cqw; font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.nv-hub-coreLabel { display: block; font-size: 1.25cqw; font-weight: 800; letter-spacing: .3em; margin-top: .5cqw; }
+
+.nv-hub-panel { position: absolute; background: #fff; border-radius: 1.6cqw; box-shadow: 0 2cqw 4cqw -1.5cqw rgba(23,11,51,.45); padding: 1.6cqw; color: #1f0a4d; animation: bob 6s ease-in-out infinite; }
+.nv-hub-panelTitle { margin: 0 0 1.2cqw; font-size: 1.5cqw; font-weight: 800; letter-spacing: .04em; display: flex; align-items: center; gap: .8cqw; }
+.nv-hub-badge { font-size: 1.05cqw; font-weight: 700; color: #15803d; background: #dcfce7; border-radius: 99px; padding: .2cqw .8cqw; }
+.nv-hub-bar { height: .8cqw; border-radius: 99px; background: #e9e3f5; }
+.nv-hub-barDark { background: #cfc4e6; }
+
+.nv-hub-crm { left: 4%; top: 4.3%; width: 36%; }
+.nv-hub-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 1cqw; }
+.nv-hub-tile { background: #f6f1fd; border-radius: 1cqw; padding: 1.1cqw; height: 9cqw; position: relative; }
+.nv-hub-row { display: flex; align-items: center; gap: .8cqw; margin-top: 1cqw; }
+.nv-hub-avatar { width: 2.8cqw; height: 2.8cqw; border-radius: 50%; display: grid; place-items: center; font-size: 1.2cqw; font-weight: 800; color: #fff; }
+.nv-hub-fill { height: .7cqw; border-radius: 99px; background: #e4ddf0; margin-top: 1.4cqw; overflow: hidden; }
+.nv-hub-fill i { display: block; height: 100%; width: 30%; border-radius: inherit; animation: grow 4s ease-in-out infinite alternate; }
+@keyframes grow { to { width: 88%; } }
+.nv-hub-donut { position: absolute; right: 1.2cqw; top: 1.6cqw; width: 5.6cqw; height: 5.6cqw; transform: rotate(-90deg); }
+.nv-hub-donut circle { fill: none; stroke-width: 5; }
+.nv-hub-donutTrack { stroke: #e4ddf0; }
+.nv-hub-donutValue { stroke-dasharray: 100; stroke-dashoffset: 70; stroke-linecap: round; animation: ringFill 4s ease-in-out infinite alternate; }
+@keyframes ringFill { to { stroke-dashoffset: 22; } }
+
+.nv-hub-chat { left: 46%; top: 7%; width: 25%; padding: 1.2cqw 1.4cqw; animation-delay: -2s; border: .25cqw solid #ffb46b; }
+.nv-hub-chatHead { display: flex; align-items: center; gap: .8cqw; padding-bottom: 1cqw; border-bottom: 1px solid #e4ddf0; }
+.nv-hub-chatHead i { width: 1cqw; height: 1cqw; border-radius: 50%; background: #e4ddf0; }
+.nv-hub-chatHead b { margin-left: auto; font-size: 1.3cqw; color: #5e5670; }
+.nv-hub-msg { margin: 1.2cqw 0 1cqw auto; width: max-content; max-width: 100%; font-size: 1.15cqw; font-weight: 700; background: #fdf0e3; border: 1px solid #ffc999; border-radius: .8cqw; padding: .6cqw 1cqw; }
+.nv-hub-status { position: relative; height: 1.6cqw; font-size: 1.15cqw; font-weight: 700; }
+.nv-hub-status span { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .6cqw; white-space: nowrap; }
+.nv-hub-working { animation: swapA 6s infinite; }
+.nv-hub-done { animation: swapB 6s infinite; color: #15803d; }
+.nv-hub-spinner { width: 1.2cqw; height: 1.2cqw; border-radius: 50%; border: .25cqw solid #ff9a3c; border-top-color: transparent; animation: spin .8s linear infinite; }
+@keyframes swapA { 0%, 55% { opacity: 1; } 60%, 95% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes swapB { 0%, 55% { opacity: 0; } 60%, 95% { opacity: 1; } 100% { opacity: 0; } }
+
+.nv-hub-bubble { position: absolute; width: 12%; aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 2cqw 4cqw -1.5cqw rgba(23,11,51,.45); animation: bob 5s ease-in-out infinite; }
+.nv-hub-bubble svg { width: 55%; height: 55%; }
+.nv-hub-ticket { left: 80%; top: 34.6%; animation-delay: -1s; }
+.nv-hub-flow { left: 8%; top: 55.7%; animation-delay: -3s; }
+.nv-hub-gear { transform-origin: center; transform-box: fill-box; animation: spin 4s linear infinite; }
+
+.nv-hub-board { left: 56%; top: 61%; width: 40%; animation-delay: -4s; }
+.nv-hub-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1cqw; position: relative; }
+.nv-hub-col { background: #f6f1fd; border-radius: 1cqw; padding: 1cqw; height: 15cqw; }
+.nv-hub-colHead { height: .6cqw; border-radius: 99px; margin-bottom: 5cqw; }
+.nv-hub-card { background: #fff; border-radius: .7cqw; padding: .9cqw; border-left: .4cqw solid; box-shadow: 0 .3cqw .8cqw rgba(31,10,77,.08); }
+.nv-hub-card .nv-hub-bar { height: .6cqw; }
+.nv-hub-card .nv-hub-bar + .nv-hub-bar { width: 60%; margin-top: .6cqw; }
+.nv-hub-mover { position: absolute; left: 0; top: 2.6cqw; width: calc((100% - 2cqw) / 3); padding: 0 1cqw; animation: move 9s ease-in-out infinite; z-index: 2; }
+.nv-hub-mover .nv-hub-card { border-color: #f0437a; box-shadow: 0 1cqw 2cqw -.5cqw rgba(240,67,122,.5); }
+@keyframes move { 0%, 12% { transform: translateX(0); } 38%, 50% { transform: translateX(calc(100% + 1cqw)); } 76%, 92% { transform: translateX(calc(200% + 2cqw)); } 100% { transform: translateX(0); opacity: 0; } }
+
+.nv-hub-trigger { left: 22%; top: 84%; width: 30%; padding: 1.1cqw 1.3cqw; animation-delay: -1.5s; border: .25cqw solid #ffb46b; }
+.nv-hub-trigger b { display: block; font-size: 1.25cqw; }
+.nv-hub-select { margin-top: .8cqw; border: 1px solid #e4ddf0; border-radius: .7cqw; padding: .6cqw; display: flex; align-items: center; }
+.nv-hub-select span { font-size: 1.1cqw; font-weight: 700; color: #c2410c; background: #ffedd5; border: 1px solid #fdba74; border-radius: .5cqw; padding: .2cqw .7cqw; }
+.nv-hub-select i { margin-left: auto; font-style: normal; color: #5e5670; font-size: 1.2cqw; }
+
+.nv-hub-caption { margin-top: .75rem; text-align: center; font-size: .85rem; color: var(--color-muted, #5e5670); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-hub-hub *, .nv-hub-hub *::before, .nv-hub-hub *::after { animation: none !important; }
+  .nv-hub-working { opacity: 0; }
+}

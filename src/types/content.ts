@@ -20,6 +20,9 @@ export type Service = {
 };
 
 // ---------- Blog and long-form text ----------
+/** One agent card in the "agentRelay" blog block */
+export type RelayAgent = { role: string; title: string; text: string; steps: { label: string; approval?: string }[]; value: string; valueLabel: string; time: string };
+
 export type Block =
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
@@ -34,6 +37,8 @@ export type Block =
   /** Animated "AI agent at work" demo: a message comes in, then each step runs. `approval` marks a step a person approves */
   | { type: "agentDemo"; title: string; channel: string; message: string; steps: { label: string; tool: string; approval?: string }[] }
   /** Row of numbers that count up when scrolled into view. Only use figures from a named, linked source */
+  | { type: "agentHub"; request: string; result: string; trigger: string; caption: string }
+  | { type: "agentRelay"; agents: RelayAgent[]; contextLabel: string; contextTitle: string; chips: string[]; outcomeTitle: string; outcomeText: string; caption: string }
   | { type: "stats"; items: { value: number; suffix?: string; when: string; label: string }[]; source?: string };
 
 export type BlogCategory =

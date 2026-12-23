@@ -5,6 +5,16 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-23: AI hub + agent relay animations, new cover, holiday greeting poster
+- **New blog cover:** owner's own image converted to `public/blog/ai-agents-business-cover-v2.webp` (1600x900) and set as the cover of `ai-agents-for-business` in `src/content/blog.ts` (alt text unchanged, it matches the new image). The old `ai-agents-for-business-cover.webp` and `ai-agent-how-it-works.webp` are no longer used.
+- **Two new animated blocks** (owner asked for animations like the competitor's, in our colours; preview `AI_working/design-previews/ai-agents-relay-and-hub.html`). Layout, words and icons are our own.
+  - `agentHub` -> `src/components/article/AgentHub.tsx` + `AgentHub.css` (pure CSS, server component): AI hub in the logo gradient with rotating rays, wires with travelling light pulses to CRM, chat, helpdesk board (a card moves across columns), ticket and workflow bubbles. Scales with `cqw` units. Replaces the first static image of the post.
+  - `agentRelay` -> `src/components/article/AgentRelay.tsx` + `AgentRelay.css` (client): three agent cards tick their steps, dashed lines light up into a shared "One customer record" card, the outcome flips Waiting -> Resolved. Loops only on screen; server HTML is the finished state; reduced motion = still. Added under "How does an AI agent work?" with a new intro paragraph. Card numbers are labelled illustrative.
+  - Types: `agentHub`, `agentRelay` blocks and `RelayAgent` in `src/types/content.ts`; cases in `ArticleBlocks.tsx`.
+- **Holiday greeting poster:** `src/components/layout/HolidayGreeting.tsx` + `HolidayGreeting.css`, mounted in `src/app/layout.tsx`, text and dates in `src/content/holiday.ts`. "From Next Vision Technologies / Happy Christmas / & Happy New Year 2027", snow, ornaments, "Enter website" button, closes itself after 8 s (or X, Esc, click outside). Opens **once per browser** (localStorage `nv-holiday-2026-27`) from 23 Dec 2026 00:00 to 1 Jan 2027 23:59, visitor's local time; after that it never renders.
+- Found: CSS Modules do not work in this project (gotcha 18 in PROJECT_OVERVIEW), so component CSS is plain global CSS with a unique class prefix.
+- Owner to decide: delete the poster code after 1 January, or keep it and change `id`/dates for next season.
+
 ## 2026-12-23: Animated blog blocks and tags (approved by owner)
 - Owner approved the preview ("animation meri website k hisab se lgao, copyright na aay"), so all three pieces were built in the site's own design system (section-dark panel, logo gradient, Plus Jakarta Sans, existing `animate-soft-pulse` / `animate-rise` / `CountUp`). All original.
 - New block types in `src/types/content.ts`: `agentDemo` (animated "AI agent at work" panel) and `stats` (count-up research numbers). New optional `Post.tags`.

@@ -7,6 +7,7 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { NavigationProgress } from "@/components/layout/NavigationProgress";
 import { ChatBot } from "@/features/chat/ChatBot";
+import { HolidayGreeting } from "@/components/layout/HolidayGreeting";
 import { themeInitScript } from "@/components/layout/ThemeToggle";
 import { site } from "@/content/site";
 import { keywords } from "@/content/seo";
@@ -73,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <WhatsAppButton />
         <SmoothScroll />
         <ChatBot />
+        <HolidayGreeting />
       </body>
     </html>
   );

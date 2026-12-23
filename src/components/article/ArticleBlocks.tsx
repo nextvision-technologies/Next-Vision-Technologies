@@ -5,6 +5,8 @@ import type { Block } from "@/types/content";
 import { RichText } from "@/components/ui/RichText";
 import { AgentDemo } from "./AgentDemo";
 import { StatsRow } from "./StatsRow";
+import { AgentHub } from "./AgentHub";
+import { AgentRelay } from "./AgentRelay";
 
 
 /** One content block (shared by blog posts and legal pages) */
@@ -83,6 +85,13 @@ export function ArticleBlock({ block, h2Prefix }: { block: Block; h2Prefix?: str
       );
     case "agentDemo":
       return <AgentDemo title={block.title} channel={block.channel} message={block.message} steps={block.steps} />;
+    case "agentHub":
+      return <AgentHub request={block.request} result={block.result} trigger={block.trigger} caption={block.caption} />;
+    case "agentRelay":
+      return (
+        <AgentRelay agents={block.agents} contextLabel={block.contextLabel} contextTitle={block.contextTitle} chips={block.chips}
+          outcomeTitle={block.outcomeTitle} outcomeText={block.outcomeText} caption={block.caption} />
+      );
     case "stats":
       return <StatsRow items={block.items} source={block.source} />;
     default:
