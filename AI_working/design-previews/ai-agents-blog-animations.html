@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: animated blocks for the "AI agents for business" blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night-950:#170b33; --night-900:#1f0a4d; --night-800:#2a0e6b; --brand-700:#5b21b6; --brand-600:#a21caf;
+    --brand-400:#f0abfc; --brand-50:#f6f1fd; --glow:#ff9a3c; --page:#faf8fd; --card:#fff; --line:#e4ddf0;
+    --heading:#1f0a4d; --body:#352b4d; --muted:#5e5670; --ok:#4ade80;
+    --grad: linear-gradient(90deg,#c084fc,#f0437a 55%,#ff9a3c);
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Plus Jakarta Sans",system-ui,sans-serif; background:var(--page); color:var(--body); }
+  .wrap { max-width:46rem; margin:0 auto; padding:48px 20px 80px; }
+  .note { background:#fff7ed; border:1px solid #fed7aa; color:#7c2d12; border-radius:14px; padding:14px 18px; font-size:14px; line-height:1.6; margin-bottom:40px; }
+  .label { font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--brand-600); margin:56px 0 10px; }
+  h2 { color:var(--heading); font-size:28px; margin:0 0 12px; }
+  p { line-height:1.75; }
+
+  /* ---------- A: Agent at work ---------- */
+  .agent { position:relative; overflow:hidden; border-radius:24px; padding:28px; color:#fff;
+    background: radial-gradient(circle at 80% 10%, rgba(240,67,122,.18), transparent 45%), linear-gradient(135deg,var(--night-950),var(--night-800) 60%,#4c1d95); }
+  .agent::before { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px); background-size:32px 32px; pointer-events:none; }
+  .agent-head { position:relative; display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:22px; }
+  .agent-head b { font-size:17px; }
+  .live { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:var(--brand-400); background:rgba(255,255,255,.08); padding:6px 12px; border-radius:999px; }
+  .live i { width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 0 rgba(74,222,128,.7); animation:ping 1.6s infinite; }
+  @keyframes ping { 70%{ box-shadow:0 0 0 8px rgba(74,222,128,0);} 100%{ box-shadow:0 0 0 0 rgba(74,222,128,0);} }
+  .agent-grid { position:relative; display:grid; grid-template-columns:1fr 110px 1.25fr; gap:18px; align-items:center; }
+  .msg { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15); border-radius:18px 18px 18px 4px; padding:14px 16px; font-size:14px; line-height:1.55; min-height:96px; }
+  .msg small { display:block; font-size:11px; font-weight:700; color:#86efac; margin-bottom:6px; letter-spacing:.04em; }
+  .caret { display:inline-block; width:2px; height:1em; background:#fff; vertical-align:-2px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50%{ opacity:0; } }
+  .core { position:relative; width:110px; height:110px; display:grid; place-items:center; }
+  .core .ring { position:absolute; inset:0; border-radius:50%; padding:4px; background:conic-gradient(from 0deg,#c084fc,#f0437a,#ff9a3c,#c084fc); animation:spin 4s linear infinite;
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px)); mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px)); }
+  .core .pulse { position:absolute; inset:10px; border-radius:50%; background:radial-gradient(circle,rgba(240,67,122,.45),transparent 70%); animation:breathe 2s ease-in-out infinite; }
+  .core span { position:relative; font-weight:800; font-size:26px; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .core em { position:absolute; bottom:-22px; font-style:normal; font-size:11px; font-weight:700; color:#e9e3ff; letter-spacing:.12em; white-space:nowrap; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @keyframes breathe { 50% { transform:scale(1.15); opacity:.6; } }
+  .flow-line { position:absolute; top:50%; height:2px; background:repeating-linear-gradient(90deg,var(--glow) 0 8px,transparent 8px 16px); background-size:32px 2px; animation:dash 1s linear infinite; opacity:.8; }
+  @keyframes dash { to { background-position:32px 0; } }
+  .steps { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .steps li { display:flex; align-items:center; gap:10px; font-size:13.5px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:9px 12px;
+    opacity:.35; transform:translateX(6px); transition:opacity .4s, transform .4s, border-color .4s, background .4s; }
+  .steps li .dot { flex:none; width:20px; height:20px; border-radius:50%; border:2px solid rgba(255,255,255,.35); display:grid; place-items:center; font-size:12px; }
+  .steps li .tool { margin-left:auto; font-size:10.5px; font-weight:700; color:var(--brand-400); background:rgba(240,171,252,.12); border-radius:999px; padding:3px 8px; white-space:nowrap; }
+  .steps li.run { opacity:1; transform:none; border-color:rgba(255,154,60,.7); }
+  .steps li.run .dot { border-color:var(--glow); border-top-color:transparent; animation:spin .8s linear infinite; }
+  .steps li.done { opacity:1; transform:none; }
+  .steps li.done .dot { background:var(--ok); border-color:var(--ok); color:var(--night-950); font-weight:800; }
+  .steps li.wait { opacity:1; transform:none; border-color:var(--brand-400); background:rgba(240,171,252,.12); }
+  .steps li.wait .dot { border-color:var(--brand-400); }
+  .approve { display:none; margin-left:8px; font-size:11px; font-weight:800; color:var(--night-950); background:var(--ok); border-radius:999px; padding:3px 9px; }
+  .steps li.wait .approve { display:inline-block; animation:pop .4s ease-out; }
+  @keyframes pop { from { transform:scale(.6); opacity:0; } }
+  .agent-foot { position:relative; margin-top:22px; display:flex; flex-wrap:wrap; gap:18px; font-size:12.5px; color:#d8cff0; }
+  .agent-foot b { color:#fff; }
+  @media (max-width:640px) {
+    .agent-grid { grid-template-columns:1fr; }
+    .core { margin:6px auto 18px; }
+    .flow-line { display:none; }
+  }
+
+  /* ---------- B: Animated stats ---------- */
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .stat { position:relative; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px 18px; box-shadow:0 8px 24px -16px rgba(31,10,77,.35);
+    opacity:0; transform:translateY(14px); transition:opacity .6s, transform .6s; }
+  .stat.in { opacity:1; transform:none; }
+  .stat::after { content:""; position:absolute; left:0; right:0; bottom:0; height:4px; background:var(--grad); transform:scaleX(0); transform-origin:left; transition:transform 1.4s .3s ease-out; }
+  .stat.in::after { transform:scaleX(1); }
+  .stat .num { font-size:38px; font-weight:800; line-height:1; background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; font-variant-numeric:tabular-nums; }
+  .stat .yr { display:inline-block; margin-top:10px; font-size:11px; font-weight:800; color:var(--brand-700); background:var(--brand-50); border-radius:999px; padding:3px 9px; }
+  .stat p { margin:10px 0 0; font-size:13px; line-height:1.5; color:var(--muted); }
+  .src { font-size:12px; color:var(--muted); margin-top:10px; }
+  @media (max-width:640px) { .stats { grid-template-columns:1fr 1fr; } }
+
+  /* ---------- C: Tags ---------- */
+  .tags { display:flex; flex-wrap:wrap; align-items:center; gap:8px; border-top:1px solid var(--line); padding-top:18px; }
+  .tags strong { font-size:13px; color:var(--heading); margin-right:4px; }
+  .tags a { font-size:13px; font-weight:600; color:var(--brand-700); background:var(--brand-50); border:1px solid #e5d7fb; border-radius:999px; padding:6px 13px; text-decoration:none; transition:background .2s, color .2s, transform .2s; }
+  .tags a:hover { background:var(--brand-700); color:#fff; transform:translateY(-2px); }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .stat { opacity:1; transform:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="note"><b>Design preview, not live yet.</b> Three new pieces for the "AI agents for business" post, in our brand colours and font. All original, nothing copied from ConnectWise. Visitors who switch off motion in their device settings see a still version. Tell me which ones to add (A, B, C, or all).</div>
+
+  <div class="label">A · "Watch an AI agent at work" (loops every ~12s)</div>
+  <h2>See an AI agent resolve a real request</h2>
+  <p>Shown right after the "What are AI agents for business?" section.</p>
+  <div class="agent" id="agent">
+    <div class="agent-head"><b>Customer support agent</b><span class="live"><i></i>Live demo</span></div>
+    <div class="agent-grid">
+      <div class="msg"><small>WHATSAPP · NEW MESSAGE</small><span id="typed"></span><span class="caret"></span></div>
+      <div class="core"><div class="pulse"></div><div class="ring"></div><span>AI</span><em>AGENT</em></div>
+      <ol class="steps" id="steps">
+        <li><span class="dot"></span>Read the message<span class="tool">Language model</span></li>
+        <li><span class="dot"></span>Find order #48213<span class="tool">Store</span></li>
+        <li><span class="dot"></span>Check return policy<span class="tool">Knowledge base</span></li>
+        <li><span class="dot"></span>Prepare refund<span class="approve">Manager approved ✓</span><span class="tool">Approval</span></li>
+        <li><span class="dot"></span>Reply with tracking link<span class="tool">WhatsApp</span></li>
+      </ol>
+    </div>
+    <div class="agent-foot"><span>Time taken: <b id="secs">0.0s</b></span><span>Tools used: <b id="tools">0</b></span><span>Human approvals: <b id="appr">0</b></span></div>
+  </div>
+
+  <div class="label">B · Animated research numbers (count up when scrolled into view)</div>
+  <h2>What the research says about agentic AI</h2>
+  <div class="stats" id="stats">
+    <div class="stat"><div class="num" data-to="80" data-suffix="%">0%</div><span class="yr">By 2029</span><p>of common customer service issues resolved by agentic AI without a person</p></div>
+    <div class="stat"><div class="num" data-to="30" data-suffix="%">0%</div><span class="yr">By 2029</span><p>lower operational costs expected from that shift</p></div>
+    <div class="stat"><div class="num" data-to="40" data-suffix="%+">0%</div><span class="yr">By end of 2027</span><p>of agentic AI projects expected to be cancelled</p></div>
+    <div class="stat"><div class="num" data-to="33" data-suffix="%">0%</div><span class="yr">By 2028</span><p>of enterprise software apps expected to include agentic AI</p></div>
+  </div>
+  <p class="src">Source: Gartner press releases, 5 March 2025 and 25 June 2025.</p>
+
+  <div class="label">C · Tags at the end of the post</div>
+  <div class="tags"><strong>Tags:</strong>
+    <a href="#">AI Agents</a><a href="#">Agentic AI</a><a href="#">Customer Service AI</a><a href="#">Business Automation</a><a href="#">USA</a><a href="#">UK</a><a href="#">GCC</a><a href="#">Pakistan</a>
+  </div>
+  <p class="src">Tags link to the blog list filtered to that topic (I can add tags to older posts too).</p>
+</div>
+
+<script>
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // ---- A ----
+  const text = "Hi, my order arrived damaged. Can I get a refund?";
+  const typed = document.getElementById("typed"), steps = [...document.querySelectorAll("#steps li")];
+  const secs = document.getElementById("secs"), tools = document.getElementById("tools"), appr = document.getElementById("appr");
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function loop() {
+    for (;;) {
+      typed.textContent = ""; steps.forEach((s) => (s.className = "")); secs.textContent = "0.0s"; tools.textContent = "0"; appr.textContent = "0";
+      if (reduce) { typed.textContent = text; steps.forEach((s) => (s.className = "done")); secs.textContent = "8.4s"; tools.textContent = "4"; appr.textContent = "1"; return; }
+      for (const ch of text) { typed.textContent += ch; await sleep(35); }
+      const t0 = performance.now(); let used = 0;
+      const timer = setInterval(() => (secs.textContent = ((performance.now() - t0) / 1000).toFixed(1) + "s"), 100);
+      for (const [i, s] of steps.entries()) {
+        s.className = "run"; await sleep(1100);
+        if (i === 3) { s.className = "wait"; await sleep(1400); appr.textContent = "1"; }
+        s.className = "done"; if (i > 0) tools.textContent = ++used;
+      }
+      clearInterval(timer); await sleep(3500);
+    }
+  }
+  loop();
+  // ---- B ----
+  const stats = [...document.querySelectorAll(".stat")];
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const i = stats.indexOf(e.target), el = e.target.querySelector(".num"), to = +el.dataset.to, suf = el.dataset.suffix;
+    setTimeout(() => {
+      e.target.classList.add("in");
+      if (reduce) { el.textContent = to + suf; return; }
+      const start = performance.now();
+      const tick = (now) => { const p = Math.min(1, (now - start) / 1600); el.textContent = Math.round((1 - Math.pow(2, -10 * p)) * to) + suf; if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }, i * 150);
+  }), { threshold: .4 });
+  stats.forEach((s) => io.observe(s));
+</script>
+</body>
+</html>
