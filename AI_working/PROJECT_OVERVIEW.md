@@ -149,7 +149,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | File | Holds |
 |---|---|
 | `company.ts` | Legal registration facts (legal name, SECP CUIN 0366776, FBR No. K680541, incorporation 17 Nov 2026, registered office), `secpRecord`, `companyDocuments`, trust points and FAQs. Values copied exactly from the documents |
-| `holiday.ts` | Seasonal greeting poster: `id` (change it for a new season), `from`/`until` (local time), wording, auto-close seconds |
+| `holiday.ts` | `holidaySeasons`: one entry per greeting season (2026-27 and 2027-28 set up), each with its own `id`, `from`/`until` (visitor's local time) and wording. Add a new year by copying an entry with a new `id` |
 | `site.ts` | Company name, URL, `emailLink(subject?, body?)` + `emailBodies` (every email link opens the mail app with our address, a subject and a template; never write `mailto:` by hand), GTM container ID (`gtmId`), Google Business Profile (`google`: share link, map name, `kgmid` /g/11_1lpfmmp, directions query), `mapOffices` (footer "Find us on Google" blocks, UK first then Lahore; empty `mapQuery` hides the map), email, phones, offices, socials, stats, `whatsappLink()` |
 | `navigation.ts` | `mainNav` (mega menu groups) and `footerNav` |
 | `services.ts` | 16 services, `getService()`, `serviceCategories` |

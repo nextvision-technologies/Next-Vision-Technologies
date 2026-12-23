@@ -5,6 +5,11 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-23: Holiday poster for New Year 2028 added
+- `src/content/holiday.ts` is now a list, `holidaySeasons`. 2026-27 is unchanged ("& Happy New Year 2027", 23 Dec 2026 to 1 Jan 2027 11:59 pm). New 2027-28 season: "& Happy New Year 2028", 23 Dec 2027 to 1 Jan 2028 11:59 pm, its own `id` so every visitor sees it once again.
+- `src/components/layout/HolidayGreeting.tsx` picks whichever season is running now; outside both windows nothing renders.
+- Owner can change the 2028 start date or wording in `holiday.ts` any time before December 2027.
+
 ## 2026-12-23: AI hub + agent relay animations, new cover, holiday greeting poster
 - **New blog cover:** owner's own image converted to `public/blog/ai-agents-business-cover-v2.webp` (1600x900) and set as the cover of `ai-agents-for-business` in `src/content/blog.ts` (alt text unchanged, it matches the new image). The old `ai-agents-for-business-cover.webp` and `ai-agent-how-it-works.webp` are no longer used.
 - **Two new animated blocks** (owner asked for animations like the competitor's, in our colours; preview `AI_working/design-previews/ai-agents-relay-and-hub.html`). Layout, words and icons are our own.

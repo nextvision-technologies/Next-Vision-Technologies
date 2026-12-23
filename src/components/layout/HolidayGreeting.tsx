@@ -3,10 +3,9 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowRight, X } from "lucide-react";
-import { holidayGreeting as g } from "@/content/holiday";
+import { holidaySeasons, type HolidaySeason } from "@/content/holiday";
 import "./HolidayGreeting.css";
 
-const storageKey = `nv-holiday-${g.id}`;
 
 // Fixed (not random) positions so the snow looks the same on every render
 const flakes = Array.from({ length: 28 }, (_, i) => ({
@@ -29,6 +28,7 @@ const stars = [{ l: "16%", t: "30%" }, { l: "84%", t: "34%" }, { l: "8%", t: "70
  * closes by itself after a few seconds (or with the button, the X, Esc or a click outside), then the site carries on.
  */
 export function HolidayGreeting() {
+  const [g, setSeason] = useState<HolidaySeason | null>(null);
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -42,19 +42,21 @@ export function HolidayGreeting() {
   useEffect(() => {
     // Dates without a time zone are read in the visitor's local time
     const now = Date.now();
-    if (now < new Date(g.from).getTime() || now > new Date(g.until + ":59").getTime()) return;
+    const season = holidaySeasons.find((s) => now >= new Date(s.from).getTime() && now <= new Date(s.until + ":59").getTime());
+    if (!season) return;
+    const storageKey = `nv-holiday-${season.id}`;
     try {
       if (localStorage.getItem(storageKey)) return;
       localStorage.setItem(storageKey, "1");
     } catch {
       return; // storage blocked: skip the poster rather than show it on every page
     }
-    const t = window.setTimeout(() => setOpen(true), 700);
+    const t = window.setTimeout(() => { setSeason(season); setOpen(true); }, 700);
     return () => window.clearTimeout(t);
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || !g) return;
     buttonRef.current?.focus();
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -62,9 +64,9 @@ export function HolidayGreeting() {
     window.addEventListener("keydown", onKey);
     const auto = window.setTimeout(close, g.autoCloseSeconds * 1000);
     return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); window.clearTimeout(auto); };
-  }, [open, close]);
+  }, [open, close, g]);
 
-  if (!open) return null;
+  if (!open || !g) return null;
 
   return (
     <div className={`${"nv-xmas-backdrop"} ${closing ? "nv-xmas-closing" : ""}`} onClick={close}>
