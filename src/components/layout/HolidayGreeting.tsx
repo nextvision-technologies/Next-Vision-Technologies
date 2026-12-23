@@ -24,7 +24,8 @@ const ornaments = [
 const stars = [{ l: "16%", t: "30%" }, { l: "84%", t: "34%" }, { l: "8%", t: "70%" }, { l: "92%", t: "78%" }, { l: "50%", t: "6%" }];
 
 /**
- * Seasonal greeting poster: opens once per visitor during the dates in `src/content/holiday.ts`,
+ * Seasonal greeting poster: opens on every full page load (open or refresh) during the dates in `src/content/holiday.ts`,
+ * but not on in-site navigation (the root layout stays mounted),
  * closes by itself after a few seconds (or with the button, the X, Esc or a click outside), then the site carries on.
  */
 export function HolidayGreeting() {
@@ -38,19 +39,12 @@ export function HolidayGreeting() {
     window.setTimeout(() => setOpen(false), 350);
   }, []);
 
-  // Decide on the client only (dates and "already seen" depend on the visitor), after the page has painted
+  // Decide on the client only (the date depends on the visitor), after the page has painted
   useEffect(() => {
     // Dates without a time zone are read in the visitor's local time
     const now = Date.now();
     const season = holidaySeasons.find((s) => now >= new Date(s.from).getTime() && now <= new Date(s.until + ":59").getTime());
     if (!season) return;
-    const storageKey = `nv-holiday-${season.id}`;
-    try {
-      if (localStorage.getItem(storageKey)) return;
-      localStorage.setItem(storageKey, "1");
-    } catch {
-      return; // storage blocked: skip the poster rather than show it on every page
-    }
     const t = window.setTimeout(() => { setSeason(season); setOpen(true); }, 700);
     return () => window.clearTimeout(t);
   }, []);

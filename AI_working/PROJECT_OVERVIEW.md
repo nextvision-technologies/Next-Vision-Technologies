@@ -114,7 +114,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | `layout/ThemeToggle.tsx` | Light/dark toggle + `themeInitScript` (runs before paint) |
 | `layout/SmoothScroll.tsx` | Lenis smooth scrolling for desktop |
 | `layout/WhatsAppButton.tsx` | Floating WhatsApp button |
-| `layout/HolidayGreeting.tsx` + `.css` | Client: seasonal greeting poster, once per browser, dates and text in `content/holiday.ts` (mounted in `app/layout.tsx`) |
+| `layout/HolidayGreeting.tsx` + `.css` | Client: seasonal greeting poster, opens on every site open/refresh (not on in-site navigation), dates and text in `content/holiday.ts` (mounted in `app/layout.tsx`) |
 | `sections/PageHero.tsx` | Dark page header with breadcrumb (+ `PixelCluster` motif) |
 | `sections/Blocks.tsx` | CtaBand, Faq (answers support [text](link) and **bold**), process steps, stats, testimonials |
 | `sections/PageSkeleton.tsx` | Suspense fallback for `[slug]` pages |

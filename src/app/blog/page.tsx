@@ -24,7 +24,7 @@ export default function BlogPage() {
         {featured && (
           <article
             className="group relative grid overflow-hidden rounded-[1.75rem] border border-line bg-card shadow-card transition hover:shadow-lift lg:grid-cols-[1.15fr_1fr]">
-            <div className="relative aspect-[16/9] overflow-hidden lg:aspect-auto lg:min-h-[22rem]">
+            <div className="relative aspect-[16/9] overflow-hidden lg:my-6 lg:ml-6 lg:self-center lg:rounded-2xl">
               <Image src={postImage(featured.slug)} alt={featured.coverAlt ?? featured.title} fill priority sizes="(min-width: 1024px) 55vw, 100vw"
                 className="object-cover transition duration-500 group-hover:scale-105" />
               <span className="absolute top-5 left-5 rounded-full bg-card px-3 py-1 text-xs font-bold text-brand-600 shadow">Latest article</span>

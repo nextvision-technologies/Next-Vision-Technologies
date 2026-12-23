@@ -5,6 +5,10 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-23: Blog featured image shown in full; holiday poster on every refresh
+- `src/app/blog/page.tsx`: the "Latest article" image no longer stretches to the text column height on desktop (that cropped the cover's left and right). It now keeps 16:9, sits centred with a small margin and rounded corners, so the whole cover is visible.
+- `src/components/layout/HolidayGreeting.tsx`: owner asked for the poster on every refresh, so the once-per-browser localStorage check was removed. It now opens on every full page load (opening the site or refreshing) inside the season dates, but not when moving between pages inside the site.
+
 ## 2026-12-23: Holiday poster for New Year 2028 added
 - `src/content/holiday.ts` is now a list, `holidaySeasons`. 2026-27 is unchanged ("& Happy New Year 2027", 23 Dec 2026 to 1 Jan 2027 11:59 pm). New 2027-28 season: "& Happy New Year 2028", 23 Dec 2027 to 1 Jan 2028 11:59 pm, its own `id` so every visitor sees it once again.
 - `src/components/layout/HolidayGreeting.tsx` picks whichever season is running now; outside both windows nothing renders.

@@ -1,7 +1,7 @@
 /**
- * Seasonal greeting posters. Each season opens once per visitor (per browser) between `from` and `until`
+ * Seasonal greeting posters. The poster opens every time the site is opened or refreshed between `from` and `until`
  * (both in the visitor's local time), then the site carries on as normal. Outside every season nothing shows.
- * To add a new year, copy a season and give it a new `id` so returning visitors see it again.
+ * To add a new year, copy a season with a new `id`, dates and wording.
  */
 export type HolidaySeason = {
   id: string;
