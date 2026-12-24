@@ -45,6 +45,7 @@ export const team: TeamMember[] = [
   },
   {
     name: "Ehtisham Iftikhar", role: "Chief Technology Officer (CTO)", photo: "/team/ehtisham-malik.webp",
+    hidden: true, // owner asked to hide him from the team page (2026-12-24); profile kept for his blog reviews
     specialty: "AI Engineer",
     education: "Virtual University of Pakistan",
     experience: "2+ years in AI & backend development",
@@ -56,6 +57,9 @@ export const team: TeamMember[] = [
     },
   },
 ];
+
+/** Members shown on /team, About and other team lists (hidden members are left out) */
+export const visibleTeam = team.filter((m) => !m.hidden);
 
 /** URL slug for a member's profile page: "Muhammad Ahsan Khan" -> "muhammad-ahsan-khan" */
 export const memberSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

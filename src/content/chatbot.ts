@@ -126,9 +126,9 @@ const general: Intent[] = [
   },
   ...(SHOW_TEAM ? [{
     id: "team",
-    keywords: ["team", "founder", "ceo", "owner", "director", "cto", "coo", "ali raza", "ahsan", "babar", "ehtisham", "iftikhar", "malik", "who owns", "our team"],
-    en: { text: "Our leadership team: **Muhammad Ahsan Khan** (Director & Owner), **Ali Raza** (CEO & Founder), **Babar Ali** (COO & Head of Sales) and **Ehtisham Iftikhar** (CTO). [Meet the team](/team).", chips: ["About", "Contact"] },
-    ur: { text: "Hamari leadership team: **Muhammad Ahsan Khan** (Director & Owner), **Ali Raza** (CEO & Founder), **Babar Ali** (COO & Head of Sales) aur **Ehtisham Iftikhar** (CTO). [Team se milein](/team).", chips: ["About", "Contact"] },
+    keywords: ["team", "founder", "ceo", "owner", "director", "coo", "ali raza", "ahsan", "babar", "who owns", "our team"],
+    en: { text: "Our leadership team: **Muhammad Ahsan Khan** (Director & Owner), **Ali Raza** (CEO & Founder) and **Babar Ali** (COO & Head of Sales). [Meet the team](/team).", chips: ["About", "Contact"] },
+    ur: { text: "Hamari leadership team: **Muhammad Ahsan Khan** (Director & Owner), **Ali Raza** (CEO & Founder) aur **Babar Ali** (COO & Head of Sales). [Team se milein](/team).", chips: ["About", "Contact"] },
   }] : []),
   {
     id: "jobs",

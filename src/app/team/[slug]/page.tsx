@@ -12,7 +12,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/team/[slug]">): Promise<Metadata> {
   const m = getMember((await params).slug);
-  return m ? pageMetadata(`/team/${memberSlug(m.name)}`, { type: "profile" }) : {};
+  if (!m) return {};
+  const meta = pageMetadata(`/team/${memberSlug(m.name)}`, { type: "profile" });
+  // Hidden members keep a working profile (blog bylines link to it) but stay out of search results
+  return m.hidden ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
 // `params` is read inside <Suspense> so navigations stay instant under Cache Components.

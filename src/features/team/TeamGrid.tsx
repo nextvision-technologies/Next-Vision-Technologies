@@ -1,18 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { memberSlug, team } from "@/content/team";
+import { memberSlug, visibleTeam } from "@/content/team";
 import { MemberSocials } from "./MemberSocials";
 
 /** Team cards: photo, name, title and social links. The whole card opens the member's profile page. */
 export function TeamGrid() {
+  // Flex + centre so any number of cards stays centred (4 per row only when there are 4 or more)
+  const width = visibleTeam.length >= 4 ? "xl:w-[calc((100%-4.5rem)/4)]" : "";
   return (
-    <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-      {team.map((m) => {
+    <ul className="flex flex-wrap justify-center gap-6">
+      {visibleTeam.map((m) => {
         const href = `/team/${memberSlug(m.name)}`;
         return (
           <li key={m.name}
-            className="group relative flex flex-col items-center rounded-3xl border border-line bg-card p-7 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10">
+            className={`group relative flex w-full flex-col items-center rounded-3xl sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] ${width} border border-line bg-card p-7 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10`}>
             <div className="relative">
               <div className="solid-primary absolute -inset-1.5 rounded-full opacity-0 blur-md transition duration-300 group-hover:opacity-60" aria-hidden />
               <div className="solid-primary relative rounded-full p-1">

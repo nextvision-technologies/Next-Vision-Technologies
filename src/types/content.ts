@@ -122,6 +122,8 @@ export type TeamMember = {
   /** Short professional bio shown under the role */
   bio?: string;
   socials: { facebook?: string; instagram?: string; linkedin?: string; youtube?: string };
+  /** Hidden from /team, About, "rest of the team", schema, sitemap and the chatbot. The profile page still works (noindex) so blog bylines keep their links. */
+  hidden?: boolean;
 };
 
 // ---------- Chatbot ----------

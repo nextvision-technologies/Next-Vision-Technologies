@@ -2,7 +2,7 @@ import { site } from "@/content/site";
 import { company } from "@/content/company";
 import { services } from "@/content/services";
 import { getSeo } from "@/content/seo";
-import { SHOW_TEAM, memberSlug, team } from "@/content/team";
+import { SHOW_TEAM, memberSlug, visibleTeam } from "@/content/team";
 import type { Job } from "@/types/content";
 
 /** Registered office (SECP/FBR documents), matching the Google Business Profile listing */
@@ -103,7 +103,7 @@ export function SiteJsonLd() {
         lahoreAddress,
         ukAddress,
       ],
-      ...(SHOW_TEAM ? { employee: team.map((m) => personLd(m)), founder: personLd(team[0]) } : {}),
+      ...(SHOW_TEAM ? { employee: visibleTeam.map((m) => personLd(m)), founder: personLd(visibleTeam[0]) } : {}),
       location: [{ "@id": `${site.url}/#lahore-office` }, { "@id": `${site.url}/#uk-office` }],
       areaServed: ["Pakistan", "United Kingdom", "Worldwide"],
       contactPoint: site.phones.map((p) => ({

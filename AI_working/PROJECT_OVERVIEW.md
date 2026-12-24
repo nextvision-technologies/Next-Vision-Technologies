@@ -159,7 +159,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | `people.ts` | Blog writer/reviewers and `reviewerByCategory` |
 | `seo.ts` | Title + meta description + sitemap settings for EVERY page. A page without an entry throws at build. `serviceSeo` = keyword titles for services, `descriptionOverrides` = hand-written descriptions for generated pages |
 | `pricing.ts` | Silver/Gold/Platinum packages |
-| `team.ts` | Leadership team (with specialty, education, experience, bio, socials), `memberSlug()`, `getMember()` |
+| `team.ts` | Leadership team (with specialty, education, experience, bio, socials), `memberSlug()`, `getMember()` `hidden: true` on a member hides them from /team, About, schema, sitemap and the chatbot (profile stays, noindex); use `visibleTeam` for any list shown to visitors. Ehtisham is hidden (2026-12-24). |
 | `jobs.ts` | Open roles + `getJob()`. Each job needs `posted` (ISO date) for the JobPosting schema; `remote: true` adds work-from-home |
 | `courses.ts` | The six courses: details, related service, related posts, FAQs (no fees or dates until the owner confirms) |
 | `testimonials.ts` | Client reviews (placeholders, hidden until real) |

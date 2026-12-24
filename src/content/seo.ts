@@ -142,7 +142,7 @@ const staticPages: SeoEntry[] = [
   {
     path: "/team", group: "Main pages", priority: 0.7, changeFrequency: "monthly",
     title: "Our Leadership Team",
-    description: "Meet the leadership team behind Next Vision Technologies: Muhammad Ahsan Khan, Ali Raza, Babar Ali and Ehtisham Iftikhar, leading business, sales and tech.",
+    description: "Meet the leadership team behind Next Vision Technologies: Muhammad Ahsan Khan, Ali Raza and Babar Ali, leading business strategy, technology and sales.",
   },
   {
     path: "/contact", group: "Main pages", priority: 0.8, changeFrequency: "yearly",
@@ -213,7 +213,7 @@ export function allSeoEntries({ includeHidden = false } = {}): SeoEntry[] {
       path: `/blog/${p.slug}`, group: "Blog", priority: 0.7, changeFrequency: "monthly",
       title: p.seoTitle ?? p.title, description: p.metaDescription ?? clip(p.excerpt), lastModified: p.updated ?? p.date, image: postImage(p.slug),
     })),
-    ...(showTeam ? team.map<SeoEntry>((m) => ({
+    ...(showTeam ? team.filter((m) => includeHidden || !m.hidden).map<SeoEntry>((m) => ({
       path: `/team/${memberSlug(m.name)}`, group: "Main pages", priority: 0.6, changeFrequency: "monthly",
       title: `${m.name}, ${m.role}`,
       description: clip(m.bio ?? `${m.name} is ${m.role} at Next Vision Technologies.`),

@@ -5,6 +5,17 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-24: Team cards centred; footer locations above links
+- `src/features/team/TeamGrid.tsx`: cards now use `flex flex-wrap justify-center` with fixed widths (1 / 2 / 3 per row; 4 per row on xl only when there are 4+ members), so the 3 visible leaders sit centred on /team and About instead of left-aligned in a 4-column grid.
+- `src/components/layout/Footer.tsx`: order is now gradient bar, office locations, then the logo / contact / link columns, then the copyright bar. Locations are one grid (`lg:grid-flow-col lg:grid-rows-[auto_auto]`): on desktop the UK and Lahore addresses sit side by side with each map under its own address (maps line up); on mobile each address is followed by its map. An office without `mapQuery` gets an empty cell so the layout does not shift.
+
+## 2026-12-24: Ehtisham Iftikhar hidden from the team page
+- Owner asked to hide Ehtisham's data from the team page and chose "only the team page" (keep his blog reviews and profile link working).
+- New optional `TeamMember.hidden` (`src/types/content.ts`) and `visibleTeam` export in `src/content/team.ts`; Ehtisham has `hidden: true`.
+- Hidden members are left out of: `/team` and About leadership (`src/features/team/TeamGrid.tsx`), "Meet the rest of the team" (`MemberProfile.tsx`), Organization `employee` schema (`src/components/seo/SiteJsonLd.tsx`), `sitemap.xml` and `/site-map` (`src/content/seo.ts`), the /team meta description and the chatbot's team answer (`src/content/chatbot.ts`).
+- `/team/ehtisham-iftikhar` still works so the 8 blog posts he reviewed keep their links, but it is now `noindex` (`src/app/team/[slug]/page.tsx`). He is still the default reviewer for new "AI & Automation" posts in `src/content/people.ts`.
+- To show him again: delete `hidden: true` in `src/content/team.ts` (and restore his name in the chatbot answer and /team description if wanted).
+
 ## 2026-12-24: New blog post: AI procurement automation guide
 - Owner sent the article as a PDF ("AI procurement automation article.pdf") and asked for it with animations, images, a feature image and strong keywords for the UK, USA, UAE, Pakistan, Qatar, Kuwait and Oman.
 - New post `ai-procurement-automation-guide` in `src/content/blog.ts` (date 2026-12-24, writer Babar Ali, reviewer Ali Raza, `service: "ai-automation"`). Focus keyword **AI procurement automation** (slug, H1, SEO title, meta description, first paragraph, H2s, cover alt). SEO title 53 chars, meta description 159 chars. 23 keywords incl. procurement automation software, purchase order / invoice processing / accounts payable automation, three-way match, UAE e-invoicing 2027, ZATCA and FBR e-invoicing and one country term per market. 8 FAQs, 5 takeaways, tags.

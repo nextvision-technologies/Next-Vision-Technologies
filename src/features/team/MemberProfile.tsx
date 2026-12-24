@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, BriefcaseBusiness, CalendarDays, GraduationCap, Mail, Sparkles, UserRound, type LucideIcon } from "lucide-react";
-import { memberSlug, team } from "@/content/team";
+import { memberSlug, visibleTeam } from "@/content/team";
 import { emailLink, site } from "@/content/site";
 import { personId } from "@/components/seo/SiteJsonLd";
 import { buttonClass } from "@/components/ui/Button";
@@ -24,7 +24,7 @@ function Detail({ icon: Icon, label, value }: { icon: LucideIcon; label: string;
 /** Full profile page for one team member: about, education, experience and expertise */
 export function MemberProfile({ member: m }: { member: TeamMember }) {
   const firstName = m.name.split(" ").find((w) => w !== "Muhammad") ?? m.name;
-  const others = team.filter((x) => x.name !== m.name);
+  const others = visibleTeam.filter((x) => x.name !== m.name);
   const url = `${site.url}/team/${memberSlug(m.name)}`;
   const sameAs = Object.values(m.socials).filter(Boolean);
 
