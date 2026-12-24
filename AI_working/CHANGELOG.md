@@ -5,6 +5,28 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-24: UK address hidden
+- Owner asked to hide the UK address right away.
+- `src/content/site.ts`: new `SHOW_UK_ADDRESS = false` switch; the Croydon office (76 High St, CR0 1NA) is kept in one `ukMapOffice` object and only added to `offices` / `mapOffices` when the switch is on. `ukProfileUrl` exported for JSON-LD.
+- `src/components/layout/Footer.tsx`: with one office the locations block is full width (Lahore text, then its map).
+- `src/components/seo/SiteJsonLd.tsx`: UK `PostalAddress`, the `#uk-office` ProfessionalService entity and its `location` link are only output when the switch is on.
+- Verified: no built HTML page contains "Croydon" or "CR0 1NA"; Lahore address still on contact page and footer.
+- Unchanged on purpose: the UK is still named as a market (UK service pages, "Pakistan and the UK" wording, legal pages). Owner to say if those should change too.
+
+## 2026-12-24: Holiday greeting upgrade (6 improvements)
+- `src/content/holiday.ts`: seasons now carry `newYearAt`, New Year title/subtitle, countdown label, CTA ("Book a free consultation" → /book-demo), signers, banner text and `autoCloseSeconds` (12).
+- `src/components/layout/HolidayGreeting.tsx` + `.css`:
+  1. Full card on every site open / refresh (owner wants it every time; a once-a-day rule was tried and dropped because the owner then could not see the card). After the card closes, a small bottom banner stays (closable for the session).
+  2. Primary CTA to /book-demo plus an "Enter website" button.
+  3. Live countdown to New Year; at midnight the title switches to "Happy New Year" and fireworks replace the snow.
+  4. Team photo sign-off: "With best wishes from Ahsan, Ali & Babar".
+  5. Banner with countdown and CTA; sits above the WhatsApp/chat buttons on mobile.
+  6. GTM events: `holiday_card_view/close/auto_close/enter_click/cta_click`, `holiday_banner_view/cta_click/close`.
+- Auto-close 12 s, paused while hovered/focused/touched.
+- Santa Claus on a sleigh with two reindeer (own inline SVG drawing, `SantaSleigh` in `HolidayGreeting.tsx`, keyframes `nv-xmas-fly`) flies across the top of the card every 9 s; hidden once New Year fireworks start; parked still for reduced-motion users.
+- Title "Happy Christmas" (and "Happy New Year" after midnight) types itself letter by letter with a blinking caret, holds 3.5 s, deletes and types again (`useTypewriter`). Reduced-motion users see the full title.
+- Owner to decide: whether to add a real seasonal offer to the CTA later (none invented).
+
 ## 2026-12-24: Team cards centred; footer locations above links
 - `src/features/team/TeamGrid.tsx`: cards now use `flex flex-wrap justify-center` with fixed widths (1 / 2 / 3 per row; 4 per row on xl only when there are 4+ members), so the 3 visible leaders sit centred on /team and About instead of left-aligned in a 4-column grid.
 - `src/components/layout/Footer.tsx`: order is now gradient bar, office locations, then the logo / contact / link columns, then the copyright bar. Locations are one grid (`lg:grid-flow-col lg:grid-rows-[auto_auto]`): on desktop the UK and Lahore addresses sit side by side with each map under its own address (maps line up); on mobile each address is followed by its map. An office without `mapQuery` gets an empty cell so the layout does not shift.

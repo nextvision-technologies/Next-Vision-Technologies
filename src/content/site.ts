@@ -1,4 +1,20 @@
 // Central business details. Replace every value marked TODO before launch.
+
+/** UK office address (76 High St, Croydon). Hidden on the owner's request; set to true to show it again
+ *  in the footer, contact page and Google structured data. The UK is still named as a market we serve. */
+export const SHOW_UK_ADDRESS = false;
+
+const ukMapOffice = {
+  key: "uk",
+  heading: "Visit our UK office",
+  address: "76 High St, Croydon CR0 1NA, United Kingdom",
+  profileUrl: "https://share.google/670I4xWuyW7fS90jp",
+  // The company name alone matches the Lahore listing first, so the UK map searches the Croydon address instead (no kgmid).
+  mapQuery: "Next Vision Technologies Pvt. Ltd., 76 High St, Croydon CR0 1NA, United Kingdom",
+  directionsQuery: "Next Vision Technologies Pvt. Ltd., 76 High St, Croydon CR0 1NA, United Kingdom",
+};
+export const ukProfileUrl = ukMapOffice.profileUrl;
+
 export const site = {
   name: "Next Vision Technologies",
   shortName: "Next Vision",
@@ -15,7 +31,7 @@ export const site = {
   whatsapp: "923003209005", // WhatsApp number, international format, digits only
   offices: [
     { label: "Pakistan Office", address: "28 Davis Road, Lahore, Punjab, Pakistan" }, // registered office (SECP/FBR documents)
-    { label: "UK Office", address: "76 High St, Croydon CR0 1NA, United Kingdom" },
+    ...(SHOW_UK_ADDRESS ? [{ label: "UK Office", address: ukMapOffice.address }] : []),
   ],
   // Google Business Profile, shown as a map in the footer (no API key needed).
   // `kgmid` is the listing's Google Knowledge Graph ID: with `mapName` it pins only our listing and opens its info card.
@@ -29,15 +45,7 @@ export const site = {
   // "Find us on Google" blocks in the footer, shown in this order (UK first, then Pakistan).
   // `mapQuery` is the address or place name Google Maps pins in the embed; leave it empty and the map is hidden.
   mapOffices: [
-    {
-      key: "uk",
-      heading: "Visit our UK office",
-      address: "76 High St, Croydon CR0 1NA, United Kingdom",
-      profileUrl: "https://share.google/670I4xWuyW7fS90jp",
-      // The company name alone matches the Lahore listing first, so the UK map searches the Croydon address instead (no kgmid).
-      mapQuery: "Next Vision Technologies Pvt. Ltd., 76 High St, Croydon CR0 1NA, United Kingdom",
-      directionsQuery: "Next Vision Technologies Pvt. Ltd., 76 High St, Croydon CR0 1NA, United Kingdom",
-    },
+    ...(SHOW_UK_ADDRESS ? [ukMapOffice] : []),
     {
       key: "pk",
       heading: "Visit our Lahore office",
