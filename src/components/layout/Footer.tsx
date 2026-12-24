@@ -27,7 +27,7 @@ export function Footer() {
       {/* Locations first: both addresses side by side on desktop, each office's map underneath (maps load lazily).
           Column flow keeps each office's text and map together on mobile and lines the maps up on desktop. */}
       <div className="relative">
-        <div className={`container-page grid gap-x-10 gap-y-6 py-12 ${site.mapOffices.length > 1 ? "lg:grid-flow-col lg:grid-cols-2 lg:grid-rows-[auto_auto]" : ""}`}>
+        <div className="container-page grid gap-x-10 gap-y-6 py-12 lg:grid-flow-col lg:grid-cols-2 lg:grid-rows-[auto_auto]">
           {site.mapOffices.map((o) => [
             <div key={`${o.key}-text`} className="flex flex-col gap-4">
               <p className="text-xs font-semibold tracking-[0.16em] text-glow-400 uppercase">Find us on Google</p>

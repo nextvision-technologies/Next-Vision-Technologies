@@ -1,4 +1,4 @@
-import { site, SHOW_UK_ADDRESS, ukProfileUrl } from "@/content/site";
+import { site } from "@/content/site";
 import { company } from "@/content/company";
 import { services } from "@/content/services";
 import { getSeo } from "@/content/seo";
@@ -99,9 +99,12 @@ export function SiteJsonLd() {
       slogan: site.tagline,
       email: site.email,
       telephone: site.phones[0].value.replace(/\s/g, ""),
-      address: SHOW_UK_ADDRESS ? [lahoreAddress, ukAddress] : lahoreAddress,
+      address: [
+        lahoreAddress,
+        ukAddress,
+      ],
       ...(SHOW_TEAM ? { employee: visibleTeam.map((m) => personLd(m)), founder: personLd(visibleTeam[0]) } : {}),
-      location: [{ "@id": `${site.url}/#lahore-office` }, ...(SHOW_UK_ADDRESS ? [{ "@id": `${site.url}/#uk-office` }] : [])],
+      location: [{ "@id": `${site.url}/#lahore-office` }, { "@id": `${site.url}/#uk-office` }],
       areaServed: ["Pakistan", "United Kingdom", "Worldwide"],
       contactPoint: site.phones.map((p) => ({
         "@type": "ContactPoint",
@@ -133,7 +136,7 @@ export function SiteJsonLd() {
       areaServed: ["Lahore", "Pakistan", "United Kingdom"],
       knowsLanguage: ["en", "ur"],
     },
-    ...(SHOW_UK_ADDRESS ? [{
+    {
       // Local business entity for the UK office (Croydon), tied to its own Google Business Profile listing
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
@@ -147,10 +150,10 @@ export function SiteJsonLd() {
       email: site.email,
       telephone: site.phones[0].value.replace(/\s/g, ""),
       address: ukAddress,
-      hasMap: ukProfileUrl,
+      hasMap: site.mapOffices[0].profileUrl,
       areaServed: ["United Kingdom", "Worldwide"],
       knowsLanguage: ["en"],
-    }] : []),
+    },
     {
       "@context": "https://schema.org",
       "@type": "WebSite",

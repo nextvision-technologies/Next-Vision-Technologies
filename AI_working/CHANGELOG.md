@@ -5,6 +5,12 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-24: UK address restored
+- Owner asked to reverse the UK address hiding (commit e0b4169).
+- `src/content/site.ts`, `src/components/layout/Footer.tsx`, `src/components/seo/SiteJsonLd.tsx`: back to exactly how they were before that change (`SHOW_UK_ADDRESS` switch removed). The Croydon address, its footer map and the `#uk-office` JSON-LD entity are shown again.
+- `AI_working/PROJECT_OVERVIEW.md`: `site.ts` row and open-items line restored.
+- Holiday card work from the same commit is unchanged.
+
 ## 2026-12-24: UK address hidden
 - Owner asked to hide the UK address right away.
 - `src/content/site.ts`: new `SHOW_UK_ADDRESS = false` switch; the Croydon office (76 High St, CR0 1NA) is kept in one `ukMapOffice` object and only added to `offices` / `mapOffices` when the switch is on. `ukProfileUrl` exported for JSON-LD.
