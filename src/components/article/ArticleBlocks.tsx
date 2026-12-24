@@ -7,6 +7,7 @@ import { AgentDemo } from "./AgentDemo";
 import { StatsRow } from "./StatsRow";
 import { AgentHub } from "./AgentHub";
 import { AgentRelay } from "./AgentRelay";
+import { ThreeWayMatch } from "./ThreeWayMatch";
 
 
 /** One content block (shared by blog posts and legal pages) */
@@ -92,6 +93,8 @@ export function ArticleBlock({ block, h2Prefix }: { block: Block; h2Prefix?: str
         <AgentRelay agents={block.agents} contextLabel={block.contextLabel} contextTitle={block.contextTitle} chips={block.chips}
           outcomeTitle={block.outcomeTitle} outcomeText={block.outcomeText} caption={block.caption} />
       );
+    case "threeWayMatch":
+      return <ThreeWayMatch title={block.title} docs={block.docs} rows={block.rows} approval={block.approval} result={block.result} caption={block.caption} />;
     case "stats":
       return <StatsRow items={block.items} source={block.source} />;
     default:

@@ -2,7 +2,7 @@
 
 > **Read this first.** It explains what every file does, where new code belongs and the traps that have already cost time.
 > Keep it accurate: after every task, update the sections your change affects and add an entry to [CHANGELOG.md](CHANGELOG.md).
-> Last updated: 2026-12-23
+> Last updated: 2026-12-24
 
 ---
 
@@ -122,6 +122,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | `article/AgentDemo.tsx` | Client: animated "AI agent at work" panel for the `agentDemo` block (server HTML = finished state; loops only on screen; respects reduced motion) |
 | `article/AgentHub.tsx` + `.css` | Pure-CSS animated AI hub illustration for the `agentHub` block (scales with `cqw`) |
 | `article/AgentRelay.tsx` + `.css` | Client: three-agent relay animation for the `agentRelay` block (server HTML = finished state; loops only on screen) |
+| `article/ThreeWayMatch.tsx` + `.css` | Client: animated three-way match (PO, goods receipt, invoice) for the `threeWayMatch` block; flags a price difference, waits for approval, then clears for payment (server HTML = finished state) |
 | `article/StatsRow.tsx` | Client: count-up research numbers for the `stats` block (only use figures from a linked source) |
 | `article/ArticleChrome.tsx` | Reading progress bar, table of contents, share buttons |
 | `cards/ServiceCard.tsx` | Service card with per-category tint (services pages + location pages) |

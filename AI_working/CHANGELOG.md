@@ -5,6 +5,15 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-24: New blog post: AI procurement automation guide
+- Owner sent the article as a PDF ("AI procurement automation article.pdf") and asked for it with animations, images, a feature image and strong keywords for the UK, USA, UAE, Pakistan, Qatar, Kuwait and Oman.
+- New post `ai-procurement-automation-guide` in `src/content/blog.ts` (date 2026-12-24, writer Babar Ali, reviewer Ali Raza, `service: "ai-automation"`). Focus keyword **AI procurement automation** (slug, H1, SEO title, meta description, first paragraph, H2s, cover alt). SEO title 53 chars, meta description 159 chars. 23 keywords incl. procurement automation software, purchase order / invoice processing / accounts payable automation, three-way match, UAE e-invoicing 2027, ZATCA and FBR e-invoicing and one country term per market. 8 FAQs, 5 takeaways, tags.
+- PDF placeholders in [square brackets] (client result, our timeline) were removed, not invented. The PDF's `/services/ai-procurement-automation` link does not exist, so the main CTA uses `/services/ai-automation` and `/book-demo`. `/blog/how-to-automate-business-processes` and `/blog/ai-agents-for-business` are linked.
+- Added and fact-checked (web search, 24 Dec 2026): UAE e-invoicing 1 Jan 2027 (AED 50m+) / 1 Jul 2027; Oman Fawtara 1 Apr 2027 / 1 Oct 2027 (Decision 189/2026); Qatar e-invoicing law approved May 2026, no VAT; Kuwait no VAT or mandate; UK MTD now and e-invoicing 1 Apr 2029; USA no federal mandate; Pakistan FBR e-invoicing through licensed integrators. Sources linked at the end of the post.
+- Animations: existing `agentDemo` (accounts payable agent) and `agentRelay` (request, sourcing, invoice agents), plus a new `threeWayMatch` block: `src/components/article/ThreeWayMatch.tsx` + `ThreeWayMatch.css`, types `MatchRow` and the block in `src/types/content.ts`, case in `ArticleBlocks.tsx`.
+- Images (WebP, our own graphics, generated with sharp): `public/blog/ai-procurement-automation-cover.webp` (1920x1080, with logo), `manual-procurement-problems.webp`, `procure-to-pay-automation-flow.webp`, `e-invoicing-rules-by-country.webp`, `procurement-automation-steps.webp` (1600x900).
+- Not measured: keyword search volume and difficulty (the HYPD SEO connector still needs authorising). Owner may want a real client result added later; that would strengthen the page.
+
 ## 2026-12-23: Blog featured image shown in full; holiday poster on every refresh
 - `src/app/blog/page.tsx`: the "Latest article" image no longer stretches to the text column height on desktop (that cropped the cover's left and right). It now keeps 16:9, sits centred with a small margin and rounded corners, so the whole cover is visible.
 - `src/components/layout/HolidayGreeting.tsx`: owner asked for the poster on every refresh, so the once-per-browser localStorage check was removed. It now opens on every full page load (opening the site or refreshing) inside the season dates, but not when moving between pages inside the site.
