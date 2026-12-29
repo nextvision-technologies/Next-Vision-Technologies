@@ -5,6 +5,12 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-30: Procurement posts now cover 9 countries, each in its own currency
+- Owner asked that the procurement content target the UK, USA, Pakistan, UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain, not mainly the UAE, using each country's own currency. Advised against 9 separate country posts (near-duplicate "doorway" pages hurt rankings, and Search Console shows no country searches yet); owner agreed to one strong section instead.
+- `/blog/ai-procurement-platform`: new H2 "AI procurement platform in the UK, USA, UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain and Pakistan" with a country table (currency, tax and e-invoicing, what the platform must support), 9 H3s "AI procurement platform in <country> (<currency>)", each with an example in local currency (GBP, USD, AED, SAR, QAR, KWD to 3 decimals, OMR, BHD, PKR). New image `ai-procurement-platform-by-country.webp`, a new takeaway, a currency FAQ, country keywords and tags; read time 14 min.
+- `/blog/ai-procurement-automation-guide`: Bahrain added (H2, intro and CTA country lists, table row, H3 "Qatar, Kuwait and Bahrain", keyword). Country image replaced with a new file `procurement-e-invoicing-rules-9-countries.webp` (the old `e-invoicing-rules-by-country.webp` is no longer used).
+- Facts checked by web search on 30 Dec 2026: Bahrain VAT 10%, no e-invoicing date confirmed by the NBR; Qatar draft e-invoicing law approved May 2026, start date not confirmed by the GTA; Kuwait no VAT and no e-invoicing; Pakistan sales tax registered persons integrate with FBR through a licensed integrator. KWD, BHD and OMR use three decimals.
+
 ## 2026-12-30: New blog post "AI procurement platform" with guided buying animation
 - Source: the owner's PDF "AI procurement platform article" (Search Console data showed procurement queries on pages 4 to 9).
 - `src/content/blog.ts`: new post `ai-procurement-platform` (date 2026-12-30 as the owner asked, writer Babar Ali, reviewer Ali Raza, 11 min). Focus keyword "AI procurement platform" in slug, H1, SEO title (54 chars), meta description (154), first paragraph, 6 of 7 article H2s (the guided buying H2 uses the GSC query "AI procurement portal" instead), H3s and all 5 image alts. 7 FAQs. Different from the existing procurement guide (focus: platform, guided buying, source to pay, AI vs RPA), and the two link to each other.
