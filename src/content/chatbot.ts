@@ -137,6 +137,12 @@ const general: Intent[] = [
     ur: { text: "Hum hiring kar rahe hain! Abhi **Business Development Officer (BDO)**, **Senior Sales Closer** aur **Calling Agent** ki jobs hain. Detail aur apply ke liye [careers page](/jobs) dekhein.", chips: ["Courses", "Contact"] },
   },
   {
+    id: "products",
+    keywords: ["product", "products", "pos", "billing software", "invoice software", "hotel software", "restaurant software", "hospital software", "pharmacy software", "healthcare software", "hr software", "management system", "inventory software"],
+    en: { text: "We offer five software products: **HR automation, business management (invoices and quotations), hotel and restaurant management, hospital, pharmacy and healthcare management** and **POS billing**. See them on our [products page](/products) or [book a demo](/book-demo).", chips: ["Book a demo", "Get a quote"] },
+    ur: { text: "Hamare paas 5 software products hain: **HR automation, business management (invoice aur quotation), hotel aur restaurant management, hospital, pharmacy aur healthcare management** aur **POS billing**. [Products page](/products) dekhein ya [demo book karein](/book-demo).", chips: ["Demo book karein", "Quote chahiye"] },
+  },
+  {
     id: "courses",
     keywords: ["course", "courses", "training", "learn", "class", "classes", "sikhna", "seekhna", "batch", "academy", "teach"],
     en: { text: "We run six practical courses: **AI & automation, full stack development, SEO, WordPress, digital marketing (Meta & Google Ads)** and **Shopify**. See dates and enrol on our [courses page](/courses).", chips: ["Jobs", "Contact"] },

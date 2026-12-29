@@ -155,6 +155,11 @@ const staticPages: SeoEntry[] = [
     description: "Book a free 30-minute demo with Next Vision Technologies. See AI chatbots, automation and websites in action and get a rough plan and price for your project.",
   },
   {
+    path: "/products", group: "Main pages", priority: 0.8, changeFrequency: "monthly",
+    title: "Business Software Products: HR, POS, Hotel & Healthcare",
+    description: "Five software products: HR automation, business management (invoices and quotations), hotel and restaurant, healthcare and POS billing. Book a free demo.",
+  },
+  {
     path: "/courses", group: "Main pages", priority: 0.6, changeFrequency: "monthly",
     title: "Courses in AI, Web Development & Marketing",
     description: "Six hands-on online and live courses: AI automation, full stack, SEO, WordPress, Meta and Google Ads, and Shopify. Certificate included.",

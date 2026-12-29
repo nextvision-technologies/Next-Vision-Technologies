@@ -150,6 +150,14 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 - `/blog/custom-gpt-retirement`: focus keyword "custom GPT retirement". Facts from OpenAI's custom GPT retirement and migration FAQ (retired 11 Dec 2026 10 AM PT; deferrals to 28 Feb 2027; what transfers to plugins; Projects as alternative). The owner's infographic said "retiring tomorrow" and suggested downloading files; both were out of date, so the post explains the situation after retirement instead.
 - Original branded infographics: `gemini-agent-how-it-works.webp`, `gemini-december-2026-updates.webp`, `custom-gpt-retirement-timeline.webp`, `custom-gpt-migration-what-transfers.webp`; temporary heroes `gemini-agent-placeholder.webp`, `custom-gpt-retirement-placeholder.webp`.
 
+## 2026-12-29: New /products page (5 software products)
+- New route `src/app/products/page.tsx` + `src/features/products/ProductsView.tsx`; data in `src/content/products.ts`, type `Product` in `src/types/content.ts`. One page with a section per product (anchors `#hr-automation-software`, `#business-management-system`, `#hotel-restaurant-management-software`, `#hospital-pharmacy-healthcare-management-software`, `#pos-billing-software`): summary, 6 modules, who it is for, benefits, demo and WhatsApp buttons, link to the matching service, shared FAQ, CTA.
+- SEO entry for `/products` in `src/content/seo.ts` (so sitemap and HTML sitemap list it); schema: CollectionPage, ItemList of SoftwareApplication (no prices), FAQPage.
+- Links added: main menu (Company > Our Products, new `boxes` icon in `MegaMenu.tsx`), footer quick links (`navigation.ts`), chatbot "products" answer (EN + Roman Urdu).
+- Owner to confirm: the module lists, audiences and benefits were written by the assistant from the product names, so check they match each real product; no pricing, client names or screenshots were added. Add product screenshots (WebP) later if available.
+
+---
+
 ## 2026-12-21: UK phone number removed everywhere, Pakistan number only
 - `src/content/site.ts`: `phones` is now only **+92 300 3209005** (call and WhatsApp, `wa.me/923003209005`); `whatsapp` number updated. Everything that reads `site.phones` / `whatsappLink()` follows automatically: header, footer, contact page, home contact card, service pages, WhatsApp button, chatbot, schema (telephone + ContactPoint, now areaServed PK), SEO description of /contact.
 - `src/content/chatbot.ts`, `src/app/page.tsx`: removed "UK (WhatsApp)" / "WhatsApp UK" labels. `ContactForm.tsx`, `ChatPanel.tsx`: phone examples now +92. `src/content/locations.ts`: UK pages no longer mention a "UK WhatsApp number".

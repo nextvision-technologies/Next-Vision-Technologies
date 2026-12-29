@@ -35,6 +35,7 @@ export const mainNav: NavGroup[] = [
     columns: 1,
     children: [
       { label: "About Us", href: "/about", icon: "building", description: "Who we are and how we work" },
+      { label: "Our Products", href: "/products", icon: "boxes", description: "HR, POS, hotel, healthcare and business software" },
       { label: "Projects Gallery", href: "/projects", icon: "briefcase", description: "Live websites, software and AI we've delivered" },
       ...(SHOW_TEAM ? [{ label: "Our Team", href: "/team", icon: "users", description: "The people behind your project" }] : []),
       { label: "Contact Us", href: "/contact", icon: "chat", description: "Offices in Pakistan and the UK" },
@@ -68,6 +69,7 @@ export const footerNav = {
     { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
     { label: "Pricing", href: "/pricing" },
+    { label: "Our Products", href: "/products" },
     { label: "Projects Gallery", href: "/projects" },
     { label: "Courses", href: "/courses" },
     { label: "About Us", href: "/about" },

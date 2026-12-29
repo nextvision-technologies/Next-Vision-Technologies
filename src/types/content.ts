@@ -165,3 +165,17 @@ export type Course = {
   related: string[]; // other course slugs
   faqs: { q: string; a: string }[];
 };
+
+// ---------- Products ----------
+export type Product = {
+  slug: string; // also the section anchor on /products (#slug)
+  name: string;
+  icon: "hr" | "business" | "hospitality" | "healthcare" | "pos";
+  tagline: string;
+  summary: string; // one paragraph
+  modules: { title: string; text: string }[]; // main modules / features
+  audience: string[]; // who it suits
+  benefits: string[];
+  service: string; // related service slug (/services/<slug>)
+  link?: { label: string; href: string }; // optional guide to read
+};
