@@ -22,6 +22,7 @@ export default function JobsPage() {
               <p className="flex flex-wrap gap-4 text-sm text-muted">
                 <span className="inline-flex items-center gap-1.5"><Briefcase className="size-4" aria-hidden />{j.type}</span>
                 <span className="inline-flex items-center gap-1.5"><MapPin className="size-4" aria-hidden />{j.location}</span>
+                {j.preference && <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-medium text-heading">{j.preference}</span>}
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 font-semibold text-brand-600">View role <ArrowRight className="size-4" aria-hidden /></span>

@@ -5,6 +5,13 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-29: BDO job added + online apply form with CV upload on every job page
+- New job `business-development-officer` "Business Development Officer (BDO)", full-time, Lahore, posted 2026-12-29, in `src/content/jobs.ts`. Note on card and page: "Open to male and female candidates. Female candidates are preferred." (new optional `preference` field on `Job` in `src/types/content.ts`; not put in the JobPosting schema).
+- New `src/features/jobs/JobApplyForm.tsx`: applicant fills name, WhatsApp/phone, email, gender (optional), city, experience, LinkedIn, note and uploads a CV (PDF/Word, 4 MB). After submitting they choose **Send on Gmail** (Gmail compose, new `gmailLink()` in `src/content/site.ts`) or **Send on WhatsApp**, both with their details pre-written.
+- New `src/app/api/apply/route.ts`: validates the form and emails the application with the CV attached via Resend (same env vars as the contact form).
+- `src/app/jobs/[slug]/page.tsx`: shows the preference note, "Apply now" jumps to the new `#apply` form section. `src/app/jobs/page.tsx`: preference badge on the card. Chatbot jobs answer and job meta descriptions updated (`chatbot.ts`, `seo.ts`).
+- **Owner to check:** `RESEND_API_KEY` must be set on Vercel, otherwise uploaded CVs are not delivered and applicants are asked to attach the CV in Gmail/WhatsApp. Confirm the BDO details and whether to show a salary.
+
 ## 2026-12-30: Procurement posts now cover 9 countries, each in its own currency
 - Owner asked that the procurement content target the UK, USA, Pakistan, UAE, Saudi Arabia, Qatar, Kuwait, Oman and Bahrain, not mainly the UAE, using each country's own currency. Advised against 9 separate country posts (near-duplicate "doorway" pages hurt rankings, and Search Console shows no country searches yet); owner agreed to one strong section instead.
 - `/blog/ai-procurement-platform`: new H2 "AI procurement platform in the UK, USA, UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain and Pakistan" with a country table (currency, tax and e-invoicing, what the platform must support), 9 H3s "AI procurement platform in <country> (<currency>)", each with an example in local currency (GBP, USD, AED, SAR, QAR, KWD to 3 decimals, OMR, BHD, PKR). New image `ai-procurement-platform-by-country.webp`, a new takeaway, a currency FAQ, country keywords and tags; read time 14 min.

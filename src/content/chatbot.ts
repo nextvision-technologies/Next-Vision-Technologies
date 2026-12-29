@@ -133,8 +133,8 @@ const general: Intent[] = [
   {
     id: "jobs",
     keywords: ["job", "jobs", "career", "careers", "vacancy", "hiring", "internship", "intern", "naukri", "nokri", "apply", "cv", "resume"],
-    en: { text: "We're hiring! Current openings include **Senior Sales Closer** and **Calling Agent**. See details and apply on our [careers page](/jobs).", chips: ["Courses", "Contact"] },
-    ur: { text: "Hum hiring kar rahe hain! Abhi **Senior Sales Closer** aur **Calling Agent** ki jobs hain. Detail aur apply ke liye [careers page](/jobs) dekhein.", chips: ["Courses", "Contact"] },
+    en: { text: "We're hiring! Current openings include **Business Development Officer (BDO)**, **Senior Sales Closer** and **Calling Agent**. See details and apply on our [careers page](/jobs).", chips: ["Courses", "Contact"] },
+    ur: { text: "Hum hiring kar rahe hain! Abhi **Business Development Officer (BDO)**, **Senior Sales Closer** aur **Calling Agent** ki jobs hain. Detail aur apply ke liye [careers page](/jobs) dekhein.", chips: ["Courses", "Contact"] },
   },
   {
     id: "courses",

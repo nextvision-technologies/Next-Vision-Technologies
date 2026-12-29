@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
+import { Check, Users } from "lucide-react";
 import { getJob, jobs } from "@/content/jobs";
-import { emailBodies, emailLink, site, whatsappLink } from "@/content/site";
+import { emailBodies, emailLink, site } from "@/content/site";
 import { PageHero } from "@/components/sections/PageHero";
 import { Button } from "@/components/ui/Button";
 import { pageMetadata } from "@/lib/seo";
 import { PageSkeleton } from "@/components/sections/PageSkeleton";
 import { JobPostingJsonLd } from "@/components/seo/SiteJsonLd";
+import { JobApplyForm } from "@/features/jobs/JobApplyForm";
 
 export function generateStaticParams() {
   return jobs.map((j) => ({ slug: j.slug }));
@@ -49,17 +50,30 @@ async function JobContent({ params }: { params: PageProps<"/jobs/[slug]">["param
       <PageHero crumbs={[{ label: "Careers", href: "/jobs" }, { label: job.title }]} eyebrow={`${job.type} · ${job.location}`} title={job.title} text={job.summary} />
       <section className="container-page grid gap-12 py-20 lg:grid-cols-[1.4fr_1fr]">
         <div className="flex flex-col gap-12">
+          {job.preference && (
+            <p className="flex items-start gap-3 rounded-card border border-brand-400/40 bg-brand-50 p-5 font-medium text-heading">
+              <Users className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden />{job.preference}
+            </p>
+          )}
           <List title="What you'll do" items={job.responsibilities} />
           <List title="What we're looking for" items={job.requirements} />
         </div>
         <aside className="h-fit rounded-card border border-line bg-surface p-7">
           <h2 className="text-lg font-bold text-heading">How to apply</h2>
-          <p className="mt-3 text-muted">Send your CV to <strong className="text-heading [overflow-wrap:anywhere]">{site.email}</strong> with &ldquo;{job.title}&rdquo; in the subject, or message us on WhatsApp.</p>
+          <p className="mt-3 text-muted">Fill in the short form below and upload your CV. Then send your application to us on Gmail or WhatsApp, whichever you prefer.</p>
           <div className="mt-6 flex flex-col gap-3">
-            <Button href={emailLink(`Job application: ${job.title} - Next Vision Technologies`, emailBodies.job(job.title, job.location))}>Email your CV</Button>
-            <Button href={whatsappLink(`Hi, I'd like to apply for the ${job.title} role.`)} variant="secondary">Apply on WhatsApp</Button>
+            <Button href="#apply">Apply now</Button>
+            <Button href={emailLink(`Job application: ${job.title} - Next Vision Technologies`, emailBodies.job(job.title, job.location))} variant="secondary">Or email your CV</Button>
           </div>
+          <p className="mt-4 text-sm text-muted">Questions? Email <strong className="text-heading [overflow-wrap:anywhere]">{site.email}</strong>. We never charge any fee for jobs.</p>
         </aside>
+      </section>
+      <section id="apply" className="scroll-mt-28 bg-surface py-20">
+        <div className="container-page max-w-3xl">
+          <h2 className="text-2xl font-bold text-heading sm:text-3xl">Apply for {job.title}</h2>
+          <p className="mt-2 mb-8 text-muted">Add your details and CV. It takes about two minutes.</p>
+          <JobApplyForm slug={job.slug} title={job.title} />
+        </div>
       </section>
     </>
   );

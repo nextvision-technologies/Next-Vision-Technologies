@@ -167,7 +167,7 @@ const staticPages: SeoEntry[] = [
   {
     path: "/jobs", group: "Careers", priority: 0.6, changeFrequency: "weekly",
     title: "Careers & Jobs in Lahore",
-    description: "Join Next Vision Technologies. See current openings in sales, development and marketing at our Lahore office and remote, and apply by email or WhatsApp.",
+    description: "Join Next Vision Technologies. See current openings in sales, development and marketing at our Lahore office and remote, and apply online with your CV.",
   },
   {
     path: "/site-map", group: "Main pages", priority: 0.3, changeFrequency: "monthly",
@@ -221,7 +221,7 @@ export function allSeoEntries({ includeHidden = false } = {}): SeoEntry[] {
     ...jobs.map<SeoEntry>((j) => ({
       path: `/jobs/${j.slug}`, group: "Careers", priority: 0.5, changeFrequency: "weekly",
       title: `${j.title} Job (${j.location})`,
-      description: clip(`${j.type} ${j.title} role at Next Vision Technologies, ${j.location}. ${j.summary} Apply by email or WhatsApp.`),
+      description: clip(`${j.type} ${j.title} role at Next Vision Technologies, ${j.location}. ${j.summary} Apply online with your CV.`),
     })),
     ...(Object.keys(locations) as (keyof typeof locations)[]).map<SeoEntry>((slug) => {
       const l: LocationPage = locations[slug];

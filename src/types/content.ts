@@ -117,6 +117,8 @@ export type Job = {
   posted: string;
   /** true when the role can be done from home in Pakistan (adds TELECOMMUTE to the job schema) */
   remote?: boolean;
+  /** Optional hiring note shown on the job card and page, e.g. "Female candidates are preferred." */
+  preference?: string;
 };
 
 export type TeamMember = {

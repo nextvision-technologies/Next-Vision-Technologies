@@ -83,6 +83,10 @@ export const emailBodies = {
   ].join("\n"),
 };
 
+/** Gmail web compose link (opens Gmail in the browser or app) with our address, a subject and a body filled in */
+export const gmailLink = (subject: string, body: string) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
 /** mailto: link that opens the visitor's email app with our address, a subject and a template filled in */
 export const emailLink = (subject = "Project enquiry - Next Vision Technologies", body: string = emailBodies.project) =>
   `mailto:${site.email}?subject=${mailEncode(subject)}&body=${mailEncode(body)}`;

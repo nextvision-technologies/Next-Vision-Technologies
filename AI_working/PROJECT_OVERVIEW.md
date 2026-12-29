@@ -2,7 +2,7 @@
 
 > **Read this first.** It explains what every file does, where new code belongs and the traps that have already cost time.
 > Keep it accurate: after every task, update the sections your change affects and add an entry to [CHANGELOG.md](CHANGELOG.md).
-> Last updated: 2026-12-30
+> Last updated: 2026-12-30 (jobs apply form added 2026-12-29)
 
 ---
 
@@ -92,7 +92,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | `team/page.tsx` | Leadership team (cards: photo, name, title, social links, "View profile") |
 | `team/[slug]/page.tsx` | Team member profile (`/team/ali-raza` etc.): about, background (role, expertise, education, experience), book/email buttons, rest of the team, ProfilePage + Person JSON-LD. Reads `params` inside `<Suspense>` |
 | `courses/page.tsx`, `courses/[slug]/page.tsx` | Course list and course detail pages (view in `features/courses/CourseView.tsx`, posters in `public/courses/`) |
-| `jobs/page.tsx`, `jobs/[slug]/page.tsx` | Careers list and job detail (`[slug]` reads `params` inside `<Suspense>`) |
+| `jobs/page.tsx`, `jobs/[slug]/page.tsx` | Careers list and job detail (`[slug]` reads `params` inside `<Suspense>`). Job page shows `preference` (if set) and an `#apply` section with `JobApplyForm` |
 | `contact/page.tsx`, `book-demo/page.tsx` | Contact form and demo booking |
 | `(legal)/*/page.tsx` | Terms, privacy, refund, GDPR, security, cookies (all render `LegalView`) |
 | `(legal)/company-registration/page.tsx` | **Company Registration**: registration details (no incorporation date card, owner's request), official documents (popup viewer, no download), verify steps, SECP online record, fraud notice, FAQ (renders `CompanyRegistrationView`). First item in the Legal menu and footer |
@@ -102,6 +102,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | `opengraph-image.tsx` | Default social share image |
 | `not-found.tsx` | 404 page |
 | `api/contact/route.ts` | Receives contact, demo and chatbot lead submissions and emails them via Resend |
+| `api/apply/route.ts` | Receives job applications (multipart form + CV: PDF/DOC/DOCX, max 4 MB) and emails them via Resend with the CV attached. Returns `cvSent: false` when `RESEND_API_KEY` is missing or the email fails, so the form asks the applicant to attach the CV in Gmail/WhatsApp |
 | `favicon.ico`, `icon.png`, `apple-icon.png` | Favicons. `favicon.ico` holds 16/32/48 px; `icon.png` is 192x192 |
 
 ### 4.2 Shared components: `src/components/`
@@ -143,6 +144,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | `blog/` | `PostCard`, `PostByline` (writer + reviewer photos and names linked to team pages; `size` sm/md) |
 | `chat/` | `ChatBot` (launcher), `ChatPanel` (lazy chat window), `engine.ts` (rule-based matching; no AI API is called) |
 | `contact/` | `ContactForm`, `DemoBooking` |
+| `jobs/` | `JobApplyForm` (client): name, phone, email, gender (optional), city, experience, LinkedIn, note, CV upload → `/api/apply`; then a "Send on Gmail" / "Send on WhatsApp" step with a pre-written message. GTM events `job_application`, `job_apply_channel` |
 | `legal/` | `LegalView` (policy pages), `CompanyRegistrationView` (/company-registration), `DocumentGallery` (client: document cards + native `<dialog>` popup with Previous/Next and arrow keys; the document is fitted with `object-contain` so the whole page shows without scrolling, popup width follows the A4 ratio of the screen height) |
 | `locations/` | `LocationView`: hero, stats, long-form sections, industries, reasons, services, process, FAQ + FAQPage JSON-LD |
 | `pricing/` | `PricingCards` |
@@ -162,7 +164,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | `seo.ts` | Title + meta description + sitemap settings for EVERY page. A page without an entry throws at build. `serviceSeo` = keyword titles for services, `descriptionOverrides` = hand-written descriptions for generated pages |
 | `pricing.ts` | Silver/Gold/Platinum packages |
 | `team.ts` | Leadership team (with specialty, education, experience, bio, socials), `memberSlug()`, `getMember()` `hidden: true` on a member hides them from /team, About, schema, sitemap and the chatbot (profile stays, noindex); use `visibleTeam` for any list shown to visitors. Ehtisham is hidden (2026-12-24). |
-| `jobs.ts` | Open roles + `getJob()`. Each job needs `posted` (ISO date) for the JobPosting schema; `remote: true` adds work-from-home |
+| `jobs.ts` | Open roles + `getJob()`. Each job needs `posted` (ISO date) for the JobPosting schema; `remote: true` adds work-from-home; optional `preference` (e.g. female candidates preferred) shows on the card and page but is kept out of the JobPosting schema |
 | `courses.ts` | The six courses: details, related service, related posts, FAQs (no fees or dates until the owner confirms) |
 | `testimonials.ts` | Client reviews (placeholders, hidden until real) |
 | `locations.ts` | Location landing page copy (`LocationPage` type): title, heading, intro, sections, reasons, industries, process, faqs. Only true claims: no UK office address exists yet |
@@ -236,7 +238,10 @@ Check every page as an image afterwards (`pypdfium2`), since content that overfl
 20. **Bold text inside dark article widgets:** the blog's prose styles colour `<b>`/`<strong>` dark, so a `<b>` inside a dark animated block turns nearly invisible. Give it an explicit colour in the widget CSS (see `.nv-exp-doc b`).
 21. **One focus keyword per page:** `/blog/hr-automation-software` owns "HR automation software". Newer HR posts use a longer variant (`/blog/ai-hr-automation-software` → "AI HR automation software") and the two link to each other, so they do not compete on Google. Check `focusKeyword` in `blog.ts` before adding a post. Procurement: `/blog/ai-procurement-automation-guide` owns "AI procurement automation" (and "automated procurement" in its SEO title and first H2); `/blog/ai-procurement-platform` owns "AI procurement platform".
 
+22. **CVs cannot be attached through mailto:, Gmail or WhatsApp links.** The job form uploads the CV to `/api/apply`, which emails it via Resend. Without `RESEND_API_KEY` on Vercel the CV is NOT delivered (only logged), and the applicant is told to attach it in Gmail/WhatsApp. Vercel caps request bodies at 4.5 MB, hence the 4 MB CV limit.
+
 ## 8. Open items and owner decisions
+- Jobs: check that `RESEND_API_KEY` is set on Vercel so uploaded CVs reach the inbox. Confirm the BDO job details (Lahore office, full-time, 1+ year or fresher, female preferred) and add salary if wanted.
 - Team page still lists **"Ehtisham Iftikhar, CTO"**; on blogs the same person is credited as **"Ehtisham Iftikhar, AI Engineer"** (owner's instruction). Confirm whether the team page should change too.
 - HR blog states the CV screening pipeline supports Rozee.pk, Indeed, LinkedIn, WhatsApp, OCR and keeps personal details out of scoring. **Owner must confirm these claims are true.**
 - Team social links are set (`team.ts`). Members can also have `youtube` (Ali Raza shows the company channel). Ehtisham's Facebook `/people/Ehtisham-Iftikhar/` has no numeric ID and may not open; his Instagram is the company account by the owner's choice.
