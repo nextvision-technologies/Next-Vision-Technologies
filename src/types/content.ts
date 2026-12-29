@@ -29,6 +29,9 @@ export type MatchRow = { field: string; values: string[]; flag?: string };
 /** One employee document in the "expiryTracker" blog block. `days` = days left before it expires (alerts at 60, 30 and 7 days) */
 export type ExpiryRow = { doc: string; person: string; days: number };
 
+/** One search result in the "guidedBuying" blog block. `pick` marks the AI recommendation, `note` is a small label such as "Approved supplier" */
+export type BuyingItem = { name: string; supplier: string; price: string; pick?: boolean; note?: string };
+
 export type Block =
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
@@ -48,6 +51,8 @@ export type Block =
   | { type: "threeWayMatch"; title: string; docs: { label: string; ref: string }[]; rows: MatchRow[]; approval: string; result: string; caption: string }
   /** Animated compliance check: each document is read, days left are shown and the 60/30/7-day alert goes out */
   | { type: "expiryTracker"; title: string; rows: ExpiryRow[]; result: string; caption: string }
+  /** Animated guided buying portal: a search is typed, approved items appear, AI picks one, rules are checked, the request is sent */
+  | { type: "guidedBuying"; title: string; query: string; items: BuyingItem[]; checks: string[]; result: string; caption: string }
   | { type: "stats"; items: { value: number; suffix?: string; when: string; label: string }[]; source?: string };
 
 export type BlogCategory =

@@ -2,7 +2,7 @@
 
 > **Read this first.** It explains what every file does, where new code belongs and the traps that have already cost time.
 > Keep it accurate: after every task, update the sections your change affects and add an entry to [CHANGELOG.md](CHANGELOG.md).
-> Last updated: 2026-12-29
+> Last updated: 2026-12-30
 
 ---
 
@@ -124,6 +124,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | `article/AgentRelay.tsx` + `.css` | Client: three-agent relay animation for the `agentRelay` block (server HTML = finished state; loops only on screen) |
 | `article/ThreeWayMatch.tsx` + `.css` | Client: animated three-way match (PO, goods receipt, invoice) for the `threeWayMatch` block; flags a price difference, waits for approval, then clears for payment (server HTML = finished state) |
 | `article/ExpiryTracker.tsx` + `.css` | Client: animated document expiry check for the `expiryTracker` block (type `ExpiryRow` = doc, person, days left); each document is read, a bar shows days left and the 60/30/7-day alert badge appears (server HTML = finished state; `nv-exp-` prefix) |
+| `article/GuidedBuying.tsx` + `.css` | Client: animated guided buying portal for the `guidedBuying` block (type `BuyingItem` = name, supplier, price, `pick`, `note`); a search is typed, approved items appear, AI marks its pick, policy checks tick, the request is sent (server HTML = finished state; `nv-gb-` prefix) |
 | `article/StatsRow.tsx` | Client: count-up research numbers for the `stats` block (only use figures from a linked source) |
 | `article/ArticleChrome.tsx` | Reading progress bar, table of contents, share buttons |
 | `cards/ServiceCard.tsx` | Service card with per-category tint (services pages + location pages) |
@@ -233,7 +234,7 @@ Check every page as an image afterwards (`pypdfium2`), since content that overfl
 18. **CSS Modules do not work here:** the Turbopack rule in `next.config.ts` (`"*.css"` -> `@tailwindcss/turbopack`, `as: "*.css"`) turns `*.module.css` into plain global CSS, so `import s from "./x.module.css"` gives `s.foo === undefined` (no error, styles just vanish). Write component CSS as a normal `.css` file imported in the component, with a unique class prefix (`nv-hub-`, `nv-relay-`, `nv-xmas-`), or use Tailwind classes.
 19. **Gradient text (`background-clip: text`) paints hidden children too:** text inside it with `visibility: hidden` still shows, and borders/carets inside it are clipped away. For a typewriter on gradient text, put the gradient only on the typed span and reserve space with a separate hidden copy stacked in the same grid cell (see `.nv-xmas-title` in `HolidayGreeting.css`).
 20. **Bold text inside dark article widgets:** the blog's prose styles colour `<b>`/`<strong>` dark, so a `<b>` inside a dark animated block turns nearly invisible. Give it an explicit colour in the widget CSS (see `.nv-exp-doc b`).
-21. **One focus keyword per page:** `/blog/hr-automation-software` owns "HR automation software". Newer HR posts use a longer variant (`/blog/ai-hr-automation-software` → "AI HR automation software") and the two link to each other, so they do not compete on Google. Check `focusKeyword` in `blog.ts` before adding a post.
+21. **One focus keyword per page:** `/blog/hr-automation-software` owns "HR automation software". Newer HR posts use a longer variant (`/blog/ai-hr-automation-software` → "AI HR automation software") and the two link to each other, so they do not compete on Google. Check `focusKeyword` in `blog.ts` before adding a post. Procurement: `/blog/ai-procurement-automation-guide` owns "AI procurement automation" (and "automated procurement" in its SEO title and first H2); `/blog/ai-procurement-platform` owns "AI procurement platform".
 
 ## 8. Open items and owner decisions
 - Team page still lists **"Ehtisham Iftikhar, CTO"**; on blogs the same person is credited as **"Ehtisham Iftikhar, AI Engineer"** (owner's instruction). Confirm whether the team page should change too.

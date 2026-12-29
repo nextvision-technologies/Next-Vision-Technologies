@@ -5,6 +5,14 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-30: New blog post "AI procurement platform" with guided buying animation
+- Source: the owner's PDF "AI procurement platform article" (Search Console data showed procurement queries on pages 4 to 9).
+- `src/content/blog.ts`: new post `ai-procurement-platform` (date 2026-12-30 as the owner asked, writer Babar Ali, reviewer Ali Raza, 11 min). Focus keyword "AI procurement platform" in slug, H1, SEO title (54 chars), meta description (154), first paragraph, 6 of 7 article H2s (the guided buying H2 uses the GSC query "AI procurement portal" instead), H3s and all 5 image alts. 7 FAQs. Different from the existing procurement guide (focus: platform, guided buying, source to pay, AI vs RPA), and the two link to each other.
+- Old post `ai-procurement-automation-guide` (as the PDF asked): SEO title now "AI Procurement Automation: Automated Procurement Guide", first H2 now "What is AI procurement automation? Automated procurement explained", `updated: 2026-12-30`, plus a link to the new post.
+- Animations: new `guidedBuying` block (`src/components/article/GuidedBuying.tsx` + `.css`, type `BuyingItem`, registered in `ArticleBlocks.tsx`) and an `agentDemo` (WhatsApp laptop request to purchase order).
+- Images (new WebP in `public/blog/`): `ai-procurement-platform-cover.webp`, `ai-procurement-platform-source-to-pay-stages.webp`, `ai-procurement-platform-must-have-features.webp`, `ai-vs-rpa-vs-e-procurement-platform.webp`, `how-we-build-an-ai-procurement-platform.webp`.
+- Not done: the PDF's CTA link `/services/ai-procurement-automation` does not exist, so the CTA goes to /book-demo and /services/ai-automation. Owner to decide if a procurement service page should be built. The PDF's [client result] placeholder was left out (nothing invented).
+
 ## 2026-12-29: New blog post "AI HR automation software" with document expiry animation
 - Source: the owner's PDF "Best HR automation software article". An HR post with the focus keyword "HR automation software" already existed (`/blog/hr-automation-software`), so to avoid keyword cannibalisation the new post targets **"AI HR automation software"** (contains the main phrase) with a slightly different angle (modules, day-to-day examples, country rules). Agreed with the owner.
 - `src/content/blog.ts`: new post `ai-hr-automation-software` (2026-12-29, writer Babar Ali, reviewer Ali Raza, 12 min). Focus keyword in slug, H1, SEO title (50 chars), meta description (159 chars), first paragraph, all 8 article H2s, 6 H3s and all 5 image alts. 7 FAQs (FAQPage schema), sources linked (GOV.UK, USCIS, IRS, MOHRE, GOSI, EOBI). Old HR post now links to the new one, and the new one links back.

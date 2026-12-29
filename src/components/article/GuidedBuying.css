@@ -1,0 +1,65 @@
+/* Guided buying portal animation for blog posts (plain global CSS with an "nv-gb-" prefix: CSS Modules do not work in this project).
+   Bold text gets an explicit colour because the blog's prose styles colour <b> dark. */
+.nv-gb-wrap { margin: 2rem 0; }
+.nv-gb-panel { position: relative; overflow: hidden; border-radius: 1.5rem; padding: 1.5rem; color: #fff;
+  background: radial-gradient(circle at 85% 0%, rgba(240,67,122,.2), transparent 45%), linear-gradient(140deg, #170b33, #2a0e6b 60%, #4a1053); }
+.nv-gb-panel::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 32px 32px; }
+.nv-gb-panel > * { position: relative; }
+.nv-gb-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+.nv-gb-head b { font-size: 1rem; font-weight: 800; color: #fff; }
+.nv-gb-live { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 700; color: #f0abfc; background: rgba(255,255,255,.08); padding: .35rem .75rem; border-radius: 999px; white-space: nowrap; }
+.nv-gb-live i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: nv-gb-ping 1.6s infinite; }
+
+.nv-gb-search { display: flex; align-items: center; gap: .6rem; padding: .75rem 1rem; border-radius: 999px; background: #fff; color: #170b33; font-size: .92rem; font-weight: 600; min-height: 2.9rem; }
+.nv-gb-search svg { flex: none; width: 1.1rem; height: 1.1rem; color: #7c3aed; }
+.nv-gb-caret { display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -.15em; background: #a21caf; animation: nv-gb-blink 1s steps(1) infinite; }
+.nv-gb-caret-done { opacity: 0; animation: none; }
+
+.nv-gb-items { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.nv-gb-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: .75rem; padding: .65rem .8rem; border-radius: .9rem;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s, border-color .35s, background .35s; }
+.nv-gb-item.nv-gb-in { opacity: 1; transform: none; }
+.nv-gb-item.nv-gb-pick { border-color: #ff9a3c; background: rgba(255,154,60,.12); box-shadow: 0 0 0 1px rgba(255,154,60,.45); }
+.nv-gb-thumb { width: 2.2rem; height: 2.2rem; border-radius: .6rem; display: grid; place-items: center; font-weight: 800; color: #170b33; background: linear-gradient(135deg, #c084fc, #f0437a 55%, #ff9a3c); }
+.nv-gb-name { min-width: 0; }
+.nv-gb-name b { display: block; font-size: .84rem; font-weight: 800; color: #fff; line-height: 1.25; }
+.nv-gb-name small { display: block; font-size: .7rem; color: #c9bfe3; font-weight: 600; }
+.nv-gb-tags { display: flex; gap: .35rem; flex-wrap: wrap; justify-content: flex-end; }
+.nv-gb-ai, .nv-gb-note { display: inline-flex; align-items: center; gap: .25rem; font-size: .64rem; font-weight: 800; border-radius: 999px; padding: .2rem .55rem; white-space: nowrap; }
+.nv-gb-ai { color: #170b33; background: #ff9a3c; animation: nv-gb-pop .4s ease-out; }
+.nv-gb-ai svg { width: .75rem; height: .75rem; }
+.nv-gb-note { color: #e9d5ff; border: 1px solid rgba(233,213,255,.35); }
+.nv-gb-price { font-size: .82rem; font-weight: 800; color: #fff; white-space: nowrap; }
+
+.nv-gb-checks { list-style: none; margin: .9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.nv-gb-checks li { display: inline-flex; align-items: center; gap: .45rem; font-size: .74rem; font-weight: 700; color: #c9bfe3; padding: .35rem .7rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); transition: all .3s; }
+.nv-gb-checks li.nv-gb-ok { color: #fff; border-color: rgba(74,222,128,.6); background: rgba(74,222,128,.1); }
+.nv-gb-dot { width: 1rem; height: 1rem; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid rgba(255,255,255,.35); }
+.nv-gb-ok .nv-gb-dot { background: #4ade80; border-color: #4ade80; color: #170b33; animation: nv-gb-pop .35s ease-out; }
+.nv-gb-dot svg { width: .6rem; height: .6rem; }
+
+.nv-gb-result { margin-top: .9rem; min-height: 3rem; display: flex; align-items: center; gap: .75rem; border-radius: .9rem; padding: .7rem .9rem; font-size: .82rem; line-height: 1.45;
+  border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: #ddd3f5; transition: all .4s; }
+.nv-gb-result b { color: #fff; }
+.nv-gb-result.nv-gb-sent { border-color: #4ade80; background: rgba(74,222,128,.1); box-shadow: 0 0 0 1px rgba(74,222,128,.4); }
+.nv-gb-stamp { flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); }
+.nv-gb-sent .nv-gb-stamp { background: #4ade80; color: #170b33; animation: nv-gb-pop .4s ease-out; }
+.nv-gb-caption { margin-top: .75rem; text-align: center; font-size: .85rem; color: var(--color-muted); }
+
+@keyframes nv-gb-ping { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.7); } 70%, 100% { box-shadow: 0 0 0 8px rgba(74,222,128,0); } }
+@keyframes nv-gb-blink { 50% { opacity: 0; } }
+@keyframes nv-gb-pop { 0% { transform: scale(.5); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+@media (max-width: 640px) {
+  .nv-gb-panel { padding: 1rem; }
+  .nv-gb-item { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "thumb name price" "thumb tags tags"; gap: .3rem .6rem; }
+  .nv-gb-thumb { grid-area: thumb; }
+  .nv-gb-name { grid-area: name; }
+  .nv-gb-price { grid-area: price; }
+  .nv-gb-tags { grid-area: tags; justify-content: flex-start; }
+  .nv-gb-tags:empty { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-gb-wrap *, .nv-gb-wrap *::before { animation: none !important; transition: none !important; }
+}
