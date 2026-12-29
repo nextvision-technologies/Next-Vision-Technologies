@@ -1,0 +1,63 @@
+/* Document expiry alerts animation for blog posts (plain global CSS with an "nv-exp-" prefix: CSS Modules do not work in this project) */
+.nv-exp-wrap { margin: 2rem 0; }
+.nv-exp-panel { position: relative; overflow: hidden; border-radius: 1.5rem; padding: 1.5rem; color: #fff;
+  background: radial-gradient(circle at 85% 0%, rgba(240,67,122,.2), transparent 45%), linear-gradient(140deg, #170b33, #2a0e6b 60%, #4a1053); }
+.nv-exp-panel::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 32px 32px; }
+.nv-exp-head { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.1rem; }
+.nv-exp-head b { font-size: 1rem; font-weight: 800; }
+.nv-exp-live { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 700; color: #f0abfc; background: rgba(255,255,255,.08); padding: .35rem .75rem; border-radius: 999px; white-space: nowrap; }
+.nv-exp-live i { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; animation: nv-exp-ping 1.6s infinite; }
+
+.nv-exp-list { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.nv-exp-row { --c: rgba(255,255,255,.35); display: grid; grid-template-columns: auto minmax(0, 1.5fr) minmax(0, 1fr) 6.6rem 9.2rem; align-items: center; gap: .75rem;
+  padding: .7rem .85rem; border-radius: .9rem; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); transition: background .35s, border-color .35s; }
+.nv-exp-icon { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); color: #e9e3ff; transition: background .3s, color .3s; }
+.nv-exp-icon svg { width: 1rem; height: 1rem; }
+.nv-exp-doc { min-width: 0; }
+.nv-exp-doc b { display: block; font-size: .84rem; font-weight: 800; line-height: 1.25; color: #fff; }
+.nv-exp-doc small { display: block; font-size: .7rem; color: #c9bfe3; font-weight: 600; }
+.nv-exp-bar { display: block; height: .45rem; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+.nv-exp-bar i { display: block; height: 100%; border-radius: inherit; background: var(--c); transition: width .9s cubic-bezier(.2,.8,.2,1); }
+.nv-exp-days { font-size: .76rem; font-weight: 700; color: #ddd3f5; white-space: nowrap; }
+.nv-exp-badge { justify-self: end; font-size: .68rem; font-weight: 800; border-radius: 999px; padding: .25rem .65rem; white-space: nowrap; }
+.nv-exp-badge:empty { padding: 0; }
+
+.nv-exp-scan { background: rgba(255,154,60,.12); border-color: rgba(255,154,60,.45); }
+.nv-exp-scan .nv-exp-icon { border: 2px solid #ff9a3c; border-top-color: transparent; background: transparent; animation: nv-exp-spin .7s linear infinite; }
+.nv-exp-scan .nv-exp-icon svg { opacity: 0; }
+.nv-exp-done .nv-exp-icon { background: var(--c); color: #170b33; animation: nv-exp-pop .35s ease-out; }
+.nv-exp-done .nv-exp-badge { color: #170b33; background: var(--c); animation: nv-exp-pop .4s ease-out; }
+.nv-exp-green { --c: #4ade80; }
+.nv-exp-lilac { --c: #c084fc; }
+.nv-exp-amber { --c: #ffb26b; border-color: rgba(255,178,107,.35); }
+.nv-exp-red { --c: #fb7185; border-color: rgba(251,113,133,.5); background: rgba(251,113,133,.1); }
+.nv-exp-red .nv-exp-icon { animation: nv-exp-pop .35s ease-out, nv-exp-ring 1.2s ease-in-out .4s 2; }
+
+.nv-exp-note { position: relative; margin-top: .9rem; min-height: 3rem; display: flex; align-items: center; gap: .75rem; flex-wrap: wrap;
+  border-radius: .9rem; padding: .7rem .9rem; font-size: .82rem; line-height: 1.45; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: #ddd3f5; transition: all .4s; }
+.nv-exp-note b { color: #fff; }
+.nv-exp-count { margin-left: .35rem; color: #ffb26b; font-weight: 800; }
+.nv-exp-note.nv-exp-win { border-color: #4ade80; background: rgba(74,222,128,.1); box-shadow: 0 0 0 1px rgba(74,222,128,.4); }
+.nv-exp-stamp { flex: none; width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.12); }
+.nv-exp-win .nv-exp-stamp { background: #4ade80; color: #170b33; animation: nv-exp-pop .4s ease-out; }
+.nv-exp-caption { margin-top: .75rem; text-align: center; font-size: .85rem; color: var(--color-muted); }
+
+@keyframes nv-exp-ping { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.7); } 70%, 100% { box-shadow: 0 0 0 8px rgba(74,222,128,0); } }
+@keyframes nv-exp-spin { to { transform: rotate(360deg); } }
+@keyframes nv-exp-pop { 0% { transform: scale(.5); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes nv-exp-ring { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(12deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(5deg); } }
+
+/* Phones: document + badge on the first line, bar and days underneath */
+@media (max-width: 640px) {
+  .nv-exp-panel { padding: 1rem; }
+  .nv-exp-row { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "icon doc badge" "icon meter days"; gap: .35rem .6rem; padding: .6rem .65rem; }
+  .nv-exp-icon { grid-area: icon; align-self: start; }
+  .nv-exp-doc { grid-area: doc; }
+  .nv-exp-badge { grid-area: badge; font-size: .6rem; padding: .2rem .5rem; }
+  .nv-exp-meter { grid-area: meter; }
+  .nv-exp-days { grid-area: days; font-size: .68rem; justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-exp-wrap *, .nv-exp-wrap *::before { animation: none !important; transition: none !important; }
+}

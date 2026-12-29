@@ -5,6 +5,14 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-29: New blog post "AI HR automation software" with document expiry animation
+- Source: the owner's PDF "Best HR automation software article". An HR post with the focus keyword "HR automation software" already existed (`/blog/hr-automation-software`), so to avoid keyword cannibalisation the new post targets **"AI HR automation software"** (contains the main phrase) with a slightly different angle (modules, day-to-day examples, country rules). Agreed with the owner.
+- `src/content/blog.ts`: new post `ai-hr-automation-software` (2026-12-29, writer Babar Ali, reviewer Ali Raza, 12 min). Focus keyword in slug, H1, SEO title (50 chars), meta description (159 chars), first paragraph, all 8 article H2s, 6 H3s and all 5 image alts. 7 FAQs (FAQPage schema), sources linked (GOV.UK, USCIS, IRS, MOHRE, GOSI, EOBI). Old HR post now links to the new one, and the new one links back.
+- Animations: `agentRelay` (recruitment → interview → offer agents), `agentDemo` (WhatsApp HR assistant for leave), and a new `expiryTracker` block.
+- New `src/components/article/ExpiryTracker.tsx` + `ExpiryTracker.css`; type `ExpiryRow` in `src/types/content.ts`; registered in `ArticleBlocks.tsx`.
+- Images (new WebP files in `public/blog/`): `ai-hr-automation-software-cover.webp`, `ai-hr-automation-software-modules.webp`, `ai-hr-automation-hiring-onboarding-flow.webp`, `hr-automation-software-rules-by-country.webp`, `ready-made-vs-custom-ai-hr-automation-software.webp` (own branded graphics).
+- Left out on purpose (the PDF had blanks in [brackets], nothing invented): starting price, typical timeline, care agency project result, client testimonial. Owner can send real figures to add later.
+
 ## 2026-12-24: UK address restored
 - Owner asked to reverse the UK address hiding (commit e0b4169).
 - `src/content/site.ts`, `src/components/layout/Footer.tsx`, `src/components/seo/SiteJsonLd.tsx`: back to exactly how they were before that change (`SHOW_UK_ADDRESS` switch removed). The Croydon address, its footer map and the `#uk-office` JSON-LD entity are shown again.

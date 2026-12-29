@@ -8,6 +8,7 @@ import { StatsRow } from "./StatsRow";
 import { AgentHub } from "./AgentHub";
 import { AgentRelay } from "./AgentRelay";
 import { ThreeWayMatch } from "./ThreeWayMatch";
+import { ExpiryTracker } from "./ExpiryTracker";
 
 
 /** One content block (shared by blog posts and legal pages) */
@@ -95,6 +96,8 @@ export function ArticleBlock({ block, h2Prefix }: { block: Block; h2Prefix?: str
       );
     case "threeWayMatch":
       return <ThreeWayMatch title={block.title} docs={block.docs} rows={block.rows} approval={block.approval} result={block.result} caption={block.caption} />;
+    case "expiryTracker":
+      return <ExpiryTracker title={block.title} rows={block.rows} result={block.result} caption={block.caption} />;
     case "stats":
       return <StatsRow items={block.items} source={block.source} />;
     default:

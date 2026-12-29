@@ -26,6 +26,9 @@ export type RelayAgent = { role: string; title: string; text: string; steps: { l
 /** One checked line in the "threeWayMatch" blog block: values for the PO, goods receipt and invoice. `flag` marks a difference on the invoice. */
 export type MatchRow = { field: string; values: string[]; flag?: string };
 
+/** One employee document in the "expiryTracker" blog block. `days` = days left before it expires (alerts at 60, 30 and 7 days) */
+export type ExpiryRow = { doc: string; person: string; days: number };
+
 export type Block =
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
@@ -43,6 +46,8 @@ export type Block =
   | { type: "agentHub"; request: string; result: string; trigger: string; caption: string }
   | { type: "agentRelay"; agents: RelayAgent[]; contextLabel: string; contextTitle: string; chips: string[]; outcomeTitle: string; outcomeText: string; caption: string }
   | { type: "threeWayMatch"; title: string; docs: { label: string; ref: string }[]; rows: MatchRow[]; approval: string; result: string; caption: string }
+  /** Animated compliance check: each document is read, days left are shown and the 60/30/7-day alert goes out */
+  | { type: "expiryTracker"; title: string; rows: ExpiryRow[]; result: string; caption: string }
   | { type: "stats"; items: { value: number; suffix?: string; when: string; label: string }[]; source?: string };
 
 export type BlogCategory =
