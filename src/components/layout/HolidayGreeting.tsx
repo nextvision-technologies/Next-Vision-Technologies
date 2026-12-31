@@ -197,7 +197,7 @@ export function HolidayGreeting() {
     );
   }
 
-  const signers = g.signers.map((s) => ({ ...s, photo: team.find((m) => m.name === s.name)?.photo })).filter((s) => s.photo);
+  const signers = g.signers.map((s) => { const m = team.find((t) => t.name === s.name); return { ...s, photo: m?.photo, role: m?.role }; }).filter((s) => s.photo);
   const names = signers.map((s) => s.short);
   const nameList = names.length > 1 ? `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}` : names[0];
 
@@ -209,7 +209,7 @@ export function HolidayGreeting() {
         <div role="dialog" aria-modal="true" aria-labelledby="holiday-title" className="nv-xmas-poster nv-ny-poster"
           onClick={(e) => e.stopPropagation()} onMouseEnter={() => setHeld(true)} onFocus={() => setHeld(true)} onTouchStart={() => setHeld(true)}>
           <button type="button" className="nv-xmas-close" onClick={() => close("close")} aria-label="Close greeting"><X className="size-4" /></button>
-          <NewYearPoster g={g} ny={g.newYear} isNewYear={isNewYear} countdown={c} signers={signers} nameList={nameList}
+          <NewYearPoster g={g} ny={g.newYear} isNewYear={isNewYear} countdown={c} signers={signers}
             buttonRef={buttonRef} onCta={ctaClick} onEnter={() => close("enter_click")} />
           {!held && <span className="nv-xmas-timer" style={{ "--t": `${g.autoCloseSeconds}s` } as CSSProperties} aria-hidden />}
         </div>

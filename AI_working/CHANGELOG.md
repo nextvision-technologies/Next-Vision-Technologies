@@ -5,6 +5,10 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-31: Team photos on the New Year popup
+- Owner asked for the team's photos on the New Year popup. `NewYearPoster.tsx` now shows a "With best wishes from our team" row after the countdown: Muhammad Ahsan Khan, Ali Raza and Babar Ali with large photos in spinning gold rings, names and roles (from `team.ts`). It replaces the small faces at the bottom. `HolidayGreeting.tsx` passes each signer's role.
+- Mobile fix: the poster no longer scrolls as a whole; only `.nv-ny-content` scrolls, so the fireworks, gold frame, close button and timer bar stay in place (`NewYearPoster.css`).
+
 ## 2026-12-31: New Year 2027 poster + New Year blog post with team wishes
 - **Holiday card is now a New Year poster** (owner sent a reference poster and asked for a premium "VIP" version with fireworks). From `newYear.from` = 31 Dec 2026 the Christmas card is replaced by `src/components/layout/NewYearPoster.tsx` + `.css`: real canvas fireworks, gold "Happy New Year" ribbon, glowing 2027 that drops in digit by digit, "Empowering your next vision" in gold, countdown to midnight (then "Welcome to 2027"), 4 service chips, gold CTA and team sign-off, animated gold frame. Wording in `src/content/holiday.ts` (new optional `newYear` block). `HolidayGreeting.tsx` picks the poster and shows the New Year banner text; banner countdown no longer shows "0d".
 - New shared `src/components/ui/Fireworks.tsx` (canvas fireworks).

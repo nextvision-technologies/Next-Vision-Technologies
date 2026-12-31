@@ -20,14 +20,13 @@ type Props = {
   ny: NonNullable<HolidaySeason["newYear"]>;
   isNewYear: boolean;
   countdown: { d: number; h: number; m: number; s: number } | null;
-  signers: { name: string; short: string; photo?: string }[];
-  nameList?: string;
+  signers: { name: string; short: string; photo?: string; role?: string }[];
   buttonRef: Ref<HTMLAnchorElement>;
   onCta: () => void;
   onEnter: () => void;
 };
 
-export function NewYearPoster({ g, ny, isNewYear, countdown: c, signers, nameList, buttonRef, onCta, onEnter }: Props) {
+export function NewYearPoster({ g, ny, isNewYear, countdown: c, signers, buttonRef, onCta, onEnter }: Props) {
   const boxes = c ? ([...(c.d > 0 ? [["d", "Days"]] : []), ["h", "Hours"], ["m", "Mins"], ["s", "Secs"]] as ["d" | "h" | "m" | "s", string][]) : [];
   return (
     <>
@@ -73,6 +72,21 @@ export function NewYearPoster({ g, ny, isNewYear, countdown: c, signers, nameLis
           <p className="nv-ny-welcome"><PartyPopper className="size-4" aria-hidden /> {ny.welcome}</p>
         ) : null}
 
+        {signers.length > 0 && (
+          <div className="nv-ny-team">
+            <span className="nv-ny-team-label">{g.signOff} our team</span>
+            <ul>
+              {signers.map((s, i) => (
+                <li key={s.name} style={{ "--i": i } as CSSProperties}>
+                  <span className="nv-ny-photo"><Image src={s.photo!} alt={`${s.name}, ${s.role ?? ""}`} width={128} height={128} /></span>
+                  <b>{s.name}</b>
+                  {s.role && <small>{s.role}</small>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <ul className="nv-ny-services">
           {ny.services.map((s, i) => {
             const Icon = icons[s.icon];
@@ -91,14 +105,6 @@ export function NewYearPoster({ g, ny, isNewYear, countdown: c, signers, nameLis
           </button>
         </div>
 
-        {signers.length > 0 && (
-          <div className="nv-ny-sign">
-            <span className="nv-ny-faces" aria-hidden>
-              {signers.map((s) => <Image key={s.name} src={s.photo!} alt="" width={64} height={64} />)}
-            </span>
-            <span>{g.signOff} <b>{nameList}</b></span>
-          </div>
-        )}
       </div>
     </>
   );

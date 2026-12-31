@@ -1,5 +1,6 @@
 /* New Year poster (inside .nv-xmas-poster). Prefix nv-ny- (CSS Modules don't work here, gotcha 18). */
-.nv-xmas-poster.nv-ny-poster { width: min(34rem, 100%); padding: 2.6rem 1.6rem 1.6rem;
+/* the poster itself does not scroll (so fireworks, frame and timer stay put); .nv-ny-content scrolls on short screens */
+.nv-xmas-poster.nv-ny-poster { width: min(34rem, 100%); padding: 0; overflow: hidden; display: flex; flex-direction: column;
   background: radial-gradient(ellipse at 50% 38%, rgba(124,58,237,.28), transparent 60%), radial-gradient(circle at 0% 100%, rgba(255,154,60,.16), transparent 45%),
     radial-gradient(circle at 100% 0%, rgba(240,67,122,.16), transparent 45%), linear-gradient(180deg, #0b0a24 0%, #120c33 55%, #0d0a26 100%);
   box-shadow: 0 0 0 1px rgba(255,210,122,.28), 0 0 60px -10px rgba(192,132,252,.45), 0 40px 90px -20px rgba(0,0,0,.75); }
@@ -25,7 +26,8 @@
     linear-gradient(270deg, rgba(192,132,252,.45), transparent 16%) 0 4rem / 100% 1px no-repeat,
     linear-gradient(270deg, rgba(96,165,250,.4), transparent 20%) 0 6rem / 100% 1px no-repeat; }
 
-.nv-ny-content { position: relative; z-index: 1; }
+.nv-ny-content { position: relative; z-index: 1; flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 2.6rem 1.6rem 1.6rem; }
+.nv-ny-content::-webkit-scrollbar { display: none; }
 .nv-ny-logo { display: inline-flex; padding: .6rem 1.2rem; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 10px 30px -12px rgba(0,0,0,.6); backdrop-filter: blur(6px); }
 .nv-ny-logo img { height: 2rem; width: auto; }
@@ -65,6 +67,19 @@
 .nv-ny-welcome { margin: 1rem auto 0; display: inline-flex; align-items: center; gap: .45rem; padding: .45rem 1rem; border-radius: 999px; font-size: .85rem; font-weight: 800;
   color: #ffe3a3; border: 1px solid rgba(255,210,122,.4); background: rgba(255,179,71,.1); animation: nv-ny-fade .6s ease-out 1.45s both; }
 
+/* team: big photos with gold rings, names and roles */
+.nv-ny-team { margin: 1.15rem 0 0; }
+.nv-ny-team-label { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #ffb347; }
+.nv-ny-team ul { list-style: none; margin: .7rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.nv-ny-team li { display: flex; flex-direction: column; align-items: center; gap: .1rem; animation: nv-ny-pop .6s cubic-bezier(.2,.9,.25,1.3) calc(1.5s + var(--i) * .18s) both; }
+.nv-ny-photo { position: relative; display: block; width: 5.2rem; height: 5.2rem; margin-bottom: .45rem; border-radius: 50%; padding: 3px;
+  background: conic-gradient(from var(--nv-ny-angle, 0deg), #f59e0b, #ffe3a3, #c084fc, #f0437a, #f59e0b); animation: nv-ny-spin 6s linear infinite;
+  box-shadow: 0 0 22px -2px rgba(255,154,60,.65), 0 0 40px -8px rgba(192,132,252,.6); }
+.nv-ny-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #120c33; display: block; }
+.nv-ny-team b { font-size: .85rem; font-weight: 800; line-height: 1.2; color: #fff; }
+.nv-ny-team small { font-size: .68rem; line-height: 1.25; color: #c9bfe3; }
+@keyframes nv-ny-pop { from { opacity: 0; transform: translateY(14px) scale(.85); } }
+
 /* service chips */
 .nv-ny-services { list-style: none; margin: 1.1rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .nv-ny-services li { display: flex; align-items: center; gap: .55rem; padding: .6rem .75rem; border-radius: 999px; text-align: left; font-size: .78rem; font-weight: 700; line-height: 1.2; color: #fff;
@@ -87,22 +102,19 @@
 .nv-ny-ghost:hover { background: rgba(255,255,255,.14); }
 .nv-ny-button:focus-visible, .nv-ny-ghost:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-.nv-ny-sign { margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid rgba(255,210,122,.18); display: flex; align-items: center; justify-content: center; gap: .7rem; font-size: .82rem; color: #ddd3f5; }
-.nv-ny-sign b { color: #fff; }
-.nv-ny-faces { display: flex; }
-.nv-ny-faces img { width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; border: 2px solid #120c33; box-shadow: 0 0 0 1px rgba(255,210,122,.6); }
-.nv-ny-faces img + img { margin-left: -.55rem; }
 
 /* gold timer bar for this poster */
 .nv-ny-poster .nv-xmas-timer { background: linear-gradient(90deg, #f59e0b, #ffe3a3, #c084fc); z-index: 4; }
 .nv-ny-poster .nv-xmas-close { z-index: 4; }
 
 @media (max-width: 640px) {
-  .nv-xmas-poster.nv-ny-poster { padding: 2.4rem 1rem 1.2rem; }
+  .nv-ny-content { padding: 2.4rem 1rem 1.2rem; }
   .nv-ny-services li { font-size: .72rem; padding: .55rem .6rem; gap: .4rem; }
   .nv-ny-count-box { min-width: 3.1rem; }
   .nv-ny-actions > * { width: 100%; justify-content: center; }
-  .nv-ny-sign { flex-direction: column; gap: .45rem; }
+  .nv-ny-photo { width: 4.3rem; height: 4.3rem; }
+  .nv-ny-team b { font-size: .76rem; }
+  .nv-ny-team small { font-size: .62rem; }
   .nv-ny-digit { -webkit-text-stroke-width: 1.5px; }
 }
 
