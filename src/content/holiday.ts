@@ -5,6 +5,8 @@
  *   wording and fireworks.
  * - All dates are in the visitor's local time. Outside every season nothing shows.
  * - Clicks are sent to Google Tag Manager as `holiday_*` events (see the component).
+ * - From `newYear.from` (if set) the Christmas poster is replaced by the New Year poster
+ *   (src/components/layout/NewYearPoster.tsx: canvas fireworks, glowing year, services, countdown to midnight).
  * To add a new year, copy a season with a new `id`, dates and wording.
  */
 export type HolidaySeason = {
@@ -27,6 +29,19 @@ export type HolidaySeason = {
   signOff: string;
   banner: { text: string; newYearText: string; cta: string };
   autoCloseSeconds: number;
+  /** New Year poster. Shown from `from` until the season ends; before `newYearAt` it counts down, after it says welcome */
+  newYear?: {
+    from: string;
+    year: string;
+    ribbon: string;
+    tagline: string;
+    line: string;
+    points: string[];
+    services: { label: string; icon: "ai" | "saas" | "web" | "marketing" }[];
+    message: string;
+    countdownLabel: string;
+    welcome: string;
+  };
 };
 
 const shared = {
@@ -55,6 +70,23 @@ export const holidaySeasons: HolidaySeason[] = [
     newYearTitle: "Happy New Year",
     newYearSubtitle: "Welcome to 2027",
     countdownLabel: "New Year 2027 starts in",
+    newYear: {
+      from: "2026-12-31T00:00",
+      year: "2027",
+      ribbon: "Happy New Year",
+      tagline: "Empowering your next vision",
+      line: "Step into 2027 with AI, SaaS & custom tech solutions",
+      points: ["Accelerating innovation", "Automating growth", "Scaling global success"],
+      services: [
+        { label: "AI Automation & Agents", icon: "ai" },
+        { label: "Custom SaaS & ERP", icon: "saas" },
+        { label: "Web & App Development", icon: "web" },
+        { label: "Digital Marketing", icon: "marketing" },
+      ],
+      message: "Thank you for trusting us in 2026. Let's automate, innovate and scale your business in 2027.",
+      countdownLabel: "2027 starts in",
+      welcome: "Welcome to 2027",
+    },
     banner: { text: "Happy holidays from Next Vision Technologies", newYearText: "Happy New Year 2027 from Next Vision Technologies", cta: "Free consultation" },
   },
   {

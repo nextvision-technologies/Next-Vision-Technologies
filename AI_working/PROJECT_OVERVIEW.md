@@ -2,7 +2,7 @@
 
 > **Read this first.** It explains what every file does, where new code belongs and the traps that have already cost time.
 > Keep it accurate: after every task, update the sections your change affects and add an entry to [CHANGELOG.md](CHANGELOG.md).
-> Last updated: 2026-12-30 (jobs apply form added 2026-12-29)
+> Last updated: 2026-12-31
 
 ---
 
@@ -117,6 +117,8 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | `layout/SmoothScroll.tsx` | Lenis smooth scrolling for desktop |
 | `layout/WhatsAppButton.tsx` | Floating WhatsApp button |
 | `layout/HolidayGreeting.tsx` + `.css` | Client: seasonal greeting. Every site open / refresh shows the full card (New Year countdown that turns into fireworks at midnight, "Book a free consultation" CTA, team sign-off, a typewriter title (`useTypewriter`), a flying Santa sleigh (inline SVG `SantaSleigh`, original drawing, hidden in New Year mode), auto-closes after 12 s, pauses on hover); after it closes a small bottom banner stays (closable for the visit). Sends GTM events (`holiday_card_*`, `holiday_banner_*`). Plain CSS with `nv-xmas-` prefix. Dates and text in `content/holiday.ts` (mounted in `app/layout.tsx`) |
+| `layout/NewYearPoster.tsx` + `.css` | New Year poster shown inside the HolidayGreeting dialog from `newYear.from` (`holiday.ts`): canvas fireworks, gold ribbon, glowing year dropping in digit by digit, gold tagline, countdown to midnight (then "Welcome to 2027"), service chips, gold CTA, team sign-off. Prefix `nv-ny-` |
+| `ui/Fireworks.tsx` | Shared canvas fireworks (`intense`, `active`, `className`); pauses when the tab is hidden, off for reduced motion. Used by NewYearPoster and NewYearWish |
 | `sections/PageHero.tsx` | Dark page header with breadcrumb (+ `PixelCluster` motif) |
 | `sections/Blocks.tsx` | CtaBand, Faq (answers support [text](link) and **bold**), process steps, stats, testimonials |
 | `sections/PageSkeleton.tsx` | Suspense fallback for `[slug]` pages |
@@ -127,6 +129,7 @@ Environment variables (`.env.example` → `.env.local`, and in Vercel): `RESEND_
 | `article/ThreeWayMatch.tsx` + `.css` | Client: animated three-way match (PO, goods receipt, invoice) for the `threeWayMatch` block; flags a price difference, waits for approval, then clears for payment (server HTML = finished state) |
 | `article/ExpiryTracker.tsx` + `.css` | Client: animated document expiry check for the `expiryTracker` block (type `ExpiryRow` = doc, person, days left); each document is read, a bar shows days left and the 60/30/7-day alert badge appears (server HTML = finished state; `nv-exp-` prefix) |
 | `article/GuidedBuying.tsx` + `.css` | Client: animated guided buying portal for the `guidedBuying` block (type `BuyingItem` = name, supplier, price, `pick`, `note`); a search is typed, approved items appear, AI marks its pick, policy checks tick, the request is sent (server HTML = finished state; `nv-gb-` prefix) |
+| `article/NewYearWish.tsx` + `.css` | Blog block `newYearWish` (year, title, message, team names from `team.ts`, caption): fireworks, glowing year, typed message, team photos signing in. Animates only on screen; server HTML is the finished card. Prefix `nv-nyw-` |
 | `article/StatsRow.tsx` | Client: count-up research numbers for the `stats` block (only use figures from a linked source) |
 | `article/ArticleChrome.tsx` | Reading progress bar, table of contents, share buttons |
 | `cards/ServiceCard.tsx` | Service card with per-category tint (services pages + location pages) |
@@ -238,11 +241,13 @@ Check every page as an image afterwards (`pypdfium2`), since content that overfl
 18. **CSS Modules do not work here:** the Turbopack rule in `next.config.ts` (`"*.css"` -> `@tailwindcss/turbopack`, `as: "*.css"`) turns `*.module.css` into plain global CSS, so `import s from "./x.module.css"` gives `s.foo === undefined` (no error, styles just vanish). Write component CSS as a normal `.css` file imported in the component, with a unique class prefix (`nv-hub-`, `nv-relay-`, `nv-xmas-`), or use Tailwind classes.
 19. **Gradient text (`background-clip: text`) paints hidden children too:** text inside it with `visibility: hidden` still shows, and borders/carets inside it are clipped away. For a typewriter on gradient text, put the gradient only on the typed span and reserve space with a separate hidden copy stacked in the same grid cell (see `.nv-xmas-title` in `HolidayGreeting.css`).
 20. **Bold text inside dark article widgets:** the blog's prose styles colour `<b>`/`<strong>` dark, so a `<b>` inside a dark animated block turns nearly invisible. Give it an explicit colour in the widget CSS (see `.nv-exp-doc b`).
-21. **One focus keyword per page:** `/blog/hr-automation-software` owns "HR automation software". Newer HR posts use a longer variant (`/blog/ai-hr-automation-software` → "AI HR automation software") and the two link to each other, so they do not compete on Google. Check `focusKeyword` in `blog.ts` before adding a post. Procurement: `/blog/ai-procurement-automation-guide` owns "AI procurement automation" (and "automated procurement" in its SEO title and first H2); `/blog/ai-procurement-platform` owns "AI procurement platform".
+21. **One focus keyword per page:** `/blog/hr-automation-software` owns "HR automation software". Newer HR posts use a longer variant (`/blog/ai-hr-automation-software` → "AI HR automation software") and the two link to each other, so they do not compete on Google. Check `focusKeyword` in `blog.ts` before adding a post. New Year: `/blog/business-goals-for-2027` owns "business goals for 2027". Procurement: `/blog/ai-procurement-automation-guide` owns "AI procurement automation" (and "automated procurement" in its SEO title and first H2); `/blog/ai-procurement-platform` owns "AI procurement platform".
 
 22. **CVs cannot be attached through mailto:, Gmail or WhatsApp links.** The job form uploads the CV to `/api/apply`, which emails it via Resend. Without `RESEND_API_KEY` on Vercel the CV is NOT delivered (only logged), and the applicant is told to attach it in Gmail/WhatsApp. Vercel caps request bodies at 4.5 MB, hence the 4 MB CV limit.
 
 ## 8. Open items and owner decisions
+- Holiday season `2026-27` ends 1 Jan 2027, 11:59 pm (`until` in `holiday.ts`). Extend it if the New Year card should show longer. Next season (2027-28) has no `newYear` block yet, so it shows the Christmas poster all season; copy the `newYear` block with the new year if wanted.
+- The quote in `/blog/business-goals-for-2027` is attributed to Muhammad Ahsan Khan, Ali Raza and Babar Ali (owner asked for a message from the team). Change the wording if they want their own words.
 - Jobs: check that `RESEND_API_KEY` is set on Vercel so uploaded CVs reach the inbox. Confirm the BDO job details (Lahore office, full-time, 1+ year or fresher, female preferred) and add salary if wanted.
 - Team page still lists **"Ehtisham Iftikhar, CTO"**; on blogs the same person is credited as **"Ehtisham Iftikhar, AI Engineer"** (owner's instruction). Confirm whether the team page should change too.
 - HR blog states the CV screening pipeline supports Rozee.pk, Indeed, LinkedIn, WhatsApp, OCR and keeps personal details out of scoring. **Owner must confirm these claims are true.**

@@ -53,6 +53,8 @@ export type Block =
   | { type: "expiryTracker"; title: string; rows: ExpiryRow[]; result: string; caption: string }
   /** Animated guided buying portal: a search is typed, approved items appear, AI picks one, rules are checked, the request is sent */
   | { type: "guidedBuying"; title: string; query: string; items: BuyingItem[]; checks: string[]; result: string; caption: string }
+  /** Animated New Year greeting: fireworks, glowing year, typed message and team members (names must match team.ts) */
+  | { type: "newYearWish"; year: string; title: string; message: string; team: string[]; caption: string }
   | { type: "stats"; items: { value: number; suffix?: string; when: string; label: string }[]; source?: string };
 
 export type BlogCategory =

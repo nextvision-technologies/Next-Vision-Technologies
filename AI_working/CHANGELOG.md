@@ -5,6 +5,13 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-31: New Year 2027 poster + New Year blog post with team wishes
+- **Holiday card is now a New Year poster** (owner sent a reference poster and asked for a premium "VIP" version with fireworks). From `newYear.from` = 31 Dec 2026 the Christmas card is replaced by `src/components/layout/NewYearPoster.tsx` + `.css`: real canvas fireworks, gold "Happy New Year" ribbon, glowing 2027 that drops in digit by digit, "Empowering your next vision" in gold, countdown to midnight (then "Welcome to 2027"), 4 service chips, gold CTA and team sign-off, animated gold frame. Wording in `src/content/holiday.ts` (new optional `newYear` block). `HolidayGreeting.tsx` picks the poster and shows the New Year banner text; banner countdown no longer shows "0d".
+- New shared `src/components/ui/Fireworks.tsx` (canvas fireworks).
+- **New blog post** `/blog/business-goals-for-2027` (focus keyword "business goals for 2027", date 2026-12-31, writer Babar Ali, reviewer Ali Raza): Happy New Year message from the team, 10 goals with H3s and internal links, quarter-by-quarter plan and table, checklist, 5 FAQs. New animated block `newYearWish` (`src/components/article/NewYearWish.tsx` + `.css`, typed in `src/types/content.ts`, registered in `ArticleBlocks.tsx`) shows fireworks, 2027, a typed wish and the team photos (Ahsan, Ali, Babar).
+- New images: `public/blog/business-goals-for-2027-happy-new-year-cover.webp` (team photos on the cover), `10-business-goals-for-2027.webp`, `business-goals-for-2027-quarterly-plan.webp`.
+- **Owner to check:** the team quote in the post is written for them; the holiday season ends 1 Jan 2027, 11:59 pm unless extended.
+
 ## 2026-12-29: BDO job added + online apply form with CV upload on every job page
 - New job `business-development-officer` "Business Development Officer (BDO)", full-time, Lahore, posted 2026-12-29, in `src/content/jobs.ts`. Note on card and page: "Open to male and female candidates. Female candidates are preferred." (new optional `preference` field on `Job` in `src/types/content.ts`; not put in the JobPosting schema).
 - New `src/features/jobs/JobApplyForm.tsx`: applicant fills name, WhatsApp/phone, email, gender (optional), city, experience, LinkedIn, note and uploads a CV (PDF/Word, 4 MB). After submitting they choose **Send on Gmail** (Gmail compose, new `gmailLink()` in `src/content/site.ts`) or **Send on WhatsApp**, both with their details pre-written.

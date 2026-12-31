@@ -10,6 +10,7 @@ import { AgentRelay } from "./AgentRelay";
 import { ThreeWayMatch } from "./ThreeWayMatch";
 import { ExpiryTracker } from "./ExpiryTracker";
 import { GuidedBuying } from "./GuidedBuying";
+import { NewYearWish } from "./NewYearWish";
 
 
 /** One content block (shared by blog posts and legal pages) */
@@ -101,6 +102,8 @@ export function ArticleBlock({ block, h2Prefix }: { block: Block; h2Prefix?: str
       return <ExpiryTracker title={block.title} rows={block.rows} result={block.result} caption={block.caption} />;
     case "guidedBuying":
       return <GuidedBuying title={block.title} query={block.query} items={block.items} checks={block.checks} result={block.result} caption={block.caption} />;
+    case "newYearWish":
+      return <NewYearWish year={block.year} title={block.title} message={block.message} team={block.team} caption={block.caption} />;
     case "stats":
       return <StatsRow items={block.items} source={block.source} />;
     default:

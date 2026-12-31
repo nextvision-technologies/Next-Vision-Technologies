@@ -7,6 +7,7 @@ import { sendGTMEvent } from "@next/third-parties/google";
 import { ArrowRight, CalendarCheck, X } from "lucide-react";
 import { holidaySeasons, type HolidaySeason } from "@/content/holiday";
 import { team } from "@/content/team";
+import { NewYearPoster } from "./NewYearPoster";
 import "./HolidayGreeting.css";
 
 // Fixed (not random) positions so the snow and fireworks look the same on every render
@@ -128,11 +129,12 @@ export function HolidayGreeting() {
   const [mode, setMode] = useState<"card" | "banner" | null>(null);
   const [closing, setClosing] = useState(false);
   const [held, setHeld] = useState(false); // visitor is reading: stop the auto-close
+  const [nyActive, setNyActive] = useState(false); // New Year poster instead of the Christmas one
   const buttonRef = useRef<HTMLAnchorElement>(null);
   const left = useCountdown(g?.newYearAt);
   const isNewYear = left === 0;
   const title = g ? (isNewYear ? g.newYearTitle : g.title) : "";
-  const typed = useTypewriter(mode === "card" ? title : "");
+  const typed = useTypewriter(mode === "card" && !nyActive ? title : "");
 
   const close = useCallback((how: string) => {
     if (g) track(`holiday_card_${how}`, g.id);
@@ -153,6 +155,7 @@ export function HolidayGreeting() {
     if (!season) return;
     const t = window.setTimeout(() => {
       setSeason(season); setMode("card");
+      setNyActive(!!season.newYear && Date.now() >= new Date(season.newYear.from).getTime());
       track("holiday_card_view", season.id);
     }, 700);
     return () => window.clearTimeout(t);
@@ -181,10 +184,10 @@ export function HolidayGreeting() {
     };
     return (
       <div className="nv-xmas-bar" role="region" aria-label="Season's greetings">
-        <span className="nv-xmas-bar-icon" aria-hidden>{isNewYear ? "🎆" : "🎄"}</span>
+        <span className="nv-xmas-bar-icon" aria-hidden>{isNewYear || nyActive ? "🎆" : "🎄"}</span>
         <p className="nv-xmas-bar-text">
-          {isNewYear ? g.banner.newYearText : g.banner.text}
-          {c && <span className="nv-xmas-bar-count"> · New Year in {c.d}d {pad(c.h)}h {pad(c.m)}m</span>}
+          {isNewYear || nyActive ? g.banner.newYearText : g.banner.text}
+          {c && <span className="nv-xmas-bar-count"> · New Year in {c.d > 0 ? `${c.d}d ` : ""}{pad(c.h)}h {pad(c.m)}m</span>}
         </p>
         <Link href={g.cta.href} className="nv-xmas-bar-cta" onClick={() => { track("holiday_banner_cta_click", g.id); hideBar(); }}>
           {g.banner.cta} <ArrowRight className="size-3.5" aria-hidden />
@@ -197,6 +200,22 @@ export function HolidayGreeting() {
   const signers = g.signers.map((s) => ({ ...s, photo: team.find((m) => m.name === s.name)?.photo })).filter((s) => s.photo);
   const names = signers.map((s) => s.short);
   const nameList = names.length > 1 ? `${names.slice(0, -1).join(", ")} & ${names[names.length - 1]}` : names[0];
+
+  const ctaClick = () => { track("holiday_card_cta_click", g.id); setClosing(true); window.setTimeout(() => setMode(null), 350); };
+
+  if (nyActive && g.newYear) {
+    return (
+      <div className={`nv-xmas-backdrop ${closing ? "nv-xmas-closing" : ""}`} onClick={() => close("close")}>
+        <div role="dialog" aria-modal="true" aria-labelledby="holiday-title" className="nv-xmas-poster nv-ny-poster"
+          onClick={(e) => e.stopPropagation()} onMouseEnter={() => setHeld(true)} onFocus={() => setHeld(true)} onTouchStart={() => setHeld(true)}>
+          <button type="button" className="nv-xmas-close" onClick={() => close("close")} aria-label="Close greeting"><X className="size-4" /></button>
+          <NewYearPoster g={g} ny={g.newYear} isNewYear={isNewYear} countdown={c} signers={signers} nameList={nameList}
+            buttonRef={buttonRef} onCta={ctaClick} onEnter={() => close("enter_click")} />
+          {!held && <span className="nv-xmas-timer" style={{ "--t": `${g.autoCloseSeconds}s` } as CSSProperties} aria-hidden />}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={`nv-xmas-backdrop ${closing ? "nv-xmas-closing" : ""}`} onClick={() => close("close")}>
@@ -258,7 +277,7 @@ export function HolidayGreeting() {
           <p className="nv-xmas-message">{g.message}</p>
           <div className="nv-xmas-actions">
             <Link ref={buttonRef} href={g.cta.href} className="nv-xmas-button"
-              onClick={() => { track("holiday_card_cta_click", g.id); setClosing(true); window.setTimeout(() => setMode(null), 350); }}>
+              onClick={ctaClick}>
               <CalendarCheck className="size-4" aria-hidden /> {g.cta.label}
             </Link>
             <button type="button" className="nv-xmas-ghost" onClick={() => close("enter_click")}>
