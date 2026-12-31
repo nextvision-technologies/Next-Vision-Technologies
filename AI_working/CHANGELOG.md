@@ -5,6 +5,13 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-31: New blog post "Technology Trends 2027" for the first day of 2027
+- Owner asked for a first-day-of-2027 post based on our services, with best wishes, written to rank.
+- New post `/blog/technology-trends-2027` in `src/content/blog.ts`: focus keyword "technology trends 2027", date 2027-01-01, category Business Tips, writer Babar Ali, reviewer Ali Raza. Contents: Happy New Year intro, `newYearWish` block ("Welcome to 2027", Ahsan, Ali, Babar), 10 trends as H3s each linked to a service page (AI automation, chatbots, custom SaaS/ERP/CRM, AI search and SEO, websites, apps, marketing, e-invoicing, security), a goal → trend → first step table, a 4-step action plan image and list, a checklist, a team quote, CTA and 5 FAQs. SEO title 53 characters, meta description 149.
+- New animated block `trendGrid` (`src/components/article/TrendGrid.tsx` + `.css`, prefix `nv-tg-`; `TrendItem` type in `src/types/content.ts`; registered in `ArticleBlocks.tsx`): numbered trend cards that rise in one by one with glowing icons and a scanning header line, each card linking to a service.
+- New images (generated, WebP): `public/blog/technology-trends-2027-cover-team.webp` (3840x2160, tech/circuit style: title and the 10 trends on the left, team photos on a glowing orbit around "Hello 2027" on the right; redesigned at the owner's request so it does not look like the 31 Dec cover) and `public/blog/technology-trends-2027-action-plan.webp`.
+- Owner to decide: the post date is 1 Jan 2027, so if it is pushed on 31 Dec it shows tomorrow's date for a few hours. The team quote was written for the team; change it if they want their own words. After it is live, request indexing for the URL in Search Console.
+
 ## 2026-12-31: New Year popup fits laptop screens
 - Owner reported the popup opened cut off on a laptop (1366x645): the top (logo, ribbon, 2027) was scrolled out of view and the card was too tall.
 - Cause 1: focusing the CTA button scrolled the poster down. Fixed with `focus({ preventScroll: true })` in `HolidayGreeting.tsx`.

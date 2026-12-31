@@ -55,7 +55,12 @@ export type Block =
   | { type: "guidedBuying"; title: string; query: string; items: BuyingItem[]; checks: string[]; result: string; caption: string }
   /** Animated New Year greeting: fireworks, glowing year, typed message and team members (names must match team.ts) */
   | { type: "newYearWish"; year: string; title: string; message: string; team: string[]; caption: string }
+  /** Animated grid of numbered trend cards, each linking to a service page */
+  | { type: "trendGrid"; title: string; items: TrendItem[]; caption: string }
   | { type: "stats"; items: { value: number; suffix?: string; when: string; label: string }[]; source?: string };
+
+/** One card in a trendGrid block */
+export type TrendItem = { icon: "agent" | "automation" | "chat" | "saas" | "search" | "web" | "app" | "marketing" | "invoice" | "security"; title: string; text: string; href: string; label: string };
 
 export type BlogCategory =
   | "AI & Automation" | "Web Development" | "SEO" | "E-Commerce"

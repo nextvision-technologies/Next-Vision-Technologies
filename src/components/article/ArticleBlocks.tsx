@@ -11,6 +11,7 @@ import { ThreeWayMatch } from "./ThreeWayMatch";
 import { ExpiryTracker } from "./ExpiryTracker";
 import { GuidedBuying } from "./GuidedBuying";
 import { NewYearWish } from "./NewYearWish";
+import { TrendGrid } from "./TrendGrid";
 
 
 /** One content block (shared by blog posts and legal pages) */
@@ -104,6 +105,8 @@ export function ArticleBlock({ block, h2Prefix }: { block: Block; h2Prefix?: str
       return <GuidedBuying title={block.title} query={block.query} items={block.items} checks={block.checks} result={block.result} caption={block.caption} />;
     case "newYearWish":
       return <NewYearWish year={block.year} title={block.title} message={block.message} team={block.team} caption={block.caption} />;
+    case "trendGrid":
+      return <TrendGrid title={block.title} items={block.items} caption={block.caption} />;
     case "stats":
       return <StatsRow items={block.items} source={block.source} />;
     default:
