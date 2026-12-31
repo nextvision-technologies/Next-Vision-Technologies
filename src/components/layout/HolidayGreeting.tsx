@@ -164,7 +164,7 @@ export function HolidayGreeting() {
   // Card: lock scroll, Esc closes, auto-close unless the visitor is reading it
   useEffect(() => {
     if (mode !== "card" || !g) return;
-    buttonRef.current?.focus();
+    buttonRef.current?.focus({ preventScroll: true }); // keep the poster scrolled to the top
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close("close"); };

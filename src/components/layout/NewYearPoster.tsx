@@ -35,6 +35,7 @@ export function NewYearPoster({ g, ny, isNewYear, countdown: c, signers, buttonR
       <Fireworks intense={isNewYear} className="nv-ny-canvas" />
 
       <div className="nv-ny-content">
+        <div className="nv-ny-col">
         <div className="nv-ny-logo">
           <Image src="/brand/logo-header-white.webp" alt="Next Vision Technologies" width={211} height={44} />
         </div>
@@ -71,6 +72,8 @@ export function NewYearPoster({ g, ny, isNewYear, countdown: c, signers, buttonR
         ) : isNewYear ? (
           <p className="nv-ny-welcome"><PartyPopper className="size-4" aria-hidden /> {ny.welcome}</p>
         ) : null}
+        </div>
+        <div className="nv-ny-col">
 
         {signers.length > 0 && (
           <div className="nv-ny-team">
@@ -105,6 +108,7 @@ export function NewYearPoster({ g, ny, isNewYear, countdown: c, signers, buttonR
           </button>
         </div>
 
+        </div>
       </div>
     </>
   );

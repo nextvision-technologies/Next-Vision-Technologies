@@ -5,6 +5,11 @@ Format: `## YYYY-MM-DD: short title`, then bullets.
 
 ---
 
+## 2026-12-31: New Year popup fits laptop screens
+- Owner reported the popup opened cut off on a laptop (1366x645): the top (logo, ribbon, 2027) was scrolled out of view and the card was too tall.
+- Cause 1: focusing the CTA button scrolled the poster down. Fixed with `focus({ preventScroll: true })` in `HolidayGreeting.tsx`.
+- Cause 2: single-column poster taller than short screens. On screens at least 900px wide and up to 1000px tall, `NewYearPoster.css` now uses two columns (left: logo, ribbon, 2027, tagline, countdown; right: team photos, services, message, buttons); under 620px tall the points line and message are hidden. Content is wrapped in two `.nv-ny-col` divs in `NewYearPoster.tsx`. Checked at 1366x645, 1280x600, 1536x730, 1920x950 and 390x844.
+
 ## 2026-12-31: Team photos on the New Year popup
 - Owner asked for the team's photos on the New Year popup. `NewYearPoster.tsx` now shows a "With best wishes from our team" row after the countdown: Muhammad Ahsan Khan, Ali Raza and Babar Ali with large photos in spinning gold rings, names and roles (from `team.ts`). It replaces the small faces at the bottom. `HolidayGreeting.tsx` passes each signer's role.
 - Mobile fix: the poster no longer scrolls as a whole; only `.nv-ny-content` scrolls, so the fireworks, gold frame, close button and timer bar stay in place (`NewYearPoster.css`).

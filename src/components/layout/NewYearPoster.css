@@ -107,6 +107,31 @@
 .nv-ny-poster .nv-xmas-timer { background: linear-gradient(90deg, #f59e0b, #ffe3a3, #c084fc); z-index: 4; }
 .nv-ny-poster .nv-xmas-close { z-index: 4; }
 
+/* Laptops and other wide but short screens: two columns so the whole poster fits without scrolling */
+@media (min-width: 900px) and (max-height: 1000px) {
+  .nv-xmas-poster.nv-ny-poster { width: min(58rem, 100%); }
+  .nv-ny-content { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0 2rem; align-items: center; padding: 1.6rem 2rem 1.5rem; }
+  .nv-ny-logo { padding: .45rem 1rem; }
+  .nv-ny-logo img { height: 1.7rem; }
+  .nv-ny-ribbon { width: 15rem; margin-top: .8rem; }
+  .nv-ny-year { font-size: clamp(4.5rem, 14vh, 7rem); }
+  .nv-ny-tagline { font-size: 1.45rem; }
+  .nv-ny-line { font-size: .9rem; }
+  .nv-ny-count { margin-top: .8rem; }
+  .nv-ny-team { margin-top: 0; }
+  .nv-ny-photo { width: 4.4rem; height: 4.4rem; }
+  .nv-ny-services { margin-top: .9rem; }
+  .nv-ny-message { margin-top: .8rem; font-size: .85rem; }
+  .nv-ny-actions { margin-top: .9rem; }
+  .nv-ny-glow { left: 27%; top: 45%; }
+  .nv-ny-circuit { display: none; }
+}
+@media (min-width: 900px) and (max-height: 620px) {
+  .nv-ny-points, .nv-ny-message { display: none; }
+  .nv-ny-year { font-size: clamp(3.8rem, 13vh, 5rem); }
+  .nv-ny-photo { width: 3.6rem; height: 3.6rem; }
+}
+
 @media (max-width: 640px) {
   .nv-ny-content { padding: 2.4rem 1rem 1.2rem; }
   .nv-ny-services li { font-size: .72rem; padding: .55rem .6rem; gap: .4rem; }
